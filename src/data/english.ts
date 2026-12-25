@@ -1,4 +1,5 @@
 import { ENGLISH_EXTRA_LESSONS } from './english-extra';
+import { ENGLISH_C1_LESSONS } from './english-c1';
 
 export interface EnglishLesson {
   slug: string;
@@ -26,7 +27,7 @@ export interface EnglishLesson {
   }[];
 }
 
-export const ENGLISH_LEVELS = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2.1', 'B2.2'] as const;
+export const ENGLISH_LEVELS = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2.1', 'B2.2', 'C1.1'] as const;
 
 const ENGLISH_CORE_LESSONS: EnglishLesson[] = [
   {
@@ -700,6 +701,7 @@ const ENGLISH_CORE_LESSONS: EnglishLesson[] = [
 export const ENGLISH_LESSONS: EnglishLesson[] = [
   ...ENGLISH_CORE_LESSONS,
   ...ENGLISH_EXTRA_LESSONS,
+  ...ENGLISH_C1_LESSONS,
 ].sort((a, b) => {
   const lvlDiff =
     ENGLISH_LEVELS.indexOf(a.level as (typeof ENGLISH_LEVELS)[number]) -

@@ -24,7 +24,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
   <section class="hero-band">
     <div class="wrap-wide hero-grid">
       <div>
-        <p class="hero-tag"><span class="dot" aria-hidden="true"></span>CEFR A1–B2 · 4 Dil · {totalLessons} Tam Ders</p>
+        <p class="hero-tag"><span class="dot" aria-hidden="true"></span>CEFR A1.1–C1.1 · 4 Dil · {totalLessons} Tam Ders</p>
         <h1 class="l-h1">
           Dört dili Türkçe mantığıyla, <span>tek stüdyoda öğren.</span>
         </h1>
@@ -104,6 +104,19 @@ const homeFaqs = FAQ_GROUPS[0].items;
           ))}
         </div>
       </aside>
+    </div>
+
+    <div class="wrap-wide">
+      <figure class="editorial-panorama" style="margin:32px 0 0;">
+        <img
+          src={u('/art/hero-editorial.webp')}
+          width="1280"
+          height="540"
+          decoding="async"
+          fetchpriority="high"
+          alt="Berlin kitapçı ve tramvayı, Londra çalışma penceresi, Endülüs avlusu ve Seul hanok çatısını birleştiren Aerie editoryal mimari panoraması"
+        />
+      </figure>
     </div>
   </section>
 
@@ -245,63 +258,97 @@ const homeFaqs = FAQ_GROUPS[0].items;
         anlatım sırası var.
       </p>
 
-      <div class="opts-grid">
-        <a class="opt" href={u('/almanca')}>
-          <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
-            <rect width="60" height="13.4" fill="#111" />
-            <rect y="13.3" width="60" height="13.4" fill="#dd0000" />
-            <rect y="26.6" width="60" height="13.4" fill="#ffce00" />
-          </svg>
-          <span class="body">
-            <span class="name">Almanca</span>
-            <span class="hi">A1.1 → B2.2 · {LESSONS.length} Ders + 120 Gün</span>
-            <span class="sm">Artikeller, Akkusativ/Dativ/Genitiv, Perfekt, Passiv, Konjunktiv I–II ve Nominalstil</span>
-          </span>
-          <span class="chip chip-done">{LESSONS.length} Ders</span>
+      <div class="lang-card-grid">
+        <a class="lang-card" href={u('/almanca')}>
+          <div class="lang-card-art">
+            <img
+              src={u('/art/lang-de.webp')}
+              width="800"
+              height="450"
+              loading="lazy"
+              decoding="async"
+              alt="Berlin editoryal kitapçı sokağı ve kırmızı tramvay illüstrasyonu"
+            />
+            <span class="lang-card-badge">{LESSONS.length} Ders · A1.1–C1.1</span>
+          </div>
+          <div class="lang-card-body">
+            <div class="lang-card-top">
+              <span class="lang-card-name">Almanca</span>
+              <span class="lang-card-meta">A1.1 → C1.1 + 120 Gün Planı</span>
+            </div>
+            <p class="lang-card-desc">
+              Artikeller, 4 hâl, TeKaMoLo, Perfekt, Passiv, Konjunktiv I–II, Nominalstil ve C1 akademik bağlaçlar.
+            </p>
+          </div>
         </a>
 
-        <a class="opt" href={u('/ingilizce')}>
-          <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
-            <rect width="60" height="40" fill="#012169" />
-            <path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="7" />
-            <path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3.5" />
-            <path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="11" />
-            <path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="6.5" />
-          </svg>
-          <span class="body">
-            <span class="name">İngilizce</span>
-            <span class="hi">A1.1 → B2.2 · {ENGLISH_LESSONS.length} Ders</span>
-            <span class="sm">Zamanlar, artikeller, modal fiiller, Present Perfect, Conditionals, Passive & Gerund</span>
-          </span>
-          <span class="chip chip-done">{ENGLISH_LESSONS.length} Ders</span>
+        <a class="lang-card" href={u('/ingilizce')}>
+          <div class="lang-card-art">
+            <img
+              src={u('/art/lang-en.webp')}
+              width="800"
+              height="450"
+              loading="lazy"
+              decoding="async"
+              alt="Londra tuğla kütüphane ve çalışma penceresi editoryal illüstrasyonu"
+            />
+            <span class="lang-card-badge">{ENGLISH_LESSONS.length} Ders · A1.1–C1.1</span>
+          </div>
+          <div class="lang-card-body">
+            <div class="lang-card-top">
+              <span class="lang-card-name">İngilizce</span>
+              <span class="lang-card-meta">A1.1 → C1.1 · Sesli & Testli</span>
+            </div>
+            <p class="lang-card-desc">
+              Zamanlar, Present Perfect, Conditionals, Passive, Participle Clauses, Causative, Subjunctive ve Hedging.
+            </p>
+          </div>
         </a>
 
-        <a class="opt" href={u('/arapca')}>
-          <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
-            <rect width="60" height="40" fill="#006c35" />
-            <rect x="14" y="15" width="32" height="3.5" rx="2" fill="#fff" />
-            <rect x="20" y="23" width="20" height="2.5" rx="1.2" fill="#fff" />
-          </svg>
-          <span class="body">
-            <span class="name">Arapça</span>
-            <span class="hi" dir="rtl">A1.1 → B2.1 · RTL & Hareke</span>
-            <span class="sm">Alfabe, Şemsî/Kamerî, ortak kökler, mâzî/muzâri fiiller, izâfet ve harf-i cerler</span>
-          </span>
-          <span class="chip chip-done">{ARABIC_LESSONS.length} Ders</span>
+        <a class="lang-card" href={u('/arapca')}>
+          <div class="lang-card-art">
+            <img
+              src={u('/art/lang-ar.webp')}
+              width="800"
+              height="450"
+              loading="lazy"
+              decoding="async"
+              alt="Güneşli klasik Arap-Endülüs kemerli avlu ve çeşme editoryal illüstrasyonu"
+            />
+            <span class="lang-card-badge">{ARABIC_LESSONS.length} Ders · A1.1–C1.1</span>
+          </div>
+          <div class="lang-card-body">
+            <div class="lang-card-top">
+              <span class="lang-card-name">Arapça</span>
+              <span class="lang-card-meta" dir="rtl">RTL · Hareke Anahtarı · Fusha</span>
+            </div>
+            <p class="lang-card-desc">
+              Alfabe, Şemsî/Kamerî, 3’lü kökler, mâzî/muzâri, illetli fiiller, 10 bab, basın Arapçası ve C1 üslup.
+            </p>
+          </div>
         </a>
 
-        <a class="opt" href={u('/korece')}>
-          <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
-            <rect width="60" height="40" fill="#ffffff" />
-            <circle cx="30" cy="20" r="9.5" fill="#cd2e3a" />
-            <path d="M20.5 20a9.5 9.5 0 0 0 19 0 4.75 4.75 0 0 1-9.5 0 4.75 4.75 0 0 0-9.5 0z" fill="#0047a0" />
-          </svg>
-          <span class="body">
-            <span class="name">Korece</span>
-            <span class="hi">A1.1 → B2.1 · 한글 Hangul</span>
-            <span class="sm">Hangul çözücü, Batchim, SOV ekleri, fiil çekimi, sayılar, bağlaçlar ve düzensizler</span>
-          </span>
-          <span class="chip chip-done">{KOREAN_LESSONS.length} Ders</span>
+        <a class="lang-card" href={u('/korece')}>
+          <div class="lang-card-art">
+            <img
+              src={u('/art/lang-ko.webp')}
+              width="800"
+              height="450"
+              loading="lazy"
+              decoding="async"
+              alt="Seul geleneksel Hanok kafe sokağı ve akçaağaç dalı editoryal illüstrasyonu"
+            />
+            <span class="lang-card-badge">{KOREAN_LESSONS.length} Ders · A1.1–C1.1</span>
+          </div>
+          <div class="lang-card-body">
+            <div class="lang-card-top">
+              <span class="lang-card-name">Korece</span>
+              <span class="lang-card-meta">한글 Hangul Çözücü · TOPIK</span>
+            </div>
+            <p class="lang-card-desc">
+              Hangul, Batchim, SOV ekleri, saygı tonları, isim niteleme, edilgen/ettirgen çatı ve C1 yazı dili.
+            </p>
+          </div>
         </a>
       </div>
     </div>

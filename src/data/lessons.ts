@@ -2,6 +2,7 @@ import { GERMAN_A1_LESSONS } from './german-a1';
 import { GERMAN_A2_LESSONS } from './german-a2';
 import { GERMAN_B_LESSONS } from './german-b';
 import { GERMAN_EXTRA_LESSONS } from './german-extra';
+import { GERMAN_C1_LESSONS } from './german-c1';
 
 export interface GrammarMarker {
   label: string;
@@ -41,13 +42,14 @@ export interface LessonItem {
   quiz?: QuizQuestion[];
 }
 
-export const LEVEL_ORDER = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2.1', 'B2.2'] as const;
+export const LEVEL_ORDER = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2.1', 'B2.2', 'C1.1'] as const;
 
 export const LESSONS: LessonItem[] = [
   ...GERMAN_A1_LESSONS,
   ...GERMAN_A2_LESSONS,
   ...GERMAN_B_LESSONS,
   ...GERMAN_EXTRA_LESSONS,
+  ...GERMAN_C1_LESSONS,
 ].sort((a, b) => {
   const lvlDiff = LEVEL_ORDER.indexOf(a.level as (typeof LEVEL_ORDER)[number]) - LEVEL_ORDER.indexOf(b.level as (typeof LEVEL_ORDER)[number]);
   return lvlDiff !== 0 ? lvlDiff : a.num - b.num;

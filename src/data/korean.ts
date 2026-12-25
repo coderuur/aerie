@@ -1,4 +1,5 @@
 import { KOREAN_EXTRA_LESSONS } from './korean-extra';
+import { KOREAN_C1_LESSONS } from './korean-c1';
 
 export interface HangulBlock {
   char: string;
@@ -114,7 +115,7 @@ export interface KoreanLesson {
   }[];
 }
 
-export const KOREAN_LEVELS = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2.1'] as const;
+export const KOREAN_LEVELS = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2.1', 'B2.2', 'C1.1'] as const;
 
 const KOREAN_CORE_LESSONS: KoreanLesson[] = [
   {
@@ -653,6 +654,7 @@ const KOREAN_CORE_LESSONS: KoreanLesson[] = [
 export const KOREAN_LESSONS: KoreanLesson[] = [
   ...KOREAN_CORE_LESSONS,
   ...KOREAN_EXTRA_LESSONS,
+  ...KOREAN_C1_LESSONS,
 ].sort((a, b) => {
   const lvlDiff =
     KOREAN_LEVELS.indexOf(a.level as (typeof KOREAN_LEVELS)[number]) -

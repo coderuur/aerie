@@ -20,12 +20,26 @@ const grouped = KOREAN_LEVELS.map((lvl) => ({
   currentPath="/korece"
 >
   <div class="wrap page-main">
-    <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1.1–B2.1 · {KOREAN_LESSONS.length} Tam Ders · Hangul Stüdyosu</span>
-    <h1 class="page-h1">Korece: Hangul ve Türkçe Paralelliği</h1>
-    <p class="page-lead">
-      Korece cümle düzeni (Özne + Nesne + Fiil) Türkçeyle birebir aynıdır. Aşağıdaki
-      <strong>Hangul Blok Çözücü</strong>’de heceleri incele, ardından A1’den B2’ye tüm derslere geç.
-    </p>
+    <div class="lang-hero">
+      <div>
+        <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1.1–C1.1 · {KOREAN_LESSONS.length} Tam Ders · Hangul Stüdyosu</span>
+        <h1 class="page-h1">Korece: Hangul ve Türkçe Paralelliği</h1>
+        <p class="page-lead">
+          Hangul’dan TOPIK II yazma kalıplarına ve C1 yazı diline — alttaki <strong>Hangul Blok Çözücü</strong>’yü
+          deneyip A1’den C1’e tüm derslere geç.
+        </p>
+      </div>
+      <figure class="lang-hero-art" style="margin:0;">
+        <img
+          src={u('/art/lang-ko.webp')}
+          width="800"
+          height="450"
+          decoding="async"
+          fetchpriority="high"
+          alt="Seul geleneksel Hanok kafe sokağı ve akçaağaç dalı editoryal illüstrasyonu"
+        />
+      </figure>
+    </div>
 
     <!-- Interactive Hangul Block Decomposer -->
     <section class="hangul-box" data-hangul-solver data-blocks={JSON.stringify(HANGUL_BLOCKS)}>

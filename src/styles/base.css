@@ -920,6 +920,138 @@ dialog.sheet::backdrop { background: #14090c85; backdrop-filter: blur(4px); }
 }
 .source-row strong { color: var(--accent-text); margin-right: 6px; }
 
+/* Editorial Architectural Visuals (Zero-CLS Framed Art) */
+.editorial-panorama {
+  margin-top: 32px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--card-line);
+  background: var(--surface);
+  box-shadow: 0 12px 32px -18px #1d101326;
+}
+.editorial-panorama img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 540;
+  object-fit: cover;
+  display: block;
+}
+
+.lang-card-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+}
+@media (min-width: 720px) {
+  .lang-card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.lang-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1.5px solid var(--card-line-cool);
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.lang-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 34px -18px #c81e2b38;
+}
+.lang-card-art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.lang-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lang-card:hover .lang-card-art img { transform: scale(1.035); }
+.lang-card-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #1d1013d9;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.lang-card-body {
+  padding: 16px 18px 18px;
+  display: grid;
+  gap: 6px;
+}
+.lang-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lang-card-name {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--heading);
+  letter-spacing: -0.4px;
+}
+.lang-card-meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+.lang-card-desc {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.lang-hero {
+  display: grid;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+@media (min-width: 820px) {
+  .lang-hero {
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 28px;
+  }
+}
+.lang-hero-art {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--card-line);
+  background: var(--surface);
+  box-shadow: 0 14px 32px -18px #1d101330;
+}
+.lang-hero-art img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+:root[data-scheme="dark"] .editorial-panorama img,
+:root[data-scheme="dark"] .lang-card-art img,
+:root[data-scheme="dark"] .lang-hero-art img {
+  filter: brightness(0.86) contrast(1.05);
+}
+
 /* Performance: offscreen rendering skip for long catalogs & footer */
 .level-block {
   content-visibility: auto;
@@ -946,7 +1078,8 @@ dialog.sheet::backdrop { background: #14090c85; backdrop-filter: blur(4px); }
   }
   body { background: #fff !important; color: #111 !important; font-size: 11.5pt !important; line-height: 1.5 !important; }
   .site-header, .site-footer, .consent, .pdf-bar, .resume-pill, .progress, .skip,
-  .hareke-bar button, .speak-mini, [data-print-lesson], .breadcrumb, .mk-pop {
+  .hareke-bar button, .speak-mini, [data-print-lesson], .breadcrumb, .mk-pop,
+  .editorial-panorama, .lang-hero-art, .lang-card-art {
     display: none !important;
   }
   .page-main { padding: 0 !important; }

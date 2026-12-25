@@ -19,11 +19,25 @@ const grouped = LEVEL_ORDER.map((lvl) => ({
   currentPath="/almanca"
 >
   <div class="wrap page-main">
-    <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1.1–B2.2 · {LESSONS.length} Tam Ders · Sesli & PDF</span>
-    <h1 class="page-h1">Almanca Gramer Konu Anlatımı</h1>
-    <p class="page-lead">
-      A1.1’den B2.2’ye adım adım Türkçe anlatımlar, tablolar ve interaktif mini alıştırmalar.
-    </p>
+    <div class="lang-hero">
+      <div>
+        <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1.1–C1.1 · {LESSONS.length} Tam Ders · Sesli & PDF</span>
+        <h1 class="page-h1">Almanca Gramer Konu Anlatımı</h1>
+        <p class="page-lead">
+          A1.1’den C1.1’e adım adım Türkçe anlatımlar, tablolar, günlük diyaloglar ve interaktif mini alıştırmalar.
+        </p>
+      </div>
+      <figure class="lang-hero-art" style="margin:0;">
+        <img
+          src={u('/art/lang-de.webp')}
+          width="800"
+          height="450"
+          decoding="async"
+          fetchpriority="high"
+          alt="Berlin kitapçı sokağı ve kırmızı tramvay editoryal illüstrasyonu"
+        />
+      </figure>
+    </div>
 
     <!-- Resume Card (populated from fe:read / fe:last if permitted) -->
     <a class="resume-card" href={u('/almanca')} data-resume-card data-base={base} hidden>

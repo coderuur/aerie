@@ -19,12 +19,26 @@ const grouped = ARABIC_LEVELS.map((lvl) => ({
   currentPath="/arapca"
 >
   <div class="wrap page-main">
-    <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1.1–B2.1 · {ARABIC_LESSONS.length} Tam Ders · RTL & Fusha</span>
-    <h1 class="page-h1">Arapça: Kökler, Fiiller ve Akıcı Okuma</h1>
-    <p class="page-lead">
-      Sağdan sola harf birleşme kuralını kavra, tek tıkla <strong>Harekeli / Harekesiz</strong> geçişiyle
-      kendini test et; ortak köklerden mâzî/muzâri fiil çekimine ve izâfet tamlamasına adım adım ilerle.
-    </p>
+    <div class="lang-hero">
+      <div>
+        <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1.1–C1.1 · {ARABIC_LESSONS.length} Tam Ders · RTL & Fusha</span>
+        <h1 class="page-h1">Arapça: Kökler, Fiiller ve Akıcı Okuma</h1>
+        <p class="page-lead">
+          Sağdan sola harf birleşme kuralından 10 fiil babına, basın Arapçasına ve C1 üslubuna — canlı
+          <strong>Harekeli / Harekesiz</strong> geçişiyle adım adım ilerle.
+        </p>
+      </div>
+      <figure class="lang-hero-art" style="margin:0;">
+        <img
+          src={u('/art/lang-ar.webp')}
+          width="800"
+          height="450"
+          decoding="async"
+          fetchpriority="high"
+          alt="Güneşli klasik Arap-Endülüs kemerli avlu ve çeşme editoryal illüstrasyonu"
+        />
+      </figure>
+    </div>
 
     <div class="hareke-bar">
       <div>
