@@ -7,9 +7,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
 
 const skyVars = [
-  '--sky-day:linear-gradient(to bottom, #cde6f9 calc(var(--hz) * 0), #e9eff0 calc(var(--hz) * 0.58), #fff3e4 calc(var(--hz) * 1), #b5d9dc calc(var(--hz) + 2px), #8ec5cf calc(var(--hz) + 2px + (100% - var(--hz)) * 0.4), #5ca6bd calc(var(--hz) + 2px + (100% - var(--hz)) * 0.72), #346888 100%)',
-  '--sky-sunset:linear-gradient(to bottom, #4c4a82 calc(var(--hz) * 0), #886592 calc(var(--hz) * 0.56), #d68a7c calc(var(--hz) * 0.86), #f9b06d calc(var(--hz) * 1), #957b97 calc(var(--hz) + 2px), #676792 calc(var(--hz) + 2px + (100% - var(--hz)) * 0.45), #394872 100%)',
-  '--sky-night:linear-gradient(to bottom, #070d22 calc(var(--hz) * 0), #101b3d calc(var(--hz) * 0.58), #1e2d5a calc(var(--hz) * 1), #2d4e70 calc(var(--hz) + 2px), #1a3758 calc(var(--hz) + 2px + (100% - var(--hz)) * 0.45), #0c1f36 100%)',
+  '--sky-day:linear-gradient(to bottom, #fdf5f5 calc(var(--hz) * 0), #f9e6e8 calc(var(--hz) * 0.56), #f4d2d6 calc(var(--hz) * 1), #d9adb3 calc(var(--hz) + 2px), #b57a84 calc(var(--hz) + 2px + (100% - var(--hz)) * 0.45), #7b3f4c 100%)',
+  '--sky-sunset:linear-gradient(to bottom, #54121f calc(var(--hz) * 0), #8f1d2c calc(var(--hz) * 0.52), #c8333a calc(var(--hz) * 0.85), #f28b79 calc(var(--hz) * 1), #7c1c29 calc(var(--hz) + 2px), #4c111b calc(var(--hz) + 2px + (100% - var(--hz)) * 0.5), #2a0a10 100%)',
+  '--sky-night:linear-gradient(to bottom, #110509 calc(var(--hz) * 0), #220a11 calc(var(--hz) * 0.55), #3a111d calc(var(--hz) * 1), #2a0d16 calc(var(--hz) + 2px), #1a080e calc(var(--hz) + 2px + (100% - var(--hz)) * 0.5), #0f0407 100%)',
 ].join(';');
 
 const firstCard = DEMO_CARDS[0];
@@ -17,32 +17,20 @@ const homeFaqs = FAQ_GROUPS[0].items;
 ---
 
 <BaseLayout
-  title={`${SITE.name} — Yüksekten Gör, Kalıcı Öğren`}
+  title={`${SITE.name} — Dilleri Yüksekten Kavra`}
   description={SITE.description}
   bodyClass="landing day"
   currentPath="/"
 >
-  <!-- Fixed Multi-Layer Alpine Sky & Floating Summit Stage -->
+  <!-- Fixed Crimson-Alpenglow Sky & Topographic Peak Stage -->
   <div class="d-scene" style={skyVars} aria-hidden="true">
     <div class="d-sky d-sky-day"></div>
     <div class="d-sky d-sky-sunset"></div>
     <div class="d-sky d-sky-night"></div>
+    <div class="d-topo"></div>
     <div class="d-stars"></div>
     <div class="d-sun"></div>
     <div class="d-moon"></div>
-
-    <svg class="d-horizon" viewBox="0 0 1440 160" preserveAspectRatio="none">
-      <path
-        d="M0,160 L0,115 L140,68 L280,108 L450,42 L620,96 L790,54 L960,102 L1150,36 L1320,88 L1440,56 L1440,160 Z"
-        fill="#1c3b5726"
-      />
-    </svg>
-
-    <div class="l-clouds d-clouds">
-      <i></i>
-      <i></i>
-      <i></i>
-    </div>
 
     <svg class="d-glider" viewBox="0 0 120 48" fill="currentColor">
       <path d="M60 27c-9-11-28-19-52-15 16 4 29 12 37 22 4 5 11 6 15 2 4 4 11 3 15-2 8-10 21-18 37-22-24-4-43 4-52 15z" />
@@ -52,60 +40,35 @@ const homeFaqs = FAQ_GROUPS[0].items;
       <div class="d-rays"></div>
       <div class="peak-frame">
         <figure class="peak-pic on" data-pic="1-day">
-          <img
-            src={u('/images/peak-level1-day.webp')}
-            alt="Aerie zirvesi, 1.200m Ana Kamp"
-            loading="eager"
-            decoding="async"
-          />
+          <img src={u('/images/peak-level1-day.webp')} alt="Aerie 1.200m Başlangıç Kampı" loading="eager" decoding="async" />
         </figure>
         <figure class="peak-pic" data-pic="2-day" hidden>
-          <img
-            src={u('/images/peak-level2-day.webp')}
-            alt="Aerie zirvesi, 2.400m Sırt Hattı"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src={u('/images/peak-level2-day.webp')} alt="Aerie 2.400m Geçit Hattı" loading="lazy" decoding="async" />
         </figure>
         <figure class="peak-pic" data-pic="3-day" hidden>
-          <img
-            src={u('/images/peak-level3-day.webp')}
-            alt="Aerie zirvesi, 4.800m Zirve Gözlemevi"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src={u('/images/peak-level3-day.webp')} alt="Aerie 4.800m Doruk" loading="lazy" decoding="async" />
         </figure>
         <figure class="peak-pic" data-pic="3-sunset" hidden>
-          <img
-            src={u('/images/peak-level3-sunset.webp')}
-            alt="Aerie zirvesi, gün batımı"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src={u('/images/peak-level3-sunset.webp')} alt="Aerie kızıl gün batımı" loading="lazy" decoding="async" />
         </figure>
         <figure class="peak-pic" data-pic="3-night" hidden>
-          <img
-            src={u('/images/peak-level3-night.webp')}
-            alt="Aerie zirvesi, yıldızlı gece ve yanan fener"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src={u('/images/peak-level3-night.webp')} alt="Aerie gece doruk feneri" loading="lazy" decoding="async" />
         </figure>
       </div>
     </div>
   </div>
 
-  <!-- Chapter 1: Hero (1.200m · Day) -->
+  <!-- Chapter 1: Editorial Hero -->
   <section class="ch ch-hero" data-level="1" data-light="day">
     <div class="wrap-wide">
       <div class="ch-in">
-        <p class="l-soon"><span class="dot" aria-hidden="true"></span>4 Dil · Almanca, İngilizce, Arapça, Korece</p>
+        <p class="hero-tag"><span class="dot" aria-hidden="true"></span>Açık Dil Stüdyosu · 4 Dil · Sıfır Üyelik</p>
         <h1 class="l-h1">
-          Öğrendiğin kelime <span>dorukta kalsın.</span>
+          Dilleri yüksekten kavra, <span>kalıcı öğren.</span>
         </h1>
         <p class="l-lead">
-          Aerie’de Almanca, İngilizce, Arapça ve Koreceyi Türkçe mantığıyla, sesli kartlar ve
-          etkileşimli alfabe araçlarıyla öğrenirsin. Kelime hazinen genişledikçe irtifan yükselir.
+          Aerie; Almanca, Arapça, Korece ve İngilizceyi ezber yığınına boğmadan, Türkçe mantığı,
+          sesli kart stüdyosu ve etkileşimli alfabe araçlarıyla öğreten bağımsız dil platformudur.
         </p>
 
         <div class="alt-strip" aria-label="İrtifa seviyeleri">
@@ -115,167 +78,157 @@ const homeFaqs = FAQ_GROUPS[0].items;
         </div>
 
         <div class="l-ctas">
-          <a class="btn btn-primary" href={u('/dersler')}>
-            Ücretsiz derslere başla
+          <a class="btn btn-primary" href="#kart-studyosu">
+            4 Dilli Stüdyoyu Dene
           </a>
-          <button class="btn btn-secondary" type="button" data-open="sheet-app">
-            Mobil uygulama habercisi
-          </button>
+          <a class="btn btn-secondary" href={u('/dersler')}>
+            Tüm Derslere Göz At
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Scroll Cue Pill -->
-  <a class="d-cue" href="#gun-kart" data-cue>
-    <span>Kaydır, irtifa yükselsin</span>
+  <!-- Scroll Cue -->
+  <a class="d-cue" href="#kart-studyosu" data-cue>
+    <span>Aşağı in, stüdyoyu aç</span>
     <span class="d-cue-arrow" aria-hidden="true">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 9l6 6 6-6" />
       </svg>
     </span>
   </a>
 
-  <!-- Chapter 2: 4-Language Interactive Flashcard Studio (2.400m · Day) -->
-  <section class="ch" id="gun-kart" data-level="2" data-light="day">
+  <!-- Chapter 2: Aerie Flight Deck Card Studio (Original Wide Architecture) -->
+  <section class="ch" id="kart-studyosu" data-level="2" data-light="day">
     <div class="wrap-wide">
-      <div class="ch-in">
-        <p class="l-kick rv">4 DİLDE CANLI KELİME STÜDYOSU</p>
-        <h2 class="l-h2 rv">Dilini seç, sesli kartı hemen dene</h2>
+      <div class="ch-in ch-wide">
+        <p class="l-kick rv">4 DİLDE ANLIK PRATİK STÜDYOSU</p>
+        <h2 class="l-h2 rv">Dilini seç, telaffuzu dinle, hafızanı ölç</h2>
         <p class="l-p rv">
-          Arapçada sağdan sola kök yapısı, Korecede hece blokları, Almanca ve İngilizcede bağlam içi
-          kullanım: hoparlöre dokun, telaffuzu dinle ve hatırlama hızını seç.
+          Bekleme yok, giriş ekranı yok. Aşağıdan çalışmak istediğin dili seç, klavyeden
+          <code>Space</code> ile kartı çevir ve <code>1–2–3</code> tuşlarıyla ritmini belirle.
         </p>
 
-        <!-- Interactive Language Filter -->
-        <div class="lang-tabs rv" role="group" aria-label="Kart dil filtresi" data-lang-filter>
-          <button class="lang-tab" type="button" data-filter="all" aria-pressed="true">Tümü</button>
-          <button class="lang-tab" type="button" data-filter="de" aria-pressed="false">Almanca</button>
-          <button class="lang-tab" type="button" data-filter="ar" aria-pressed="false">Arapça</button>
-          <button class="lang-tab" type="button" data-filter="ko" aria-pressed="false">Korece</button>
-          <button class="lang-tab" type="button" data-filter="en" aria-pressed="false">İngilizce</button>
-        </div>
-
-        <div class="d-demo rv">
-          <div class="d-eagle" data-eagle data-lines={JSON.stringify(EAGLE_REACTIONS)}>
-            <img src={u('/images/eagle-hello.webp')} data-pose="hi" alt="" class="d-pose on" loading="lazy" />
-            <img src={u('/images/eagle-study.webp')} data-pose="0" alt="" class="d-pose" loading="lazy" />
-            <img src={u('/images/eagle-focus.webp')} data-pose="1" alt="" class="d-pose" loading="lazy" />
-            <img src={u('/images/eagle-star.webp')} data-pose="2" alt="" class="d-pose" loading="lazy" />
-            <span class="d-bubble" data-say aria-live="polite">Hallo! مَرْحَبًا! 안녕!</span>
+        <div
+          class="deck-shell rv"
+          data-demo
+          data-words={JSON.stringify(DEMO_CARDS)}
+          data-new="Yeni"
+          data-review="Tekrar"
+        >
+          <div class="deck-top">
+            <div class="lang-tabs" role="group" aria-label="Dil filtresi" data-lang-filter>
+              <button class="lang-tab" type="button" data-filter="all" aria-pressed="true">Tümü</button>
+              <button class="lang-tab" type="button" data-filter="de" aria-pressed="false">Almanca</button>
+              <button class="lang-tab" type="button" data-filter="ar" aria-pressed="false">Arapça</button>
+              <button class="lang-tab" type="button" data-filter="ko" aria-pressed="false">Korece</button>
+              <button class="lang-tab" type="button" data-filter="en" aria-pressed="false">İngilizce</button>
+            </div>
+            <span class="deck-meter" data-solved>0 kart çözüldü</span>
           </div>
 
-          <div
-            class="demo"
-            data-demo
-            data-words={JSON.stringify(DEMO_CARDS)}
-            data-new="Yeni kelime"
-            data-review="Tekrar"
-          >
-            <div class="phone">
-              <div class="phone-glass">
-                <div class="screen">
-                  <section class="s-card" data-face="q" aria-label="4 dilli kelime kartı">
-                    <div class="s-card-top">
-                      <span class="s-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                          <path d="M6 6l12 12M18 6L6 18" />
-                        </svg>
-                      </span>
-                      <div class="s-prog"><i data-prog style="width: 24%"></i></div>
-                    </div>
+          <div class="deck-prog"><i data-prog style="width: 18%"></i></div>
 
-                    <div class="s-card-tags">
-                      <span class="s-chip s-chip-new" data-tag>Yeni kelime</span>
-                      <button class="s-chip s-chip-known" type="button" data-known>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#18753c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M5 12.5l4.5 4.5L19 7.5" />
-                        </svg>
-                        Zaten biliyorum
-                      </button>
-                    </div>
+          <div class="deck-body">
+            <!-- Left: Interactive Card Surface -->
+            <div class="deck-card" data-face="q">
+              <div class="deck-tags">
+                <span class="deck-badge" data-tag>Almanca · Yeni</span>
+                <button class="deck-sound" type="button" data-speak aria-label="Sesli dinle">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                    <path d="M16.5 8.5a5 5 0 0 1 0 7" />
+                  </svg>
+                  Dinle
+                </button>
+              </div>
 
-                    <div class="s-card-box">
-                      <button
-                        class="s-icon s-round s-sound"
-                        type="button"
-                        data-speak
-                        aria-label="Kelimeyi sesli dinle"
-                        title="Sesli dinle"
-                      >
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M4 9v6h4l5 4V5L8 9H4z" />
-                          <path d="M16.5 8.5a5 5 0 0 1 0 7" />
-                        </svg>
-                      </button>
+              <div class="deck-card-inner">
+                <div class="deck-front">
+                  <div class="deck-word" data-word>{firstCard.word}</div>
+                  <div class="deck-pron" data-pron hidden></div>
+                  <div class="deck-q" data-q>{firstCard.q}</div>
+                </div>
 
-                      <div class="s-front">
-                        <div class="s-word" data-word>{firstCard.word}</div>
-                        <div class="s-pron" data-pron hidden></div>
-                        <div class="s-q" data-q>{firstCard.q}</div>
+                <div class="deck-back" aria-live="polite">
+                  <div class="deck-word" style="font-size:clamp(26px,4vw,34px);" data-word>{firstCard.word}</div>
+                  <div class="deck-pron" data-pron-back hidden></div>
+                  <div class="deck-mean" data-mean>{firstCard.mean}</div>
+                  <div class="deck-kind" data-kind>{firstCard.kind}</div>
+                  <div class="deck-forms" data-forms>
+                    {firstCard.forms.map(([k, v]) => (
+                      <div>
+                        <div class="cap">{k}</div>
+                        <b>{v}</b>
                       </div>
-
-                      <div class="s-back" aria-live="polite">
-                        <div class="s-word s-word-sm" data-word>{firstCard.word}</div>
-                        <div class="s-pron" data-pron-back hidden></div>
-                        <div class="s-mean" data-mean>{firstCard.mean}</div>
-                        <div class="s-kind" data-kind>{firstCard.kind}</div>
-                        <div class="s-forms" data-forms>
-                          {firstCard.forms.map(([k, v]) => (
-                            <div>
-                              <div class="s-cap">{k}</div>
-                              <b>{v}</b>
-                            </div>
-                          ))}
-                        </div>
-                        <div class="s-ex" data-ex-wrap>
-                          <div data-ex>
-                            {firstCard.exParts.map((part) => (part.u ? <u>{part.text}</u> : part.text))}
-                          </div>
-                          <div class="s-ex-tr" data-ex-tr>{firstCard.exTr}</div>
-                        </div>
-                      </div>
+                    ))}
+                  </div>
+                  <div class="deck-ex" data-ex-wrap>
+                    <div data-ex>
+                      {firstCard.exParts.map((part) => (part.u ? <u>{part.text}</u> : part.text))}
                     </div>
+                    <div class="deck-ex-tr" data-ex-tr>{firstCard.exTr}</div>
+                  </div>
+                </div>
+              </div>
 
-                    <div class="s-card-foot">
-                      <button class="s-btn" type="button" data-show>Cevabı göster</button>
-                      <div class="s-rates">
-                        <button class="s-rate s-rate-no" type="button" data-rate="0">
-                          <b>Bilemedim</b>
-                          <span data-next="0">{firstCard.next[0]}</span>
-                        </button>
-                        <button class="s-rate s-rate-hard" type="button" data-rate="1">
-                          <b>Zor bildim</b>
-                          <span data-next="1">{firstCard.next[1]}</span>
-                        </button>
-                        <button class="s-rate s-rate-yes" type="button" data-rate="2">
-                          <b>Bildim</b>
-                          <span data-next="2">{firstCard.next[2]}</span>
-                        </button>
-                      </div>
-                    </div>
-                  </section>
+              <div class="deck-actions">
+                <button class="btn btn-primary btn-block deck-reveal" type="button" data-show>
+                  Cevabı Aç
+                </button>
+                <div class="deck-rates">
+                  <button class="d-rate d-rate-0" type="button" data-rate="0">
+                    <b>Tekrar Et</b>
+                    <span data-next="0">{firstCard.next[0]}</span>
+                  </button>
+                  <button class="d-rate d-rate-1" type="button" data-rate="1">
+                    <b>Zorlandım</b>
+                    <span data-next="1">{firstCard.next[1]}</span>
+                  </button>
+                  <button class="d-rate d-rate-2" type="button" data-rate="2">
+                    <b>Net Bildim</b>
+                    <span data-next="2">{firstCard.next[2]}</span>
+                  </button>
+                </div>
+                <div class="deck-kbd">
+                  <span><kbd>Space</kbd> Çevir</span>
+                  <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Değerlendir</span>
+                  <span><kbd>S</kbd> Sesli Oku</span>
                 </div>
               </div>
             </div>
+
+            <!-- Right: Integrated Obsidian-Crimson Eagle Companion -->
+            <aside class="deck-companion" data-eagle data-lines={JSON.stringify(EAGLE_REACTIONS)}>
+              <div class="eagle-stage" data-eagle-stage>
+                <img src={u('/images/eagle-hello.webp')} data-pose="hi" alt="Aerie kartalı" class="d-pose on" loading="lazy" />
+                <img src={u('/images/eagle-study.webp')} data-pose="0" alt="" class="d-pose" loading="lazy" />
+                <img src={u('/images/eagle-focus.webp')} data-pose="1" alt="" class="d-pose" loading="lazy" />
+                <img src={u('/images/eagle-star.webp')} data-pose="2" alt="" class="d-pose" loading="lazy" />
+              </div>
+              <div class="eagle-quote" data-say aria-live="polite">
+                Hazırsan ilk kartla yükselişe geçelim!
+              </div>
+            </aside>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Chapter 3: 4 Languages Hub (4.800m · Day) -->
+  <!-- Chapter 3: 2x2 Language Matrix -->
   <section class="ch" data-level="3" data-light="day">
     <div class="wrap-wide">
-      <div class="ch-in">
-        <p class="l-kick rv">TÜRKÇE KÖPRÜ İLE 4 DİL</p>
-        <h2 class="l-h2 rv">Her dilin kendi aracı, hepsi açık</h2>
+      <div class="ch-in ch-wide">
+        <p class="l-kick rv">HER DİLİN KENDİ YAPISI, TEK ORTAK SİSTEM</p>
+        <h2 class="l-h2 rv">Dört dil için özel öğrenme stüdyoları</h2>
         <p class="l-p rv">
-          Arapçada hareke anahtarı ve kök bağlantıları, Korecede etkileşimli Hangul blok çözücü,
-          Almancada A1→B2 konu anlatımları ve 120 günlük zirve rotası — e-posta duvarı olmadan.
+          Arapçada sağdan sola harf birleşme ve hareke anahtarı, Korecede canlı Hangul çözücü,
+          Almancada A1→B2 tam gramer haritası ve 120 günlük çalışma planı.
         </p>
 
-        <div class="opts rv">
+        <div class="opts-grid rv">
           <a class="opt" href={u('/almanca')}>
             <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
               <rect width="60" height="13.4" fill="#111" />
@@ -284,10 +237,9 @@ const homeFaqs = FAQ_GROUPS[0].items;
             </svg>
             <span class="body">
               <span class="name">Almanca</span>
-              <span class="hi">Hallo!</span>
-              <span class="sm">A1 → B2 Gramer + 120 Günlük Zirve Rotası</span>
+              <span class="hi">A1 → B2 + 120 Gün</span>
+              <span class="sm">Artikeller, hâller, zamanlar ve canlı testler</span>
             </span>
-            <span aria-hidden="true" style="font-size:20px;color:var(--faint);">→</span>
           </a>
 
           <a class="opt" href={u('/arapca')}>
@@ -298,10 +250,9 @@ const homeFaqs = FAQ_GROUPS[0].items;
             </svg>
             <span class="body">
               <span class="name">Arapça</span>
-              <span class="hi" dir="rtl">مَرْحَبًا!</span>
-              <span class="sm">RTL Alfabe · Harekeli/Harekesiz Anahtar · Türkçe Kökler</span>
+              <span class="hi" dir="rtl">أُفُقٌ · RTL</span>
+              <span class="sm">Hareke anahtarı ve Türkçe ortak kökler</span>
             </span>
-            <span class="chip chip-done">Yeni</span>
           </a>
 
           <a class="opt" href={u('/korece')}>
@@ -312,10 +263,9 @@ const homeFaqs = FAQ_GROUPS[0].items;
             </svg>
             <span class="body">
               <span class="name">Korece</span>
-              <span class="hi">안녕하세요!</span>
-              <span class="sm">İnteraktif Hangul Blok Çözücü · SOV Cümle · Saygı Düzeyleri</span>
+              <span class="hi">한글 · Hangul Çözücü</span>
+              <span class="sm">Hece blokları, SOV cümle ve saygı tonları</span>
             </span>
-            <span class="chip chip-done">Yeni</span>
           </a>
 
           <a class="opt" href={u('/ingilizce')}>
@@ -328,30 +278,30 @@ const homeFaqs = FAQ_GROUPS[0].items;
             </svg>
             <span class="body">
               <span class="name">İngilizce</span>
-              <span class="hi">Hello!</span>
-              <span class="sm">A1 → B2 dersler hazırlanıyor</span>
+              <span class="hi">Yakında</span>
+              <span class="sm">A1 → B2 yeni modüller hazırlanıyor</span>
             </span>
-            <span class="chip chip-new">Yakında</span>
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Chapter 4: Sunset Features -->
+  <!-- Chapter 4: Alpenglow Crimson Bento Features -->
   <section class="ch ch-dark" data-level="3" data-light="sunset">
     <div class="wrap-wide">
-      <div class="ch-in">
-        <p class="l-kick rv">ZİRVEDE DİNLENMEK DE ÖNEMLİ</p>
-        <h2 class="l-h2 rv">Akşam oldu, kartal yuvasında dinleniyor</h2>
+      <div class="ch-in ch-wide">
+        <p class="l-kick rv">EZBER DEĞİL, KALICI REFLEKS</p>
+        <h2 class="l-h2 rv">Gürültüsüz, hızlı ve tamamen açık</h2>
         <p class="l-p rv">
-          Günün dersini bitirince dağlara gün batımı iner. Bugün öğrendiklerin kısa süreli
-          hafızandadır; doğru aralıklarla tekrar ettikçe 4.800m zirveye yerleşir.
+          Aerie seni reklamlarla, zorunlu kayıt ekranlarıyla ya da karmaşık menülerle oyalamaz.
+          Sadece net anlatım, sesli pratik ve kendi hızında ilerleme.
         </p>
 
-        <ul class="d-feats">
+        <ul class="bento-feats">
           {FEATURES.map((f) => (
             <li class="rv">
+              <span class="bento-num">{f.no}</span>
               <b>{f.t}</b>
               <span>{f.s}</span>
             </li>
@@ -361,26 +311,26 @@ const homeFaqs = FAQ_GROUPS[0].items;
     </div>
   </section>
 
-  <!-- Chapter 5: Night Ending + FAQ -->
+  <!-- Chapter 5: Velvet Night Ending + FAQ -->
   <section class="ch ch-dark ch-last" data-level="3" data-light="night">
     <div class="wrap-wide">
-      <div class="ch-in">
-        <p class="l-kick rv">O GÜN HEDEFİN İKİ KATINA ÇIKTIYSAN…</p>
-        <h2 class="l-h2 rv">Gece olur, kartal zirvede uyur</h2>
+      <div class="ch-in ch-wide">
+        <p class="l-kick rv">BUGÜN İLK ADIMI AT</p>
+        <h2 class="l-h2 rv">Kısa günlük tekrarlarla doruğa çık</h2>
         <p class="l-p rv">
-          Aerie’de bir gün işte böyle geçer. Zirve feneri sabaha kadar yanar; yeni uçuş saat
-          04:00’da başlar.
+          Web stüdyosu şu an tamamen ücretsiz ve açık. Mobil sürüm yayına girdiğinde ilk duymak
+          istersen erken erişim listesine adını bırakabilirsin.
         </p>
 
         <div class="d-end rv">
-          <h3>Yarın yeni irtifada görüşürüz</h3>
-          <p>Ücretsiz derslerle bugün başla; mobil uygulama çıktığında ilk sen duy.</p>
+          <h3>İlk 10 dakikanı şimdi başlat</h3>
+          <p>İster Almanca 120 günlük rotaya gir, ister Arapça ve Korece alfabeyi bugün çöz.</p>
           <div class="l-ctas">
             <a class="btn btn-primary" href={u('/dersler')}>
-              Dersleri keşfet
+              Ücretsiz Dersleri Aç
             </a>
             <button class="btn btn-secondary" type="button" data-open="sheet-app">
-              Uygulama çıkınca haber ver
+              Mobil Erken Erişim
             </button>
           </div>
         </div>
@@ -392,7 +342,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
               <p>{item.a}</p>
             </details>
           ))}
-          <a class="d-faq-all" href={u('/sss')}>Tüm sorular →</a>
+          <a class="d-faq-all" href={u('/sss')}>Tüm sık sorulan sorular →</a>
         </div>
       </div>
     </div>
@@ -416,20 +366,55 @@ const homeFaqs = FAQ_GROUPS[0].items;
     );
     document.querySelectorAll('.rv').forEach((el) => rvObs.observe(el));
 
-    // 4-Language Interactive Flashcard Studio
-    document.querySelectorAll<HTMLElement>('[data-demo]').forEach((wrap) => {
-      const allCards: DemoCard[] = JSON.parse(wrap.dataset.words ?? '[]');
-      const cardEl = wrap.querySelector<HTMLElement>('.s-card');
-      if (!cardEl || allCards.length === 0) return;
+    // Aerie Flight Deck Card Studio + Keyboard Shortcuts
+    const deck = document.querySelector<HTMLElement>('[data-demo]');
+    const eaglePanel = document.querySelector<HTMLElement>('[data-eagle]');
+    const eagleStage = document.querySelector<HTMLElement>('[data-eagle-stage]');
 
-      const q = <T extends HTMLElement>(sel: string) => cardEl.querySelector<T>(sel);
+    if (deck) {
+      const allCards: DemoCard[] = JSON.parse(deck.dataset.words ?? '[]');
+      const cardEl = deck.querySelector<HTMLElement>('.deck-card');
+      const solvedEl = deck.querySelector<HTMLElement>('[data-solved]');
+      const progEl = deck.querySelector<HTMLElement>('[data-prog]');
+      const q = <T extends HTMLElement>(sel: string) => cardEl?.querySelector<T>(sel) ?? null;
+
       let activeCards: DemoCard[] = allCards;
       let idx = 0;
-      let count = 0;
-      let autoPlay = !reducedMotion;
-      let timer = 0;
+      let solved = 0;
+
+      const bubble = eaglePanel?.querySelector<HTMLElement>('[data-say]');
+      const lines: string[] = JSON.parse(eaglePanel?.dataset.lines ?? '[]');
+      const initialLine = bubble?.textContent ?? 'Hazırsan ilk kartla yükselişe geçelim!';
+      let resetTimer = 0;
+
+      const setEagle = (pose: string, msg: string) => {
+        eagleStage?.querySelectorAll<HTMLElement>('.d-pose').forEach((img) => {
+          img.classList.toggle('on', img.dataset.pose === pose);
+        });
+        if (bubble) bubble.textContent = msg;
+        if (eagleStage) {
+          eagleStage.classList.remove('pop');
+          void eagleStage.offsetWidth;
+          eagleStage.classList.add('pop');
+        }
+      };
+
+      const speakCurrent = () => {
+        if (!('speechSynthesis' in window) || activeCards.length === 0) return;
+        const c = activeCards[idx % activeCards.length];
+        const btn = q<HTMLButtonElement>('[data-speak]');
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(c.word);
+        utt.lang = c.speechLang;
+        utt.rate = 0.9;
+        btn?.classList.add('speaking');
+        utt.onend = () => btn?.classList.remove('speaking');
+        utt.onerror = () => btn?.classList.remove('speaking');
+        window.speechSynthesis.speak(utt);
+      };
 
       const render = () => {
+        if (!cardEl || activeCards.length === 0) return;
         const c = activeCards[idx % activeCards.length];
         const dir = c.rtl ? 'rtl' : 'ltr';
         cardEl.querySelectorAll<HTMLElement>('[data-word]').forEach((el) => {
@@ -437,9 +422,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
           el.dir = dir;
         });
 
-        const pronFront = q('[data-pron]');
-        const pronBack = q('[data-pron-back]');
-        for (const pEl of [pronFront, pronBack]) {
+        for (const pEl of [q('[data-pron]'), q('[data-pron-back]')]) {
           if (!pEl) continue;
           pEl.textContent = c.pronunciation ?? '';
           pEl.hidden = !c.pronunciation;
@@ -482,7 +465,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
             ...c.forms.map(([label, val]) => {
               const box = document.createElement('div');
               const cap = document.createElement('div');
-              cap.className = 's-cap';
+              cap.className = 'cap';
               cap.textContent = label;
               const b = document.createElement('b');
               b.textContent = val;
@@ -499,56 +482,46 @@ const homeFaqs = FAQ_GROUPS[0].items;
 
         const tag = q('[data-tag]');
         if (tag) {
-          tag.textContent = `${c.langLabel} · ${c.isNew ? (wrap.dataset.new ?? 'Yeni') : (wrap.dataset.review ?? 'Tekrar')}`;
-          tag.classList.toggle('s-chip-rev', !c.isNew);
+          tag.textContent = `${c.langLabel} · ${c.isNew ? (deck.dataset.new ?? 'Yeni') : (deck.dataset.review ?? 'Tekrar')}`;
+          tag.classList.toggle('is-rev', !c.isNew);
         }
-        const known = q('[data-known]');
-        if (known) known.hidden = !c.isNew;
-
-        const prog = q('[data-prog]');
-        if (prog) prog.style.width = `${22 + ((count * 12) % 72)}%`;
+        if (solvedEl) solvedEl.textContent = `${solved} kart çözüldü`;
+        if (progEl) progEl.style.width = `${Math.min(100, 16 + ((solved * 14) % 84))}%`;
       };
 
-      const flip = () => {
-        cardEl.dataset.face = 'a';
+      const reveal = () => {
+        if (cardEl) cardEl.dataset.face = 'a';
       };
 
-      const advance = (rating: number) => {
-        wrap.dispatchEvent(new CustomEvent('rate', { detail: rating }));
+      const rate = (rating: number) => {
+        if (!cardEl) return;
+        setEagle(String(rating), lines[rating] ?? initialLine);
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => setEagle('hi', initialLine), 2600);
+
         q(`[data-rate="${rating}"]`)?.classList.add('hit');
         window.setTimeout(() => {
           cardEl.querySelectorAll('.hit').forEach((el) => el.classList.remove('hit'));
           idx = (idx + 1) % activeCards.length;
-          count += 1;
+          solved += 1;
           cardEl.dataset.face = 'q';
           cardEl.classList.remove('turn');
           void cardEl.offsetWidth;
           cardEl.classList.add('turn');
           render();
-        }, 250);
+        }, 210);
       };
 
-      const stopAuto = () => {
-        autoPlay = false;
-        window.clearTimeout(timer);
-      };
+      q('[data-show]')?.addEventListener('click', reveal);
+      q('[data-speak]')?.addEventListener('click', speakCurrent);
+      cardEl?.querySelectorAll<HTMLButtonElement>('[data-rate]').forEach((btn) => {
+        btn.addEventListener('click', () => rate(Number(btn.dataset.rate)));
+      });
 
-      const tick = () => {
-        if (!autoPlay) return;
-        if (cardEl.dataset.face === 'q') {
-          flip();
-          timer = window.setTimeout(tick, 2700);
-        } else {
-          advance(2);
-          timer = window.setTimeout(tick, 2300);
-        }
-      };
-
-      // Language filter tabs
-      const filterBar = document.querySelector<HTMLElement>('[data-lang-filter]');
+      // Language tabs
+      const filterBar = deck.querySelector<HTMLElement>('[data-lang-filter]');
       filterBar?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          stopAuto();
           const f = btn.dataset.filter ?? 'all';
           filterBar.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
             b.setAttribute('aria-pressed', String(b === btn));
@@ -556,92 +529,37 @@ const homeFaqs = FAQ_GROUPS[0].items;
           activeCards = f === 'all' ? allCards : allCards.filter((c) => c.langKey === f);
           if (activeCards.length === 0) activeCards = allCards;
           idx = 0;
-          cardEl.dataset.face = 'q';
-          cardEl.classList.remove('turn');
-          void cardEl.offsetWidth;
-          cardEl.classList.add('turn');
+          if (cardEl) {
+            cardEl.dataset.face = 'q';
+            cardEl.classList.remove('turn');
+            void cardEl.offsetWidth;
+            cardEl.classList.add('turn');
+          }
           render();
         });
       });
 
-      new IntersectionObserver(
-        ([entry]) => {
-          window.clearTimeout(timer);
-          if (entry.isIntersecting && autoPlay) {
-            timer = window.setTimeout(tick, 1800);
-          }
-        },
-        { threshold: 0.45 }
-      ).observe(wrap);
+      // Keyboard shortcuts when deck is in view and no input is focused
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || document.querySelector('dialog[open]')) return;
+        const rect = deck.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
 
-      q('[data-show]')?.addEventListener('click', () => {
-        stopAuto();
-        flip();
-      });
-
-      q('[data-known]')?.addEventListener('click', () => {
-        stopAuto();
-        advance(2);
-      });
-
-      cardEl.querySelectorAll<HTMLButtonElement>('[data-rate]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          stopAuto();
-          advance(Number(btn.dataset.rate));
-        });
-      });
-
-      const speakBtn = q<HTMLButtonElement>('[data-speak]');
-      speakBtn?.addEventListener('click', () => {
-        stopAuto();
-        if (!('speechSynthesis' in window)) return;
-        const c = activeCards[idx % activeCards.length];
-        window.speechSynthesis.cancel();
-        const utt = new SpeechSynthesisUtterance(c.word);
-        utt.lang = c.speechLang;
-        utt.rate = 0.9;
-        speakBtn.classList.add('speaking');
-        utt.onend = () => speakBtn.classList.remove('speaking');
-        utt.onerror = () => speakBtn.classList.remove('speaking');
-        window.speechSynthesis.speak(utt);
+        if (e.code === 'Space' && cardEl?.dataset.face === 'q') {
+          e.preventDefault();
+          reveal();
+        } else if (cardEl?.dataset.face === 'a' && (e.key === '1' || e.key === '2' || e.key === '3')) {
+          rate(Number(e.key) - 1);
+        } else if (e.key.toLowerCase() === 's') {
+          speakCurrent();
+        }
       });
 
       render();
-    });
-
-    // Reactive Eagle Mascot
-    const eagleBox = document.querySelector<HTMLElement>('[data-eagle]');
-    const demoBox = document.querySelector<HTMLElement>('[data-demo]');
-    if (eagleBox && demoBox) {
-      const bubble = eagleBox.querySelector<HTMLElement>('[data-say]');
-      const lines: string[] = JSON.parse(eagleBox.dataset.lines ?? '[]');
-      const initialLine = bubble?.textContent ?? 'Hallo! مَرْحَبًا! 안녕!';
-      let resetTimer = 0;
-
-      const setPose = (pose: string, line: string) => {
-        eagleBox.querySelectorAll<HTMLElement>('.d-pose').forEach((img) => {
-          img.classList.toggle('on', img.dataset.pose === pose);
-        });
-        if (bubble) bubble.textContent = line;
-        eagleBox.classList.remove('pop');
-        void eagleBox.offsetWidth;
-        eagleBox.classList.add('pop');
-      };
-
-      demoBox.addEventListener('rate', (e) => {
-        const rating = (e as CustomEvent<number>).detail;
-        setPose(String(rating), lines[rating] ?? initialLine);
-        window.clearTimeout(resetTimer);
-        resetTimer = window.setTimeout(() => setPose('hi', initialLine), 2500);
-      });
-
-      new IntersectionObserver(
-        ([entry]) => eagleBox.classList.toggle('up', entry.isIntersecting),
-        { threshold: 0.28 }
-      ).observe(demoBox);
     }
 
-    // Scroll-Driven Sky & Altitude Stage
+    // Scroll-Driven Crimson Alpenglow Sky & Peak Switcher
     const body = document.body;
     const cue = document.querySelector<HTMLElement>('[data-cue]');
     const stage = document.querySelector<HTMLElement>('[data-stage]');
@@ -707,7 +625,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
       stage.classList.remove('up');
       void stage.offsetWidth;
       stage.classList.add('up');
-      window.setTimeout(() => stage.classList.remove('up'), 2600);
+      window.setTimeout(() => stage.classList.remove('up'), 2400);
     };
 
     const switchPeak = async (level: string, light: string) => {
