@@ -920,6 +920,16 @@ dialog.sheet::backdrop { background: #14090c85; backdrop-filter: blur(4px); }
 }
 .source-row strong { color: var(--accent-text); margin-right: 6px; }
 
+/* Performance: offscreen rendering skip for long catalogs & footer */
+.level-block {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+
 /* Dedicated Print / PDF Stylesheet */
 @media print {
   :root, :root[data-theme="dark"] {

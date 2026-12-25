@@ -1,0 +1,18 @@
+{
+  "name": "Aerie — 4 Dilde Açık Dil Stüdyosu",
+  "short_name": "Aerie",
+  "description": "Almanca, İngilizce, Arapça ve Korece için CEFR uyumlu 104 tam ders, sesli kelime stüdyosu ve temiz PDF çıktısı.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf6f6",
+  "theme_color": "#c81e2b",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

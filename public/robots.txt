@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://coderuur.github.io/aerie/sitemap.xml
