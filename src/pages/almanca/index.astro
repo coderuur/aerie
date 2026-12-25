@@ -141,8 +141,8 @@ const grouped = LEVEL_ORDER.map((lvl) => ({
 
     // Hydrate local reading progress (fe:read & fe:last)
     try {
-      const read = JSON.parse(localStorage.getItem('fe:read') ?? '{}');
-      const last = localStorage.getItem('fe:last');
+      const read = JSON.parse(localStorage.getItem('aerie:read') ?? '{}');
+      const last = localStorage.getItem('aerie:last');
       const lastEntry = last ? read[last] : null;
       const card = document.querySelector<HTMLAnchorElement>('[data-resume-card]');
       const base = card?.dataset.base ?? '';

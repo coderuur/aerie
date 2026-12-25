@@ -23,7 +23,7 @@ const totalTracked = SUMMIT_PHASES.reduce((acc, p) => acc + p.days.length, 0);
     <h1 class="page-h1">Kartal’ın 120 Günlük Zirve Rotası</h1>
     <p class="page-lead">
       Ana Kamptan B2 zirvesine kadar sistemli çalışma planı. Hesap açmaya gerek yok; tamamladığın
-      günler yalnızca bu cihazda (<code>fe:120</code>) saklanır.
+      günler yalnızca bu cihazda (<code>aerie:120</code>) saklanır.
     </p>
 
     <div class="resume-card" style="cursor:default;" data-plan-root data-total={totalTracked}>
@@ -64,7 +64,7 @@ const totalTracked = SUMMIT_PHASES.reduce((acc, p) => acc + p.days.length, 0);
   </div>
 
   <script>
-    const KEY = 'fe:120';
+    const KEY = 'aerie:120';
     const rootEl = document.querySelector<HTMLElement>('[data-plan-root]');
     const totalTracked = Number(rootEl?.dataset.total ?? '0');
 

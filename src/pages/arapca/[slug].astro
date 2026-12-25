@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ARABIC_LESSONS, type ArabicLesson } from '../../data/languages';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return ARABIC_LESSONS.map((lesson) => ({
+    params: { slug: lesson.slug },
+    props: { lesson },
+  }));
+}
+
+interface Props {
+  lesson: ArabicLesson;
+}
+
+const { lesson } = Astro.props;
+const idx = ARABIC_LESSONS.findIndex((l) => l.slug === lesson.slug);
+const prev = idx > 0 ? ARABIC_LESSONS[idx - 1] : null;
+const next = idx >= 0 && idx < ARABIC_LESSONS.length - 1 ? ARABIC_LESSONS[idx + 1] : null;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => `${base}${p}`;
+---
+
+<BaseLayout
+  title={`Arapça: ${lesson.title} — ${SITE.name}`}
+  description={lesson.shortDesc}
+  currentPath={`/arapca/${lesson.slug}`}
+>
+  <article class="wrap page-main">
+    <nav class="breadcrumb" aria-label="Konum">
+      <a href={u('/arapca')}>Arapça</a>
+      <span aria-hidden="true">/</span>
+      <span>{lesson.altitude}</span>
+    </nav>
+
+    <h1 class="page-h1">{lesson.title}</h1>
+    <p class="page-lead">{lesson.shortDesc}</p>
+
+    <div class="hareke-bar">
+      <div>
+        <strong style="color:var(--heading);">Hareke Anahtarı</strong>
+        <span style="display:block;font-size:14px;color:var(--muted);">
+          Harekeleri gizleyip kelimeleri doğal gazete yazısı gibi okumayı dene.
+        </span>
+      </div>
+      <button class="btn btn-primary btn-sm" type="button" data-ar-toggle aria-pressed="true">
+        Harekeler: Açık
+      </button>
+    </div>
+
+    <div class="callout">
+      <b>Kısaca bu derste</b>
+      <ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:4px;">
+        {lesson.summaryPoints.map((pt) => (
+          <li>{pt}</li>
+        ))}
+      </ul>
+    </div>
+
+    {lesson.sections.map((sec) => (
+      <section>
+        <h2 class="sec" id={sec.id}>
+          <span class="sec-no">{sec.no}</span>
+          <span class="sec-title">{sec.title}</span>
+        </h2>
+        {sec.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        {sec.letterTable && (
+          <div style="overflow-x:auto;">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th>Harf</th>
+                  <th>Yalın</th>
+                  <th>Başta</th>
+                  <th>Ortada</th>
+                  <th>Sonda</th>
+                  <th>Ses</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sec.letterTable.map((row) => (
+                  <tr>
+                    <td><strong>{row.name}</strong></td>
+                    <td class="ar-text">{row.isolated}</td>
+                    <td class="ar-text">{row.initial}</td>
+                    <td class="ar-text">{row.medial}</td>
+                    <td class="ar-text">{row.final}</td>
+                    <td><strong>{row.sound}</strong></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {sec.examples && (
+          <div style="display:grid;gap:10px;margin:16px 0;">
+            {sec.examples.map((ex) => (
+              <div class="ar-row">
+                <div>
+                  <strong style="color:var(--heading);">{ex.tr}</strong>
+                  <div style="font-size:14px;color:var(--muted);">Okunuş: {ex.translit}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span
+                    class="ar-text"
+                    style="font-weight:700;color:var(--heading);"
+                    data-ar-word
+                    data-voweled={ex.voweled}
+                    data-plain={ex.plain}
+                  >
+                    {ex.voweled}
+                  </span>
+                  <button
+                    class="speak-mini"
+                    type="button"
+                    data-speak-ar={ex.voweled}
+                    aria-label={`${ex.translit} telaffuzunu dinle`}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                      <path d="M16.5 8.5a5 5 0 0 1 0 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {sec.callout && (
+          <div class="callout">
+            <b>{sec.callout.title}</b>
+            <span>{sec.callout.body}</span>
+          </div>
+        )}
+      </section>
+    ))}
+
+    <section class="quiz-box">
+      <h2 style="margin:0;font-family:var(--font-head);color:var(--heading);font-size:24px;">
+        Hızlı Pekiştirme Alıştırması
+      </h2>
+      {lesson.quiz.map((q, qi) => (
+        <div class="quiz-q" data-q-idx={qi} data-correct={q.correct} data-exp={q.explanation}>
+          <div style="font-weight:700;color:var(--heading);">{qi + 1}. {q.prompt}</div>
+          <div class="quiz-opts">
+            {q.options.map((opt, oi) => (
+              <button class="quiz-opt" type="button" data-opt={oi}>{opt}</button>
+            ))}
+          </div>
+          <div class="quiz-fb" data-fb hidden></div>
+        </div>
+      ))}
+    </section>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap;">
+      {prev ? (
+        <a class="btn btn-secondary btn-sm" href={u(`/arapca/${prev.slug}`)}>← {prev.title}</a>
+      ) : (
+        <a class="btn btn-secondary btn-sm" href={u('/arapca')}>← Tüm Arapça dersleri</a>
+      )}
+      {next && (
+        <a class="btn btn-primary btn-sm" href={u(`/arapca/${next.slug}`)}>{next.title} →</a>
+      )}
+    </div>
+  </article>
+
+  <script>
+    let voweled = true;
+    const toggle = document.querySelector<HTMLButtonElement>('[data-ar-toggle]');
+    toggle?.addEventListener('click', () => {
+      voweled = !voweled;
+      toggle.setAttribute('aria-pressed', String(voweled));
+      toggle.textContent = voweled ? 'Harekeler: Açık' : 'Harekeler: Gizli';
+      document.querySelectorAll<HTMLElement>('[data-ar-word]').forEach((el) => {
+        el.textContent = voweled ? (el.dataset.voweled ?? '') : (el.dataset.plain ?? '');
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-speak-ar]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(btn.dataset.speakAr ?? '');
+        utt.lang = 'ar-SA';
+        utt.rate = 0.85;
+        window.speechSynthesis.speak(utt);
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-q-idx]').forEach((box) => {
+      const correct = Number(box.dataset.correct);
+      const exp = box.dataset.exp ?? '';
+      const fb = box.querySelector<HTMLElement>('[data-fb]');
+      const btns = [...box.querySelectorAll<HTMLButtonElement>('[data-opt]')];
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.opt);
+          btns.forEach((b, i) => {
+            b.classList.remove('is-right', 'is-wrong');
+            if (i === correct) b.classList.add('is-right');
+            else if (i === picked) b.classList.add('is-wrong');
+          });
+          if (fb) {
+            fb.textContent = (picked === correct ? 'Doğru! ' : 'Tekrar bak: ') + exp;
+            fb.hidden = false;
+          }
+        });
+      });
+    });
+  </script>
+</BaseLayout>

@@ -131,7 +131,7 @@
   height: 58px;
   font-family: var(--font-body);
   cursor: pointer;
-  background: #e06d1b;
+  background: #1b6b53;
   border: 0;
   border-radius: 18px;
   justify-content: center;
@@ -139,7 +139,7 @@
   font-size: 19px;
   font-weight: 700;
   display: flex;
-  box-shadow: 0 5px #9c3f04;
+  box-shadow: 0 5px #0f4233;
 }
 .s-btn:active { transform: translateY(4px); box-shadow: none; }
 .s-card { background: #e3f1fb; position: absolute; inset: 0; }
@@ -196,7 +196,9 @@
 .s-forms b { font-size: 15px; }
 .s-forms .s-cap { margin: 0 0 3px; }
 .s-ex { border-top: 1.5px solid #edf4f8; margin-top: 22px; padding-top: 16px; font-size: 16px; font-weight: 600; line-height: 1.45; }
-.s-ex u { border-bottom: 2px solid #e06d1b; text-decoration: none; }
+.s-pron { color: #566064; font-size: 15px; font-weight: 700; margin-top: 4px; }
+.s-word[dir="rtl"], .s-q[dir="rtl"], .s-ex[dir="rtl"] { font-family: var(--font-ar); }
+.s-ex u { border-bottom: 2px solid #d97706; text-decoration: none; }
 .s-ex-tr { color: #5b6166; margin-top: 2px; font-size: 14px; font-weight: 400; }
 .s-card-foot { position: absolute; bottom: 34px; left: 16px; right: 16px; }
 .s-rates { gap: 10px; display: none; }
@@ -409,16 +411,18 @@
 
 /* Chapters */
 .day .ch:not(.ch-dark) {
-  --heading: #142638;
-  --text: #383a38;
-  --muted: #5b6166;
-  --accent-text: #c8580a;
-  --line: #ebe9e4;
-  --line-2: #dfdacf;
+  --heading: #122333;
+  --text: #333938;
+  --muted: #566064;
+  --accent: #1b6b53;
+  --accent-text: #155945;
+  --accent-deep: #0f4233;
+  --line: #e7ebe8;
+  --line-2: #d6ded9;
   --surface: #ffffff;
-  --surface-2: #faf8f3;
-  --cream: #fff2e6;
-  --card-line: #f0e1d4;
+  --surface-2: #f8faf8;
+  --cream: #e4f3ec;
+  --card-line: #dce6e1;
   color: var(--text);
 }
 .ch { z-index: 1; align-items: center; min-height: 100vh; padding: 96px 0; display: flex; position: relative; }

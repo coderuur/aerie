@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/day-home.css';
-import { DEMO_CARDS, EAGLE_REACTIONS, FAQ_GROUPS, FEATURES, SITE } from '../data/site';
+import { ALTITUDE_LEVELS, DEMO_CARDS, EAGLE_REACTIONS, FAQ_GROUPS, FEATURES, SITE } from '../data/site';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
@@ -17,7 +17,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
 ---
 
 <BaseLayout
-  title={`${SITE.name}: Almanca ve İngilizce Kelime Uygulaması`}
+  title={`${SITE.name} — Yüksekten Gör, Kalıcı Öğren`}
   description={SITE.description}
   bodyClass="landing day"
   currentPath="/"
@@ -31,7 +31,6 @@ const homeFaqs = FAQ_GROUPS[0].items;
     <div class="d-sun"></div>
     <div class="d-moon"></div>
 
-    <!-- Distant Alpine Silhouette -->
     <svg class="d-horizon" viewBox="0 0 1440 160" preserveAspectRatio="none">
       <path
         d="M0,160 L0,115 L140,68 L280,108 L450,42 L620,96 L790,54 L960,102 L1150,36 L1320,88 L1440,56 L1440,160 Z"
@@ -45,7 +44,6 @@ const homeFaqs = FAQ_GROUPS[0].items;
       <i></i>
     </div>
 
-    <!-- Ambient Gliding Eagle Silhouette -->
     <svg class="d-glider" viewBox="0 0 120 48" fill="currentColor">
       <path d="M60 27c-9-11-28-19-52-15 16 4 29 12 37 22 4 5 11 6 15 2 4 4 11 3 15-2 8-10 21-18 37-22-24-4-43 4-52 15z" />
     </svg>
@@ -56,7 +54,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
         <figure class="peak-pic on" data-pic="1-day">
           <img
             src={u('/images/peak-level1-day.webp')}
-            alt="Kartalın zirvesi, 1. seviye: Sabah yuvası"
+            alt="Aerie zirvesi, 1.200m Ana Kamp"
             loading="eager"
             decoding="async"
           />
@@ -64,7 +62,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
         <figure class="peak-pic" data-pic="2-day" hidden>
           <img
             src={u('/images/peak-level2-day.webp')}
-            alt="Kartalın zirvesi, 2. seviye: Gözetleme kulesi ve şelale"
+            alt="Aerie zirvesi, 2.400m Sırt Hattı"
             loading="lazy"
             decoding="async"
           />
@@ -72,7 +70,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
         <figure class="peak-pic" data-pic="3-day" hidden>
           <img
             src={u('/images/peak-level3-day.webp')}
-            alt="Kartalın zirvesi, 3. seviye: Zirve gözlemevi"
+            alt="Aerie zirvesi, 4.800m Zirve Gözlemevi"
             loading="lazy"
             decoding="async"
           />
@@ -80,7 +78,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
         <figure class="peak-pic" data-pic="3-sunset" hidden>
           <img
             src={u('/images/peak-level3-sunset.webp')}
-            alt="Kartalın zirvesi, gün batımı: Ders bitti, kartal dinleniyor"
+            alt="Aerie zirvesi, gün batımı"
             loading="lazy"
             decoding="async"
           />
@@ -88,7 +86,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
         <figure class="peak-pic" data-pic="3-night" hidden>
           <img
             src={u('/images/peak-level3-night.webp')}
-            alt="Kartalın zirvesi, gece: Kartal yuvasında uyuyor, fener yanıyor"
+            alt="Aerie zirvesi, yıldızlı gece ve yanan fener"
             loading="lazy"
             decoding="async"
           />
@@ -97,25 +95,32 @@ const homeFaqs = FAQ_GROUPS[0].items;
     </div>
   </div>
 
-  <!-- Chapter 1: Hero (Level 1 · Day) -->
+  <!-- Chapter 1: Hero (1.200m · Day) -->
   <section class="ch ch-hero" data-level="1" data-light="day">
     <div class="wrap-wide">
       <div class="ch-in">
-        <p class="l-soon"><span class="dot" aria-hidden="true"></span>Yakında, iPhone ve Android</p>
+        <p class="l-soon"><span class="dot" aria-hidden="true"></span>4 Dil · Almanca, İngilizce, Arapça, Korece</p>
         <h1 class="l-h1">
-          Öğrendiğin kelime <span>zirvede kalsın.</span>
+          Öğrendiğin kelime <span>dorukta kalsın.</span>
         </h1>
         <p class="l-lead">
-          FlashEagle’da Almanca ve İngilizce kelimeleri sana özel aralıklı tekrar algoritmasıyla
-          öğrenirsin. Kelime hazinen her gün genişlerken dağ zirven de seninle yükselir.
+          Aerie’de Almanca, İngilizce, Arapça ve Koreceyi Türkçe mantığıyla, sesli kartlar ve
+          etkileşimli alfabe araçlarıyla öğrenirsin. Kelime hazinen genişledikçe irtifan yükselir.
         </p>
+
+        <div class="alt-strip" aria-label="İrtifa seviyeleri">
+          {ALTITUDE_LEVELS.map((a) => (
+            <span class="alt-pill"><b>{a.meters}</b> {a.name} ({a.code})</span>
+          ))}
+        </div>
+
         <div class="l-ctas">
-          <button class="btn btn-primary" type="button" data-open="sheet-app">
-            Uygulama çıkınca haber ver
-          </button>
-          <a class="btn btn-secondary" href={u('/dersler')}>
-            Ücretsiz dil bilgisi derslerine bak
+          <a class="btn btn-primary" href={u('/dersler')}>
+            Ücretsiz derslere başla
           </a>
+          <button class="btn btn-secondary" type="button" data-open="sheet-app">
+            Mobil uygulama habercisi
+          </button>
         </div>
       </div>
     </div>
@@ -123,7 +128,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
 
   <!-- Scroll Cue Pill -->
   <a class="d-cue" href="#gun-kart" data-cue>
-    <span>Kaydır, uçuş başlasın</span>
+    <span>Kaydır, irtifa yükselsin</span>
     <span class="d-cue-arrow" aria-hidden="true">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 9l6 6 6-6" />
@@ -131,29 +136,35 @@ const homeFaqs = FAQ_GROUPS[0].items;
     </span>
   </a>
 
-  <!-- Chapter 2: Interactive Flashcard Demo (Level 2 · Day) -->
+  <!-- Chapter 2: 4-Language Interactive Flashcard Studio (2.400m · Day) -->
   <section class="ch" id="gun-kart" data-level="2" data-light="day">
     <div class="wrap-wide">
       <div class="ch-in">
-        <p class="l-kick rv">KİŞİYE ÖZEL TEKRAR ALGORİTMASI İLE ÇALIŞ</p>
-        <h2 class="l-h2 rv">Bu zirvede hiçbir tekrar rastgele değil</h2>
+        <p class="l-kick rv">4 DİLDE CANLI KELİME STÜDYOSU</p>
+        <h2 class="l-h2 rv">Dilini seç, sesli kartı hemen dene</h2>
         <p class="l-p rv">
-          Kelimeyi görür, anlamını zihninden yoklarsın. Sonra cevaba bakıp ne kadar kolay
-          hatırladığını seçersin. FlashEagle seçimlerine göre ritmini öğrenir ve kelimeyi tam
-          unutmak üzereyken yeniden karşına çıkarır.
+          Arapçada sağdan sola kök yapısı, Korecede hece blokları, Almanca ve İngilizcede bağlam içi
+          kullanım: hoparlöre dokun, telaffuzu dinle ve hatırlama hızını seç.
         </p>
 
+        <!-- Interactive Language Filter -->
+        <div class="lang-tabs rv" role="group" aria-label="Kart dil filtresi" data-lang-filter>
+          <button class="lang-tab" type="button" data-filter="all" aria-pressed="true">Tümü</button>
+          <button class="lang-tab" type="button" data-filter="de" aria-pressed="false">Almanca</button>
+          <button class="lang-tab" type="button" data-filter="ar" aria-pressed="false">Arapça</button>
+          <button class="lang-tab" type="button" data-filter="ko" aria-pressed="false">Korece</button>
+          <button class="lang-tab" type="button" data-filter="en" aria-pressed="false">İngilizce</button>
+        </div>
+
         <div class="d-demo rv">
-          <!-- Reactive Eagle Mascot -->
           <div class="d-eagle" data-eagle data-lines={JSON.stringify(EAGLE_REACTIONS)}>
             <img src={u('/images/eagle-hello.webp')} data-pose="hi" alt="" class="d-pose on" loading="lazy" />
             <img src={u('/images/eagle-study.webp')} data-pose="0" alt="" class="d-pose" loading="lazy" />
             <img src={u('/images/eagle-focus.webp')} data-pose="1" alt="" class="d-pose" loading="lazy" />
             <img src={u('/images/eagle-star.webp')} data-pose="2" alt="" class="d-pose" loading="lazy" />
-            <span class="d-bubble" data-say aria-live="polite">Hallo! Hello!</span>
+            <span class="d-bubble" data-say aria-live="polite">Hallo! مَرْحَبًا! 안녕!</span>
           </div>
 
-          <!-- Realistic Phone Frame -->
           <div
             class="demo"
             data-demo
@@ -164,7 +175,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
             <div class="phone">
               <div class="phone-glass">
                 <div class="screen">
-                  <section class="s-card" data-face="q" aria-label="İnteraktif kelime kartı örneği">
+                  <section class="s-card" data-face="q" aria-label="4 dilli kelime kartı">
                     <div class="s-card-top">
                       <span class="s-icon" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -200,11 +211,13 @@ const homeFaqs = FAQ_GROUPS[0].items;
 
                       <div class="s-front">
                         <div class="s-word" data-word>{firstCard.word}</div>
+                        <div class="s-pron" data-pron hidden></div>
                         <div class="s-q" data-q>{firstCard.q}</div>
                       </div>
 
                       <div class="s-back" aria-live="polite">
                         <div class="s-word s-word-sm" data-word>{firstCard.word}</div>
+                        <div class="s-pron" data-pron-back hidden></div>
                         <div class="s-mean" data-mean>{firstCard.mean}</div>
                         <div class="s-kind" data-kind>{firstCard.kind}</div>
                         <div class="s-forms" data-forms>
@@ -215,7 +228,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
                             </div>
                           ))}
                         </div>
-                        <div class="s-ex">
+                        <div class="s-ex" data-ex-wrap>
                           <div data-ex>
                             {firstCard.exParts.map((part) => (part.u ? <u>{part.text}</u> : part.text))}
                           </div>
@@ -251,15 +264,15 @@ const homeFaqs = FAQ_GROUPS[0].items;
     </div>
   </section>
 
-  <!-- Chapter 3: Grammar Hub Teaser (Level 3 · Day) -->
+  <!-- Chapter 3: 4 Languages Hub (4.800m · Day) -->
   <section class="ch" data-level="3" data-light="day">
     <div class="wrap-wide">
       <div class="ch-in">
-        <p class="l-kick rv">DİLİ BÜTÜN OLARAK ÖĞREN</p>
-        <h2 class="l-h2 rv">Gramer sitede, kelimeler uygulamada</h2>
+        <p class="l-kick rv">TÜRKÇE KÖPRÜ İLE 4 DİL</p>
+        <h2 class="l-h2 rv">Her dilin kendi aracı, hepsi açık</h2>
         <p class="l-p rv">
-          Web sitesinde Türkçe mantığıyla yazılmış ücretsiz konu anlatımlarını çalış ve mini
-          alıştırmaları çöz. Kelime pratiği için ise Kartal seni telefonundaki uygulamada bekliyor.
+          Arapçada hareke anahtarı ve kök bağlantıları, Korecede etkileşimli Hangul blok çözücü,
+          Almancada A1→B2 konu anlatımları ve 120 günlük zirve rotası — e-posta duvarı olmadan.
         </p>
 
         <div class="opts rv">
@@ -270,11 +283,39 @@ const homeFaqs = FAQ_GROUPS[0].items;
               <rect y="26.6" width="60" height="13.4" fill="#ffce00" />
             </svg>
             <span class="body">
-              <span class="name">Almanca Gramer</span>
+              <span class="name">Almanca</span>
               <span class="hi">Hallo!</span>
-              <span class="sm">A1 → B2 · Konular + 120 Günlük Zirve Planı</span>
+              <span class="sm">A1 → B2 Gramer + 120 Günlük Zirve Rotası</span>
             </span>
             <span aria-hidden="true" style="font-size:20px;color:var(--faint);">→</span>
+          </a>
+
+          <a class="opt" href={u('/arapca')}>
+            <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+              <rect width="60" height="40" fill="#006c35" />
+              <rect x="14" y="15" width="32" height="3.5" rx="2" fill="#fff" />
+              <rect x="20" y="23" width="20" height="2.5" rx="1.2" fill="#fff" />
+            </svg>
+            <span class="body">
+              <span class="name">Arapça</span>
+              <span class="hi" dir="rtl">مَرْحَبًا!</span>
+              <span class="sm">RTL Alfabe · Harekeli/Harekesiz Anahtar · Türkçe Kökler</span>
+            </span>
+            <span class="chip chip-done">Yeni</span>
+          </a>
+
+          <a class="opt" href={u('/korece')}>
+            <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+              <rect width="60" height="40" fill="#ffffff" />
+              <circle cx="30" cy="20" r="9.5" fill="#cd2e3a" />
+              <path d="M20.5 20a9.5 9.5 0 0 0 19 0 4.75 4.75 0 0 1-9.5 0 4.75 4.75 0 0 0-9.5 0z" fill="#0047a0" />
+            </svg>
+            <span class="body">
+              <span class="name">Korece</span>
+              <span class="hi">안녕하세요!</span>
+              <span class="sm">İnteraktif Hangul Blok Çözücü · SOV Cümle · Saygı Düzeyleri</span>
+            </span>
+            <span class="chip chip-done">Yeni</span>
           </a>
 
           <a class="opt" href={u('/ingilizce')}>
@@ -286,9 +327,9 @@ const homeFaqs = FAQ_GROUPS[0].items;
               <path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="6.5" />
             </svg>
             <span class="body">
-              <span class="name">İngilizce Gramer</span>
+              <span class="name">İngilizce</span>
               <span class="hi">Hello!</span>
-              <span class="sm">Konular hazırlanıyor</span>
+              <span class="sm">A1 → B2 dersler hazırlanıyor</span>
             </span>
             <span class="chip chip-new">Yakında</span>
           </a>
@@ -297,7 +338,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
     </div>
   </section>
 
-  <!-- Chapter 4: Sunset Features (Level 3 · Sunset) -->
+  <!-- Chapter 4: Sunset Features -->
   <section class="ch ch-dark" data-level="3" data-light="sunset">
     <div class="wrap-wide">
       <div class="ch-in">
@@ -305,7 +346,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
         <h2 class="l-h2 rv">Akşam oldu, kartal yuvasında dinleniyor</h2>
         <p class="l-p rv">
           Günün dersini bitirince dağlara gün batımı iner. Bugün öğrendiklerin kısa süreli
-          hafızandadır; doğru aralıklarla tekrar ettikçe kalıcı zirveye yerleşir.
+          hafızandadır; doğru aralıklarla tekrar ettikçe 4.800m zirveye yerleşir.
         </p>
 
         <ul class="d-feats">
@@ -320,27 +361,27 @@ const homeFaqs = FAQ_GROUPS[0].items;
     </div>
   </section>
 
-  <!-- Chapter 5: Night Ending + FAQ (Level 3 · Night) -->
+  <!-- Chapter 5: Night Ending + FAQ -->
   <section class="ch ch-dark ch-last" data-level="3" data-light="night">
     <div class="wrap-wide">
       <div class="ch-in">
         <p class="l-kick rv">O GÜN HEDEFİN İKİ KATINA ÇIKTIYSAN…</p>
         <h2 class="l-h2 rv">Gece olur, kartal zirvede uyur</h2>
         <p class="l-p rv">
-          Kartalın bir günü işte böyle geçer. Zirve feneri sabaha kadar yanar; yeni gün saat
-          04:00’da yeniden başlar.
+          Aerie’de bir gün işte böyle geçer. Zirve feneri sabaha kadar yanar; yeni uçuş saat
+          04:00’da başlar.
         </p>
 
         <div class="d-end rv">
-          <h3>Yarın yeni uçuşta görüşürüz</h3>
-          <p>Uygulama çıktığı gün ilk sana haber verelim.</p>
+          <h3>Yarın yeni irtifada görüşürüz</h3>
+          <p>Ücretsiz derslerle bugün başla; mobil uygulama çıktığında ilk sen duy.</p>
           <div class="l-ctas">
-            <button class="btn btn-primary" type="button" data-open="sheet-app">
+            <a class="btn btn-primary" href={u('/dersler')}>
+              Dersleri keşfet
+            </a>
+            <button class="btn btn-secondary" type="button" data-open="sheet-app">
               Uygulama çıkınca haber ver
             </button>
-            <a class="btn btn-secondary" href={u('/dersler')}>
-              Gramer derslerine başla
-            </a>
           </div>
         </div>
 
@@ -362,7 +403,6 @@ const homeFaqs = FAQ_GROUPS[0].items;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Scroll Reveal
     const rvObs = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -376,27 +416,47 @@ const homeFaqs = FAQ_GROUPS[0].items;
     );
     document.querySelectorAll('.rv').forEach((el) => rvObs.observe(el));
 
-    // 2. Interactive Flashcard Demo + Web Speech Pronunciation
+    // 4-Language Interactive Flashcard Studio
     document.querySelectorAll<HTMLElement>('[data-demo]').forEach((wrap) => {
-      const cards: DemoCard[] = JSON.parse(wrap.dataset.words ?? '[]');
+      const allCards: DemoCard[] = JSON.parse(wrap.dataset.words ?? '[]');
       const cardEl = wrap.querySelector<HTMLElement>('.s-card');
-      if (!cardEl || cards.length === 0) return;
+      if (!cardEl || allCards.length === 0) return;
 
       const q = <T extends HTMLElement>(sel: string) => cardEl.querySelector<T>(sel);
+      let activeCards: DemoCard[] = allCards;
       let idx = 0;
       let count = 0;
       let autoPlay = !reducedMotion;
       let timer = 0;
 
       const render = () => {
-        const c = cards[idx];
-        cardEl.querySelectorAll('[data-word]').forEach((el) => (el.textContent = c.word));
+        const c = activeCards[idx % activeCards.length];
+        const dir = c.rtl ? 'rtl' : 'ltr';
+        cardEl.querySelectorAll<HTMLElement>('[data-word]').forEach((el) => {
+          el.textContent = c.word;
+          el.dir = dir;
+        });
+
+        const pronFront = q('[data-pron]');
+        const pronBack = q('[data-pron-back]');
+        for (const pEl of [pronFront, pronBack]) {
+          if (!pEl) continue;
+          pEl.textContent = c.pronunciation ?? '';
+          pEl.hidden = !c.pronunciation;
+        }
+
         const qEl = q('[data-q]');
-        if (qEl) qEl.textContent = c.q;
+        if (qEl) {
+          qEl.textContent = c.q;
+          qEl.dir = dir;
+        }
         const meanEl = q('[data-mean]');
         if (meanEl) meanEl.textContent = c.mean;
         const kindEl = q('[data-kind]');
         if (kindEl) kindEl.textContent = c.kind;
+
+        const exWrap = q('[data-ex-wrap]');
+        if (exWrap) exWrap.dir = dir;
         const exEl = q('[data-ex]');
         if (exEl) {
           exEl.replaceChildren(
@@ -411,7 +471,10 @@ const homeFaqs = FAQ_GROUPS[0].items;
           );
         }
         const exTrEl = q('[data-ex-tr]');
-        if (exTrEl) exTrEl.textContent = c.exTr;
+        if (exTrEl) {
+          exTrEl.textContent = c.exTr;
+          exTrEl.dir = 'ltr';
+        }
 
         const formsEl = q('[data-forms]');
         if (formsEl) {
@@ -436,14 +499,14 @@ const homeFaqs = FAQ_GROUPS[0].items;
 
         const tag = q('[data-tag]');
         if (tag) {
-          tag.textContent = c.isNew ? (wrap.dataset.new ?? 'Yeni') : (wrap.dataset.review ?? 'Tekrar');
+          tag.textContent = `${c.langLabel} · ${c.isNew ? (wrap.dataset.new ?? 'Yeni') : (wrap.dataset.review ?? 'Tekrar')}`;
           tag.classList.toggle('s-chip-rev', !c.isNew);
         }
         const known = q('[data-known]');
         if (known) known.hidden = !c.isNew;
 
         const prog = q('[data-prog]');
-        if (prog) prog.style.width = `${22 + ((count * 11) % 72)}%`;
+        if (prog) prog.style.width = `${22 + ((count * 12) % 72)}%`;
       };
 
       const flip = () => {
@@ -455,7 +518,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
         q(`[data-rate="${rating}"]`)?.classList.add('hit');
         window.setTimeout(() => {
           cardEl.querySelectorAll('.hit').forEach((el) => el.classList.remove('hit'));
-          idx = (idx + 1) % cards.length;
+          idx = (idx + 1) % activeCards.length;
           count += 1;
           cardEl.dataset.face = 'q';
           cardEl.classList.remove('turn');
@@ -480,6 +543,26 @@ const homeFaqs = FAQ_GROUPS[0].items;
           timer = window.setTimeout(tick, 2300);
         }
       };
+
+      // Language filter tabs
+      const filterBar = document.querySelector<HTMLElement>('[data-lang-filter]');
+      filterBar?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAuto();
+          const f = btn.dataset.filter ?? 'all';
+          filterBar.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          activeCards = f === 'all' ? allCards : allCards.filter((c) => c.langKey === f);
+          if (activeCards.length === 0) activeCards = allCards;
+          idx = 0;
+          cardEl.dataset.face = 'q';
+          cardEl.classList.remove('turn');
+          void cardEl.offsetWidth;
+          cardEl.classList.add('turn');
+          render();
+        });
+      });
 
       new IntersectionObserver(
         ([entry]) => {
@@ -508,30 +591,31 @@ const homeFaqs = FAQ_GROUPS[0].items;
         });
       });
 
-      // Live Web Speech API Pronunciation!
       const speakBtn = q<HTMLButtonElement>('[data-speak]');
       speakBtn?.addEventListener('click', () => {
         stopAuto();
         if (!('speechSynthesis' in window)) return;
-        const c = cards[idx];
+        const c = activeCards[idx % activeCards.length];
         window.speechSynthesis.cancel();
         const utt = new SpeechSynthesisUtterance(c.word);
-        utt.lang = c.lang;
-        utt.rate = 0.92;
+        utt.lang = c.speechLang;
+        utt.rate = 0.9;
         speakBtn.classList.add('speaking');
         utt.onend = () => speakBtn.classList.remove('speaking');
         utt.onerror = () => speakBtn.classList.remove('speaking');
         window.speechSynthesis.speak(utt);
       });
+
+      render();
     });
 
-    // 3. Reactive Eagle Mascot behind Phone
+    // Reactive Eagle Mascot
     const eagleBox = document.querySelector<HTMLElement>('[data-eagle]');
     const demoBox = document.querySelector<HTMLElement>('[data-demo]');
     if (eagleBox && demoBox) {
       const bubble = eagleBox.querySelector<HTMLElement>('[data-say]');
       const lines: string[] = JSON.parse(eagleBox.dataset.lines ?? '[]');
-      const initialLine = bubble?.textContent ?? 'Hallo! Hello!';
+      const initialLine = bubble?.textContent ?? 'Hallo! مَرْحَبًا! 안녕!';
       let resetTimer = 0;
 
       const setPose = (pose: string, line: string) => {
@@ -557,7 +641,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
       ).observe(demoBox);
     }
 
-    // 4. Scroll-Driven Atmospheric Sky & Alpine Peak Level Progression
+    // Scroll-Driven Sky & Altitude Stage
     const body = document.body;
     const cue = document.querySelector<HTMLElement>('[data-cue]');
     const stage = document.querySelector<HTMLElement>('[data-stage]');
@@ -613,11 +697,10 @@ const homeFaqs = FAQ_GROUPS[0].items;
       window.scrollTo({ top: window.innerHeight * 0.85, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
 
-    // Peak level & lighting switcher
     let curLevel = '1';
     let curLight = 'day';
     let highestLevel = 1;
-    let switchToken = 0;
+    let switchSeq = 0;
 
     const celebrateLevelUp = () => {
       if (reducedMotion || !stage) return;
@@ -631,14 +714,14 @@ const homeFaqs = FAQ_GROUPS[0].items;
       if (!stage || (level === curLevel && light === curLight)) return;
       const target = stage.querySelector<HTMLElement>(`[data-pic="${level}-${light}"]`);
       if (!target) return;
-      const token = ++switchToken;
+      const seq = ++switchSeq;
       target.hidden = false;
       const img = target.querySelector('img');
       if (img) {
         img.setAttribute('loading', 'eager');
         await img.decode().catch(() => {});
       }
-      if (token !== switchToken) return;
+      if (seq !== switchSeq) return;
       const leveledUp = Number(level) > highestLevel;
       curLevel = level;
       curLight = light;
@@ -666,7 +749,6 @@ const homeFaqs = FAQ_GROUPS[0].items;
     );
     chapters.forEach((c) => chObs.observe(c));
 
-    // Pre-unhide remaining summit frames after initial settle
     window.setTimeout(() => {
       stage?.querySelectorAll<HTMLElement>('.peak-pic[hidden]').forEach((el) => (el.hidden = false));
     }, 1400);

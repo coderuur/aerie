@@ -32,8 +32,8 @@ const u = (p: string) => `${base}${p}`;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e1924" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1821" media="(prefers-color-scheme: dark)" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/png" href={u('/favicon.png')} />
     <meta property="og:site_name" content={SITE.name} />
@@ -48,23 +48,44 @@ const u = (p: string) => `${base}${p}`;
 
     <header class="site-header">
       <div class="wrap-wide bar">
-        <a class="logo" href={u('/')} aria-label="FlashEagle, Ana sayfa">
+        <a class="logo" href={u('/')} aria-label="Aerie, Ana sayfa">
           <img
             src={u('/images/eagle-hello.webp')}
-            alt="FlashEagle kartal maskotu"
+            alt="Aerie kartal maskotu"
             width="38"
             height="38"
             loading="eager"
           />
-          <span class="logo-word">Flash<span>Eagle</span></span>
+          <span class="logo-word">Ae<span>rie</span></span>
         </a>
 
+        <a
+          class="nav-link"
+          href={u('/dersler')}
+          aria-current={currentPath === '/dersler' ? 'page' : undefined}
+        >
+          Diller
+        </a>
         <a
           class="nav-link"
           href={u('/almanca')}
           aria-current={currentPath.startsWith('/almanca') ? 'page' : undefined}
         >
-          Almanca Gramer
+          Almanca
+        </a>
+        <a
+          class="nav-link"
+          href={u('/arapca')}
+          aria-current={currentPath.startsWith('/arapca') ? 'page' : undefined}
+        >
+          Arapça
+        </a>
+        <a
+          class="nav-link"
+          href={u('/korece')}
+          aria-current={currentPath.startsWith('/korece') ? 'page' : undefined}
+        >
+          Korece
         </a>
 
         <button
@@ -106,21 +127,22 @@ const u = (p: string) => `${base}${p}`;
           <div>
             <a class="logo" href={u('/')}>
               <img src={u('/images/eagle-hello.webp')} alt="" aria-hidden="true" width="34" height="34" />
-              <span class="logo-word">Flash<span>Eagle</span></span>
+              <span class="logo-word">Ae<span>rie</span></span>
             </a>
             <p>
-              FlashEagle ile Almanca ve İngilizce kelimeleri kişiye özel aralıklı tekrar
-              algoritmasıyla kalıcı öğren; kelime hazinen büyürken zirven de seninle yükselsin.
+              Aerie ile Almanca, İngilizce, Arapça ve Korece kelimeleri aralıklı tekrarla kalıcı
+              öğren; kelime hazinen büyürken irtifan da yükselsin.
             </p>
           </div>
 
           <nav aria-labelledby="f-lessons">
-            <h2 id="f-lessons">Dil Bilgisi</h2>
+            <h2 id="f-lessons">Diller ve Rehberler</h2>
             <ul>
-              <li><a href={u('/dersler')}>Tüm Dersler</a></li>
-              <li><a href={u('/almanca')}>Almanca Gramer</a></li>
-              <li><a href={u('/almanca/120-gun')}>120 Günlük Zirve Planı</a></li>
+              <li><a href={u('/almanca')}>Almanca Gramer (A1–B2)</a></li>
+              <li><a href={u('/arapca')}>Arapça (RTL + Hareke)</a></li>
+              <li><a href={u('/korece')}>Korece (Hangul Çözücü)</a></li>
               <li><a href={u('/ingilizce')}>İngilizce (yakında)</a></li>
+              <li><a href={u('/almanca/120-gun')}>120 Günlük Zirve Rotası</a></li>
             </ul>
           </nav>
 
@@ -137,7 +159,7 @@ const u = (p: string) => `${base}${p}`;
         </div>
 
         <div class="footer-bottom">
-          © {SITE.year} {SITE.name} · Kartal ile Zirveye
+          © {SITE.year} {SITE.name} · Yüksekten Gör, Kalıcı Öğren
         </div>
       </div>
     </footer>
@@ -151,17 +173,17 @@ const u = (p: string) => `${base}${p}`;
       <div class="field">
         <label>Tema</label>
         <div class="radio-row">
-          <label class="radio-pill"><input type="radio" name="fe-theme" value="system" /> Cihaz</label>
-          <label class="radio-pill"><input type="radio" name="fe-theme" value="light" /> Açık</label>
-          <label class="radio-pill"><input type="radio" name="fe-theme" value="dark" /> Koyu</label>
+          <label class="radio-pill"><input type="radio" name="aerie-theme" value="system" /> Cihaz</label>
+          <label class="radio-pill"><input type="radio" name="aerie-theme" value="light" /> Açık</label>
+          <label class="radio-pill"><input type="radio" name="aerie-theme" value="dark" /> Koyu</label>
         </div>
       </div>
       <div class="field">
         <label>Yazı boyutu</label>
         <div class="radio-row">
-          <label class="radio-pill"><input type="radio" name="fe-size" value="s" /> Küçük</label>
-          <label class="radio-pill"><input type="radio" name="fe-size" value="m" /> Orta</label>
-          <label class="radio-pill"><input type="radio" name="fe-size" value="l" /> Büyük</label>
+          <label class="radio-pill"><input type="radio" name="aerie-size" value="s" /> Küçük</label>
+          <label class="radio-pill"><input type="radio" name="aerie-size" value="m" /> Orta</label>
+          <label class="radio-pill"><input type="radio" name="aerie-size" value="l" /> Büyük</label>
         </div>
       </div>
       <p style="font-size:14px;color:var(--muted);margin:10px 0 0;">
@@ -172,20 +194,20 @@ const u = (p: string) => `${base}${p}`;
     <!-- App Waitlist Sheet -->
     <dialog id="sheet-app" class="sheet" data-sheet aria-labelledby="app-sheet-title">
       <div class="sheet-head">
-        <h2 id="app-sheet-title">Uygulama çıkınca haber verelim</h2>
+        <h2 id="app-sheet-title">Aerie çıkınca haber verelim</h2>
         <button class="icon-btn" type="button" data-close aria-label="Kapat">✕</button>
       </div>
       <form data-waitlist-form novalidate>
         <div data-step="form">
           <p style="margin:0 0 12px;color:var(--muted);">
-            FlashEagle mobil uygulaması (iOS & Android) yayına girdiğinde ilk sana haber verelim.
+            Aerie mobil uygulaması (iOS & Android) 4 dille yayına girdiğinde ilk sana haber verelim.
           </p>
           <div class="field">
             <label for="wl-email">E-posta adresin</label>
             <input id="wl-email" type="email" placeholder="ornek@eposta.com" autocomplete="email" required />
             <span class="field-error" data-wl-error hidden>Geçerli bir e-posta adresi yaz.</span>
           </div>
-          <button class="btn btn-primary btn-block" type="submit">Listeye Katıl</button>
+          <button class="btn btn-primary btn-block" type="submit">Erken Erişime Katıl</button>
         </div>
         <div data-step="sent" hidden>
           <p style="font-size:18px;font-weight:700;color:var(--done);margin:4px 0 8px;">
@@ -207,11 +229,11 @@ const u = (p: string) => `${base}${p}`;
         <div class="consent-more" data-consent-more hidden>
           <label>
             <input type="checkbox" data-consent-opt="resume" checked />
-            <span><strong>Okuduğum yeri hatırla:</strong> Ders ilerlemen yalnızca bu cihazda (<code>fe:read</code>) saklanır.</span>
+            <span><strong>Okuduğum yeri hatırla:</strong> Ders ilerlemen yalnızca bu cihazda (<code>aerie:read</code>) saklanır.</span>
           </label>
           <label>
             <input type="checkbox" data-consent-opt="stats" />
-            <span><strong>Anonim geri bildirim:</strong> Çerezsiz yerel performans ölçümü.</span>
+            <span><strong>Yerel hız tercihi:</strong> Çerezsiz yerel deneyim ayarları.</span>
           </label>
         </div>
         <div class="consent-actions">
@@ -255,7 +277,7 @@ const u = (p: string) => `${base}${p}`;
         const scheme = currentScheme();
         root.dataset.scheme = scheme;
         document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
-          m.setAttribute('content', scheme === 'dark' ? '#0e1924' : '#f6f3ec');
+          m.setAttribute('content', scheme === 'dark' ? '#0d1821' : '#f4f6f3');
         });
         if (themeBtn) {
           themeBtn.setAttribute('aria-pressed', String(scheme === 'dark'));
@@ -264,17 +286,17 @@ const u = (p: string) => `${base}${p}`;
             (scheme === 'dark' ? themeBtn.dataset.toLight : themeBtn.dataset.toDark) ?? ''
           );
         }
-        checkRadio('fe-theme', root.dataset.theme ?? 'system');
+        checkRadio('aerie-theme', root.dataset.theme ?? 'system');
       };
 
       const setTheme = (val: string | null) => {
         if (val) root.dataset.theme = val;
         else delete root.dataset.theme;
-        saveLocal('fe:theme', val);
+        saveLocal('aerie:theme', val);
         syncThemeUI();
       };
 
-      checkRadio('fe-size', root.dataset.size ?? 'm');
+      checkRadio('aerie-size', root.dataset.size ?? 'm');
       syncThemeUI();
       mqDark.addEventListener('change', syncThemeUI);
 
@@ -286,13 +308,13 @@ const u = (p: string) => `${base}${p}`;
       document.addEventListener('change', (e) => {
         const t = e.target as HTMLInputElement | null;
         if (!t) return;
-        if (t.name === 'fe-theme') {
+        if (t.name === 'aerie-theme') {
           setTheme(t.value === 'light' || t.value === 'dark' ? t.value : null);
-        } else if (t.name === 'fe-size') {
+        } else if (t.name === 'aerie-size') {
           const v = t.value === 's' || t.value === 'l' ? t.value : null;
           if (v) root.dataset.size = v;
           else delete root.dataset.size;
-          saveLocal('fe:size', v);
+          saveLocal('aerie:size', v);
           window.dispatchEvent(new Event('resize'));
         }
       });
@@ -301,7 +323,6 @@ const u = (p: string) => `${base}${p}`;
       syncScrollHeader();
       window.addEventListener('scroll', syncScrollHeader, { passive: true });
 
-      // Dialog Sheet Controls
       document.addEventListener('click', (e) => {
         const target = e.target as HTMLElement | null;
         if (!target) return;
@@ -336,7 +357,6 @@ const u = (p: string) => `${base}${p}`;
         });
       });
 
-      // Waitlist Local Demo Form
       const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
       document.querySelectorAll<HTMLFormElement>('[data-waitlist-form]').forEach((form) => {
         const input = form.querySelector<HTMLInputElement>('input[type="email"]');
@@ -351,9 +371,9 @@ const u = (p: string) => `${base}${p}`;
             return;
           }
           if (err) err.hidden = true;
-          saveLocal('fe:waitlist', mail);
+          saveLocal('aerie:waitlist', mail);
           if (doneText) {
-            doneText.textContent = `${mail} adresini kaydettik. FlashEagle uygulaması yayına çıktığında ilk sana haber vereceğiz.`;
+            doneText.textContent = `${mail} adresini kaydettik. Aerie uygulaması yayına çıktığında ilk sana haber vereceğiz.`;
           }
           form.querySelectorAll<HTMLElement>('[data-step]').forEach((s) => {
             s.hidden = s.dataset.step !== 'sent';
@@ -361,8 +381,7 @@ const u = (p: string) => `${base}${p}`;
         });
       });
 
-      // Consent Banner (fe:consent)
-      const CONSENT_KEY = 'fe:consent';
+      const CONSENT_KEY = 'aerie:consent';
       const banner = document.querySelector<HTMLElement>('[data-consent]');
       const more = banner?.querySelector<HTMLElement>('[data-consent-more]');
       const settingsBtn = banner?.querySelector<HTMLButtonElement>('[data-consent-settings]');
@@ -381,11 +400,11 @@ const u = (p: string) => `${base}${p}`;
         try {
           localStorage.setItem(CONSENT_KEY, JSON.stringify({ ...val, at: new Date().toISOString() }));
           if (!val.resume) {
-            localStorage.removeItem('fe:read');
-            localStorage.removeItem('fe:last');
+            localStorage.removeItem('aerie:read');
+            localStorage.removeItem('aerie:last');
           }
         } catch {}
-        document.dispatchEvent(new CustomEvent('fe:consent', { detail: val }));
+        document.dispatchEvent(new CustomEvent('aerie:consent', { detail: val }));
       };
 
       const openConsent = () => {

@@ -1,22 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../data/site';
+import { ALTITUDE_LEVELS, SITE } from '../data/site';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
 ---
 
 <BaseLayout
-  title={`Dil Bilgisi Dersleri — ${SITE.name}`}
-  description="Almanca ve İngilizce gramer konu anlatımları, özet tablolar ve interaktif mini alıştırmalar. A1'den B2'ye ücretsiz."
+  title={`Diller ve Dersler — ${SITE.name}`}
+  description="Almanca, Arapça, Korece ve İngilizce için Türkçe anlatımlı ücretsiz gramer ve alfabe dersleri."
   currentPath="/dersler"
 >
   <div class="wrap page-main">
-    <h1 class="page-h1">Gramer, anlaşılır Türkçe anlatımla</h1>
+    <h1 class="page-h1">4 dil, Türkçe mantığıyla</h1>
     <p class="page-lead">
-      Konu anlatımını oku, özet tabloları incele ve sayfa sonundaki mini alıştırmaları hemen çöz.
-      Hesap gerekmeden, A1’den B2’ye tamamen ücretsiz.
+      E-posta duvarı veya üyelik olmadan konu anlatımlarını oku, sesli telaffuzu dinle, Arapça
+      hareke anahtarını veya Korece Hangul çözücüyü hemen kullan.
     </p>
+
+    <div class="alt-strip">
+      {ALTITUDE_LEVELS.map((a) => (
+        <span class="alt-pill"><b>{a.meters}</b> {a.name} ({a.code})</span>
+      ))}
+    </div>
 
     <h2 class="section-h2">Hangi dili çalışıyorsun?</h2>
     <div class="opts">
@@ -29,9 +35,37 @@ const u = (p: string) => `${base}${p}`;
         <span class="body">
           <span class="name">Almanca Gramer</span>
           <span class="hi">Hallo!</span>
-          <span class="sm">A1.1 → B2.2 · Dersler + 120 Günlük Zirve Planı</span>
+          <span class="sm">A1.1 → B2.2 · Konu Anlatımları + 120 Günlük Zirve Rotası</span>
         </span>
         <span aria-hidden="true" style="font-size:20px;color:var(--faint);">→</span>
+      </a>
+
+      <a class="opt" href={u('/arapca')}>
+        <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+          <rect width="60" height="40" fill="#006c35" />
+          <rect x="14" y="15" width="32" height="3.5" rx="2" fill="#fff" />
+          <rect x="20" y="23" width="20" height="2.5" rx="1.2" fill="#fff" />
+        </svg>
+        <span class="body">
+          <span class="name">Arapça</span>
+          <span class="hi" dir="rtl">مَرْحَبًا!</span>
+          <span class="sm">Sağdan Sola Alfabe · Harekeli/Harekesiz Anahtar · Türkçe Kökler</span>
+        </span>
+        <span class="chip chip-done">Yeni</span>
+      </a>
+
+      <a class="opt" href={u('/korece')}>
+        <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+          <rect width="60" height="40" fill="#ffffff" />
+          <circle cx="30" cy="20" r="9.5" fill="#cd2e3a" />
+          <path d="M20.5 20a9.5 9.5 0 0 0 19 0 4.75 4.75 0 0 1-9.5 0 4.75 4.75 0 0 0-9.5 0z" fill="#0047a0" />
+        </svg>
+        <span class="body">
+          <span class="name">Korece</span>
+          <span class="hi">안녕하세요!</span>
+          <span class="sm">İnteraktif Hangul Blok Çözücü · SOV Cümle · Saygı Düzeyleri</span>
+        </span>
+        <span class="chip chip-done">Yeni</span>
       </a>
 
       <a class="opt" href={u('/ingilizce')}>
@@ -49,47 +83,6 @@ const u = (p: string) => `${base}${p}`;
         </span>
         <span class="chip chip-new">Yakında</span>
       </a>
-    </div>
-
-    <h2 class="section-h2">Nasıl çalışır?</h2>
-    <div class="topic-list">
-      <div class="topic-card">
-        <div class="topic-top">
-          <span class="topic-num">1</span>
-          <span class="topic-title">Konuyu Türkçe mantığıyla oku</span>
-        </div>
-        <p class="topic-desc">
-          Her kural, Türkçe konuşanların en çok zorlandığı noktalara odaklanarak sade örneklerle açıklanır.
-        </p>
-      </div>
-      <div class="topic-card">
-        <div class="topic-top">
-          <span class="topic-num">2</span>
-          <span class="topic-title">Özet tabloları ve ipucu etiketlerini incele</span>
-        </div>
-        <p class="topic-desc">
-          Örnek cümlelerin yanındaki <code>Akk.</code> / <code>Dat.</code> etiketlerine dokunarak kuralın nedenini anında gör.
-        </p>
-      </div>
-      <div class="topic-card">
-        <div class="topic-top">
-          <span class="topic-num">3</span>
-          <span class="topic-title">Mini alıştırmaları çöz ve 120 Gün planıyla ilerle</span>
-        </div>
-        <p class="topic-desc">
-          Ders sonundaki soruları anında kontrol et; tamamladığın günleri Kartal’ın 120 Günlük Zirve Planı’nda işaretle.
-        </p>
-      </div>
-    </div>
-
-    <div class="callout" style="margin-top:32px;">
-      <b>FlashEagle Mobil Uygulaması</b>
-      <p style="margin:6px 0 14px;color:var(--muted);">
-        Gramer burada ücretsiz; kelimeleri aralıklı tekrarla kalıcı hâle getirmek için Kartal çok yakında iOS ve Android’de.
-      </p>
-      <button class="btn btn-primary btn-sm" type="button" data-open="sheet-app">
-        Uygulama çıkınca haber ver
-      </button>
     </div>
   </div>
 </BaseLayout>

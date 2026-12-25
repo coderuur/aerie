@@ -1,7 +1,7 @@
 try {
   var d = document.documentElement;
-  var t = localStorage.getItem('fe:theme');
-  var s = localStorage.getItem('fe:size');
+  var t = localStorage.getItem('aerie:theme');
+  var s = localStorage.getItem('aerie:size');
   if (t === 'light' || t === 'dark') d.dataset.theme = t;
   if (s === 's' || s === 'l') d.dataset.size = s;
   d.dataset.scheme =

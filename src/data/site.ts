@@ -3,9 +3,16 @@ export interface ExamplePart {
   u?: boolean;
 }
 
+export type LangCode = 'de' | 'en' | 'ar' | 'ko';
+
 export interface DemoCard {
+  id: string;
+  langKey: LangCode;
+  langLabel: string;
+  speechLang: 'de-DE' | 'en-US' | 'ar-SA' | 'ko-KR';
+  rtl?: boolean;
   word: string;
-  lang: 'de-DE' | 'en-US';
+  pronunciation?: string;
   mean: string;
   kind: string;
   isNew: boolean;
@@ -17,20 +24,30 @@ export interface DemoCard {
 }
 
 export const SITE = {
-  name: 'FlashEagle',
-  tagline: 'Öğrendiğin kelime zirvede kalsın.',
+  name: 'Aerie',
+  tagline: 'Öğrendiğin kelime dorukta kalsın.',
   description:
-    'FlashEagle, Almanca ve İngilizce kelimeleri kişiye özel aralıklı tekrar algoritmasıyla kalıcı öğreten kelime uygulaması ve ücretsiz Türkçe gramer rehberi.',
-  email: 'iletisim@flasheagle.app',
+    'Aerie: Almanca, İngilizce, Arapça ve Korece kelimeleri kişiye özel aralıklı tekrar ile kalıcı öğreten kartal temalı dil platformu ve ücretsiz Türkçe gramer rehberi.',
+  email: 'merhaba@aerie.app',
   year: 2026,
 };
 
+export const ALTITUDE_LEVELS = [
+  { code: 'A1', meters: '1.200 m', name: 'Ana Kamp' },
+  { code: 'A2', meters: '2.400 m', name: 'Sırt Hattı' },
+  { code: 'B1', meters: '3.600 m', name: 'Bulut Üstü' },
+  { code: 'B2', meters: '4.800 m', name: 'Zirve' },
+] as const;
+
 export const DEMO_CARDS: DemoCard[] = [
   {
+    id: 'de-fliegen',
+    langKey: 'de',
+    langLabel: 'Almanca',
+    speechLang: 'de-DE',
     word: 'fliegen',
-    lang: 'de-DE',
     mean: 'uçmak',
-    kind: 'fiil · düzensiz',
+    kind: 'Almanca · fiil · düzensiz',
     isNew: true,
     forms: [
       ['Präteritum', 'flog'],
@@ -43,25 +60,109 @@ export const DEMO_CARDS: DemoCard[] = [
     next: ['<1 dk', '<10 dk', '4 gün'],
   },
   {
-    word: 'soar',
-    lang: 'en-US',
-    mean: 'yükselmek, süzülmek',
-    kind: 'fiil · düzenli',
+    id: 'ar-kitab',
+    langKey: 'ar',
+    langLabel: 'Arapça',
+    speechLang: 'ar-SA',
+    rtl: true,
+    word: 'كِتَابٌ',
+    pronunciation: 'kitâbun',
+    mean: 'kitap',
+    kind: 'Arapça · isim · kök: ك-ت-ب',
     isNew: true,
     forms: [
+      ['çoğul', 'كُتُبٌ (kutub)'],
+      ['kök', 'ك ت ب (yazmak)'],
+    ],
+    q: 'هٰذَا كِتَابٌ جَدِيدٌ.',
+    exParts: [{ text: 'هٰذَا ' }, { text: 'كِتَابٌ', u: true }, { text: ' جَدِيدٌ.' }],
+    exTr: 'Bu yeni bir kitaptır.',
+    next: ['<1 dk', '<10 dk', '5 gün'],
+  },
+  {
+    id: 'ko-doksu',
+    langKey: 'ko',
+    langLabel: 'Korece',
+    speechLang: 'ko-KR',
+    word: '독수리',
+    pronunciation: 'dok-su-ri',
+    mean: 'kartal',
+    kind: 'Korece · isim · 3 hece bloğu',
+    isNew: true,
+    forms: [
+      ['heceler', '독 + 수 + 리'],
+      ['özne eki', '독수리가'],
+    ],
+    q: '독수리가 높이 날아요.',
+    exParts: [{ text: '' }, { text: '독수리', u: true }, { text: '가 높이 날아요.' }],
+    exTr: 'Kartal yükseğe uçuyor.',
+    next: ['<1 dk', '<10 dk', '4 gün'],
+  },
+  {
+    id: 'en-soar',
+    langKey: 'en',
+    langLabel: 'İngilizce',
+    speechLang: 'en-US',
+    word: 'soar',
+    mean: 'yükselmek, süzülmek',
+    kind: 'İngilizce · fiil · düzenli',
+    isNew: false,
+    forms: [
       ['past', 'soared'],
-      ['past participle', 'soared'],
+      ['participle', 'soared'],
     ],
     q: 'The eagle soared above the clouds.',
     exParts: [{ text: 'The eagle ' }, { text: 'soared', u: true }, { text: ' above the clouds.' }],
     exTr: 'Kartal bulutların üzerine süzüldü.',
-    next: ['<1 dk', '<10 dk', '3 gün'],
+    next: ['<1 dk', '<10 dk', '9 gün'],
   },
   {
+    id: 'ar-salam',
+    langKey: 'ar',
+    langLabel: 'Arapça',
+    speechLang: 'ar-SA',
+    rtl: true,
+    word: 'سَلَامٌ',
+    pronunciation: 'selâmun',
+    mean: 'barış, esenlik',
+    kind: 'Arapça · isim · kök: س-ل-م',
+    isNew: false,
+    forms: [
+      ['kök', 'س ل م'],
+      ['Türkçe akraba', 'selam, selamet'],
+    ],
+    q: 'السَّلَامُ عَلَيْكُمْ',
+    exParts: [{ text: '' }, { text: 'السَّلَامُ', u: true }, { text: ' عَلَيْكُمْ' }],
+    exTr: 'Size esenlik olsun (Selamün aleyküm).',
+    next: ['<1 dk', '<10 dk', '12 gün'],
+  },
+  {
+    id: 'ko-gamsa',
+    langKey: 'ko',
+    langLabel: 'Korece',
+    speechLang: 'ko-KR',
+    word: '감사합니다',
+    pronunciation: 'gam-sa-ham-ni-da',
+    mean: 'teşekkür ederim (resmî)',
+    kind: 'Korece · 존댓말 (saygılı)',
+    isNew: false,
+    forms: [
+      ['samimi', '고마워 (go-ma-wo)'],
+      ['günlük saygılı', '고마워요'],
+    ],
+    q: '도와주셔서 감사합니다.',
+    exParts: [{ text: '도와주셔서 ' }, { text: '감사합니다', u: true }, { text: '.' }],
+    exTr: 'Yardım ettiğiniz için teşekkür ederim.',
+    next: ['<1 dk', '<10 dk', '8 gün'],
+  },
+  {
+    id: 'de-gipfel',
+    langKey: 'de',
+    langLabel: 'Almanca',
+    speechLang: 'de-DE',
     word: 'der Gipfel',
-    lang: 'de-DE',
     mean: 'zirve, doruk',
-    kind: 'isim · eril',
+    kind: 'Almanca · isim · eril',
     isNew: false,
     forms: [['çoğul', 'die Gipfel']],
     q: 'Wir erreichen bald den Gipfel.',
@@ -70,146 +171,93 @@ export const DEMO_CARDS: DemoCard[] = [
     next: ['<1 dk', '<10 dk', '11 gün'],
   },
   {
-    word: 'aufwachen',
-    lang: 'de-DE',
-    mean: 'uyanmak',
-    kind: 'ayrılabilir fiil · düzenli',
-    isNew: false,
-    forms: [
-      ['Präteritum', 'wachte auf'],
-      ['Partizip II', 'aufgewacht'],
-      ['yardımcı fiil', 'sein'],
-    ],
-    q: 'Ich wache früh am Morgen auf.',
-    exParts: [
-      { text: 'Ich ' },
-      { text: 'wache', u: true },
-      { text: ' früh am Morgen ' },
-      { text: 'auf', u: true },
-      { text: '.' },
-    ],
-    exTr: 'Sabah erkenden uyanırım.',
-    next: ['<1 dk', '<10 dk', '8 gün'],
-  },
-  {
+    id: 'en-resilient',
+    langKey: 'en',
+    langLabel: 'İngilizce',
+    speechLang: 'en-US',
     word: 'resilient',
-    lang: 'en-US',
     mean: 'dayanıklı, çabuk toparlanan',
-    kind: 'sıfat',
+    kind: 'İngilizce · sıfat',
     isNew: true,
     forms: [['isim hâli', 'resilience']],
     q: 'Daily habits build a resilient memory.',
     exParts: [{ text: 'Daily habits build a ' }, { text: 'resilient', u: true }, { text: ' memory.' }],
     exTr: 'Günlük alışkanlıklar dayanıklı bir hafıza kurar.',
-    next: ['<1 dk', '<10 dk', '5 gün'],
-  },
-  {
-    word: 'entdecken',
-    lang: 'de-DE',
-    mean: 'keşfetmek',
-    kind: 'ayrılmayan fiil · düzenli',
-    isNew: false,
-    forms: [
-      ['Präteritum', 'entdeckte'],
-      ['Partizip II', 'entdeckt'],
-      ['yardımcı fiil', 'haben'],
-    ],
-    q: 'Heute entdecken wir neue Wörter.',
-    exParts: [{ text: 'Heute ' }, { text: 'entdecken', u: true }, { text: ' wir neue Wörter.' }],
-    exTr: 'Bugün yeni kelimeler keşfediyoruz.',
-    next: ['<1 dk', '<10 dk', '14 gün'],
+    next: ['<1 dk', '<10 dk', '6 gün'],
   },
 ];
 
 export const EAGLE_REACTIONS = [
   'Sorun değil, birazdan yeniden süzülürüz!',
   'İyi gidiyorsun! Kısa bir tur sonra tekrar sorarım.',
-  'Harika uçuş! Zirveye bir adım daha yaklaştın.',
+  'Harika uçuş! Yeni bir irtifaya yükseldin.',
 ];
 
 export const FEATURES = [
   {
-    t: 'Uçuş temponu sen belirle',
-    s: 'Günlük hedefini 10, 20, 30 veya 40 yeni kelime olarak seç. Enerjin yerindeyse o gün hedefini ikiye katla.',
+    t: '4 Dil, Tek Zirve Sistemi',
+    s: 'Almanca, İngilizce, Arapça (RTL + Hareke geçişi) ve Korece (Hangul blok çözücü) tek çatı altında, Türkçe mantığıyla.',
   },
   {
-    t: 'Kalıcı hafızanı zirveden izle',
-    s: 'Kısa süreli ve uzun süreli hafızandaki kelimeleri ayrı ayrı gör; haftalık yükselişini istatistik ekranında takip et.',
+    t: 'İrtifa (Metre) ile Somut İlerleme',
+    s: '1.200m Ana Kamp’tan 4.800m Zirve’ye: kısa ve uzun süreli hafızandaki kelimeleri ayrı ayrı takip et.',
   },
   {
-    t: 'Her kelime bağlamı ve sesiyle',
-    s: 'Kelimeleri yalnızca ezberleme: örnek cümle, çekim tablosu ve net sesli okunuşla doğal kullanımını kavra.',
+    t: 'E-posta Duvarı Yok, Canlı Alıştırma Var',
+    s: 'Ders sonu testleri, etkileşimli harf/hece çözücüler ve sesli okunuşlar doğrudan sayfada, tamamen açık.',
   },
   {
-    t: 'Zirve feneri ve seri takibi',
-    s: 'Her gün dersini tamamladığında zirvedeki fener yanmaya devam eder. Ana ekran widgetları ve nazik hatırlatıcılar hep yanında.',
+    t: 'Zirve Feneri ve Seri Takibi',
+    s: 'Günlük hedefini tamamladığında doruktaki fener yanmaya devam eder. Yeni gün her sabah 04:00’da başlar.',
   },
   {
-    t: 'Tekrarlar asla yığılmaz',
-    s: 'Akıllı kısa süreli hafıza dengesi sayesinde bir gün aksatsan bile yüzlerce kart üst üste binmez.',
+    t: 'Tekrarlar Asla Yığılmaz',
+    s: 'Akıllı kısa süreli hafıza dengesi sayesinde bir gün mola versen bile yüzlerce kart üst üste binmez.',
   },
   {
-    t: 'Çevrimdışı da uçuşa devam',
-    s: 'Uçakta, metroda veya dağ başında — internetin olmasa bile tüm destelerin cihazında seninle kalır.',
+    t: 'Çevrimdışı da Uçuşa Devam',
+    s: 'Metroda, uçakta veya dağ başında — tüm destelerin ve sesli kartların cihazında seninle kalır.',
   },
 ];
 
 export const FAQ_GROUPS = [
   {
     id: 'app',
-    title: 'Uygulama ve öğrenme',
+    title: 'Aerie ve öğrenme yöntemi',
     items: [
+      {
+        q: 'Aerie hangi dilleri destekliyor?',
+        a: 'Aerie’de şu an Almanca, Arapça, Korece ve İngilizce için Türkçe anlatımlı içerikler ve 4 dilli sesli kelime kartı pratiği bulunuyor.',
+      },
+      {
+        q: 'Arapça ve Korece alfabeyi hiç bilmeden başlayabilir miyim?',
+        a: 'Evet! Arapça bölümünde harflerin başta/ortada/sonda birleşme tablosu ve tek tıkla Harekeli/Harekesiz geçişi; Korece bölümünde ise her heceyi parçalarına ayıran interaktif Hangul Blok Çözücü var.',
+      },
+      {
+        q: 'İrtifa (Metre) sistemi nedir?',
+        a: 'A1’den B2’ye yükselişini 1.200m Ana Kamp (A1), 2.400m Sırt Hattı (A2), 3.600m Bulut Üstü (B1) ve 4.800m Zirve (B2) etaplarıyla görselleştirir.',
+      },
+      {
+        q: 'Dersler ve alıştırmalar için e-posta veya üyelik gerekiyor mu?',
+        a: 'Hayır. Tüm konu anlatımları, interaktif testler, Hangul çözücü, Hareke anahtarı ve 120 günlük plan hesap açmadan ücretsiz kullanılabilir.',
+      },
       {
         q: 'Günlük seri saat kaçta sıfırlanır?',
-        a: 'Yeni gün her sabah saat 04:00’da başlar. Zirve fenerini canlı tutmak için o 24 saatlik dilimde günlük hedefini tamamlaman yeterlidir.',
-      },
-      {
-        q: 'Hangi dilleri çalışabilirim?',
-        a: 'Başlangıçta Almanca ve İngilizce kelime desteleriyle yola çıkıyoruz. Web sitesindeki Türkçe anlatımlı Almanca gramer rehberi tamamen ücretsizdir.',
-      },
-      {
-        q: 'Seviyemi ve günlük hedefimi sonradan değiştirebilir miyim?',
-        a: 'Elbette. A1’den B2’ye kadar başlangıç seviyeni ve günlük kelime sayını istediğin an ayarlardan güncelleyebilirsin.',
-      },
-      {
-        q: 'Zaten iyi bildiğim kelimeleri atlayabilir miyim?',
-        a: 'Evet. Kart üzerindeki "Zaten biliyorum" seçeneğine dokunduğunda o kelime bir daha tekrar kuyruğuna girmez.',
-      },
-      {
-        q: 'FlashEagle ücretli mi?',
-        a: 'Web sitesindeki tüm gramer dersleri ve 120 günlük zirve planı ücretsizdir. Mobil uygulama 7 günlük ücretsiz deneme ile başlar, devamı için FlashEagle Pro sunulur.',
+        a: 'Yeni gün her sabah saat 04:00’da başlar; böylece gece geç çalışanlar serilerini kaybetmez.',
       },
     ],
   },
   {
-    id: 'account',
-    title: 'Hesap ve gizlilik',
+    id: 'privacy',
+    title: 'Gizlilik ve yerel depolama',
     items: [
       {
-        q: 'Sitedeki dersleri okumak için üyelik gerekiyor mu?',
-        a: 'Hayır. Tüm konu anlatımlarını, arama filtresini ve 120 günlük ilerleme planını hesap açmadan kullanabilirsin.',
+        q: 'İlerlemem nerede saklanır?',
+        a: 'Okuduğun dersler, tema/yazı boyutu seçimin ve 120 günlük tırmanış işaretlerin yalnızca kendi tarayıcının yerel belleğinde (aerie:*) saklanır.',
       },
       {
-        q: 'Kaldığım yer ve 120 günlük ilerlemem nerede saklanır?',
-        a: 'İlerlemen yalnızca kendi tarayıcının yerel depolamasında (localStorage) tutulur; dış sunuculara kişisel profil gönderilmez.',
-      },
-      {
-        q: 'Reklam veya takip çerezi kullanıyor musunuz?',
-        a: 'Hayır. FlashEagle reklam içermez ve üçüncü taraf takip çerezi bırakmaz.',
-      },
-    ],
-  },
-  {
-    id: 'pro',
-    title: 'FlashEagle Pro',
-    items: [
-      {
-        q: 'FlashEagle Pro neler sunar?',
-        a: 'Aynı anda birden fazla dil çalışma, sınırsız kelime havuzu, çevrimdışı sesli tekrarlar ve gelişmiş zirve temaları Pro paketine dahildir.',
-      },
-      {
-        q: 'Aboneliğimi istediğim zaman iptal edebilir miyim?',
-        a: 'Evet, abonelikler App Store veya Google Play hesap ayarlarından tek dokunuşla iptal edilebilir; dönem sonuna kadar erişimin sürer.',
+        q: 'Reklam veya üçüncü taraf takip çerezi var mı?',
+        a: 'Hayır. Aerie reklam göstermez, dış analitik betiği yüklemez ve katı Content-Security-Policy (connect-src none) ile çalışır.',
       },
     ],
   },

@@ -314,7 +314,7 @@ const u = (p: string) => `${base}${p}`;
     // Reading Progress Persistence (respects fe:consent resume === true)
     const canResume = () => {
       try {
-        const c = JSON.parse(localStorage.getItem('fe:consent') ?? 'null');
+        const c = JSON.parse(localStorage.getItem('aerie:consent') ?? 'null');
         return c?.resume === true;
       } catch {
         return false;
@@ -323,7 +323,7 @@ const u = (p: string) => `${base}${p}`;
 
     const readAll = () => {
       try {
-        return JSON.parse(localStorage.getItem('fe:read') ?? '{}');
+        return JSON.parse(localStorage.getItem('aerie:read') ?? '{}');
       } catch {
         return {};
       }
@@ -347,8 +347,8 @@ const u = (p: string) => `${base}${p}`;
           done,
           t: Date.now(),
         };
-        localStorage.setItem('fe:read', JSON.stringify(all));
-        localStorage.setItem('fe:last', slug);
+        localStorage.setItem('aerie:read', JSON.stringify(all));
+        localStorage.setItem('aerie:last', slug);
       } catch {}
     };
 

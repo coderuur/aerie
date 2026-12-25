@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { KOREAN_LESSONS, type KoreanLesson } from '../../data/languages';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return KOREAN_LESSONS.map((lesson) => ({
+    params: { slug: lesson.slug },
+    props: { lesson },
+  }));
+}
+
+interface Props {
+  lesson: KoreanLesson;
+}
+
+const { lesson } = Astro.props;
+const idx = KOREAN_LESSONS.findIndex((l) => l.slug === lesson.slug);
+const prev = idx > 0 ? KOREAN_LESSONS[idx - 1] : null;
+const next = idx >= 0 && idx < KOREAN_LESSONS.length - 1 ? KOREAN_LESSONS[idx + 1] : null;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => `${base}${p}`;
+---
+
+<BaseLayout
+  title={`Korece: ${lesson.title} — ${SITE.name}`}
+  description={lesson.shortDesc}
+  currentPath={`/korece/${lesson.slug}`}
+>
+  <article class="wrap page-main">
+    <nav class="breadcrumb" aria-label="Konum">
+      <a href={u('/korece')}>Korece</a>
+      <span aria-hidden="true">/</span>
+      <span>{lesson.altitude}</span>
+    </nav>
+
+    <h1 class="page-h1">{lesson.title}</h1>
+    <p class="page-lead">{lesson.shortDesc}</p>
+
+    <div class="callout" style="margin-top:22px;">
+      <b>Kısaca bu derste</b>
+      <ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:4px;">
+        {lesson.summaryPoints.map((pt) => (
+          <li>{pt}</li>
+        ))}
+      </ul>
+    </div>
+
+    {lesson.sections.map((sec) => (
+      <section>
+        <h2 class="sec" id={sec.id}>
+          <span class="sec-no">{sec.no}</span>
+          <span class="sec-title">{sec.title}</span>
+        </h2>
+        {sec.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        {sec.table && (
+          <div style="overflow-x:auto;">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  {sec.table.headers.map((h) => (
+                    <th>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sec.table.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, ci) => (
+                      <td>{ci === 0 ? <strong>{cell}</strong> : cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {sec.examples && (
+          <div style="display:grid;gap:10px;margin:16px 0;">
+            {sec.examples.map((ex) => (
+              <div class="ar-row">
+                <div>
+                  <div style="font-size:20px;font-weight:800;color:var(--heading);">{ex.ko}</div>
+                  <div style="font-size:14px;color:var(--accent-text);font-weight:700;">{ex.roman}</div>
+                  <div style="font-size:14.5px;color:var(--muted);">{ex.tr}</div>
+                </div>
+                <button
+                  class="speak-mini"
+                  type="button"
+                  data-speak-ko={ex.ko}
+                  aria-label={`${ex.ko} Korece telaffuzunu dinle`}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                    <path d="M16.5 8.5a5 5 0 0 1 0 7" />
+                  </svg>
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {sec.callout && (
+          <div class="callout">
+            <b>{sec.callout.title}</b>
+            <span>{sec.callout.body}</span>
+          </div>
+        )}
+      </section>
+    ))}
+
+    <section class="quiz-box">
+      <h2 style="margin:0;font-family:var(--font-head);color:var(--heading);font-size:24px;">
+        Hızlı Pekiştirme Alıştırması
+      </h2>
+      {lesson.quiz.map((q, qi) => (
+        <div class="quiz-q" data-q-idx={qi} data-correct={q.correct} data-exp={q.explanation}>
+          <div style="font-weight:700;color:var(--heading);">{qi + 1}. {q.prompt}</div>
+          <div class="quiz-opts">
+            {q.options.map((opt, oi) => (
+              <button class="quiz-opt" type="button" data-opt={oi}>{opt}</button>
+            ))}
+          </div>
+          <div class="quiz-fb" data-fb hidden></div>
+        </div>
+      ))}
+    </section>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap;">
+      {prev ? (
+        <a class="btn btn-secondary btn-sm" href={u(`/korece/${prev.slug}`)}>← {prev.title}</a>
+      ) : (
+        <a class="btn btn-secondary btn-sm" href={u('/korece')}>← Hangul Stüdyosu ve dersler</a>
+      )}
+      {next && (
+        <a class="btn btn-primary btn-sm" href={u(`/korece/${next.slug}`)}>{next.title} →</a>
+      )}
+    </div>
+  </article>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-speak-ko]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(btn.dataset.speakKo ?? '');
+        utt.lang = 'ko-KR';
+        utt.rate = 0.88;
+        window.speechSynthesis.speak(utt);
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-q-idx]').forEach((box) => {
+      const correct = Number(box.dataset.correct);
+      const exp = box.dataset.exp ?? '';
+      const fb = box.querySelector<HTMLElement>('[data-fb]');
+      const btns = [...box.querySelectorAll<HTMLButtonElement>('[data-opt]')];
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.opt);
+          btns.forEach((b, i) => {
+            b.classList.remove('is-right', 'is-wrong');
+            if (i === correct) b.classList.add('is-right');
+            else if (i === picked) b.classList.add('is-wrong');
+          });
+          if (fb) {
+            fb.textContent = (picked === correct ? 'Doğru! ' : 'Tekrar bak: ') + exp;
+            fb.hidden = false;
+          }
+        });
+      });
+    });
+  </script>
+</BaseLayout>

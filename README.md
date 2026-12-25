@@ -1,13 +1,14 @@
-# FlashEagle — Kartal ile Zirveye
+# Aerie — Yüksekten Gör, Kalıcı Öğren
 
-**FlashEagle**, Almanca ve İngilizce kelime öğrenimi ile Türkçe anlatımlı gramer rehberini birleştiren, sıfır ağır istemci framework'lü **Astro 5 + Vanilla ESM** statik web uygulamasıdır.
+**Aerie**, Almanca, İngilizce, **Arapça** ve **Korece** dilleri için Türkçe mantığıyla hazırlanmış etkileşimli dil öğrenme platformudur. Sıfır ağır istemci framework'lü **Astro 7 + Vanilla ESM** mimarisi ve katı SHA-256 Content-Security-Policy ile çalışır.
 
-## Öne Çıkan Özellikler
-- **Kaydırma Güdümlü Alpin Gökyüzü ve Zirve Sahnesi:** Sayfa kaydırıldıkça güneşin sinüs yayında hareketi, gün batımı → gece geçişi, parlayan yıldızlar, yükselen ay ve 3 seviyeli yüzen dağ zirvesi dönüşümü (`1-day` → `2-day` → `3-day` → `3-sunset` → `3-night`).
-- **Tepkisel Kartal Maskotu & İnteraktif Kelime Kartı:** iPhone çerçevesi içinde canlı kart çevirme, **Web Speech API sesli telaffuz** (`de-DE` / `en-US`), 3 seviyeli aralıklı tekrar değerlendirmesi ve her seçime özel 4 pozlu kartal maskotu + konuşma balonu.
-- **Ücretsiz Almanca Gramer Rehberi (`/almanca`):** Türkçe locale-duyarlı anlık arama, yapışkan seviye çubuğu, okuma ilerleme rozetleri, interaktif `.mk` dilbilgisi ipucu balonları ve ders sonu hızlı pekiştirme testleri.
-- **Kartalın 120 Günlük Zirve Rotası (`/almanca/120-gun`):** Hesap gerektirmeden yerel tarayıcı depolaması (`fe:120`) ile gün gün ilerleme takibi.
-- **Sıfır FOUC Tema & Erişilebilirlik:** Açık/Koyu/Sistem tema anahtarı (`fe:theme`), `S/M/L` yazı ölçeği (`fe:size`), çerezsiz gizlilik tercih paneli (`fe:consent`) ve kendi sunucusundan servis edilen `Baloo 2` + `DM Sans` yazı tipleri.
+## Öne Çıkan Farklar
+- **4 Dilli Canlı Kelime Stüdyosu (`/`):** Almanca, Arapça (RTL), Korece (Hangul) ve İngilizce arasında filtreleme, Web Speech API sesli telaffuz (`de-DE`, `ar-SA`, `ko-KR`, `en-US`) ve 4 pozlu tepkisel Altın Kartal maskotu.
+- **İrtifa (Metre) İlerleme Sistemi:** `1.200 m Ana Kamp (A1)` → `2.400 m Sırt Hattı (A2)` → `3.600 m Bulut Üstü (B1)` → `4.800 m Zirve (B2)`.
+- **Arapça RTL + Canlı Hareke Anahtarı (`/arapca`):** Sağdan sola (RTL) harf birleşme tablosu, tek tıkla Harekeli ↔ Harekesiz geçişi ve Türkçedeki ortak Arapça kökler.
+- **Korece İnteraktif Hangul Blok Çözücü (`/korece`):** Hece bloklarını ilk ünsüz + ünlü + alt ünsüz (Batchim) parçalarına ayıran sesli çözücü, Türkçeyle ortak SOV cümle yapısı ve saygı düzeyleri (`반말` / `존댓말`).
+- **Almanca Gramer & 120 Günlük Zirve Rotası (`/almanca`, `/almanca/120-gun`):** E-posta duvarı olmadan interaktif dilbilgisi ipuçları, ders içi mini testler ve yerel depolamalı (`aerie:*`) ilerleme takibi.
+- **Sıfır Takip, Katı Güvenlik:** Astro 7 yerel SHA-256 CSP (`connect-src 'none'`, `script-src 'self' 'sha256-...'`), sıfır `innerHTML`/`set:html`, sıfır dış analitik veya çerez.
 
 ## Yerel Geliştirme
 
