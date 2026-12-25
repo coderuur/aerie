@@ -1,3 +1,5 @@
+import { KOREAN_EXTRA_LESSONS } from './korean-extra';
+
 export interface HangulBlock {
   char: string;
   roman: string;
@@ -112,9 +114,9 @@ export interface KoreanLesson {
   }[];
 }
 
-export const KOREAN_LEVELS = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1'] as const;
+export const KOREAN_LEVELS = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2.1'] as const;
 
-export const KOREAN_LESSONS: KoreanLesson[] = [
+const KOREAN_CORE_LESSONS: KoreanLesson[] = [
   {
     slug: 'hangul-okuma',
     num: 1,
@@ -647,3 +649,13 @@ export const KOREAN_LESSONS: KoreanLesson[] = [
     ],
   },
 ];
+
+export const KOREAN_LESSONS: KoreanLesson[] = [
+  ...KOREAN_CORE_LESSONS,
+  ...KOREAN_EXTRA_LESSONS,
+].sort((a, b) => {
+  const lvlDiff =
+    KOREAN_LEVELS.indexOf(a.level as (typeof KOREAN_LEVELS)[number]) -
+    KOREAN_LEVELS.indexOf(b.level as (typeof KOREAN_LEVELS)[number]);
+  return lvlDiff !== 0 ? lvlDiff : a.num - b.num;
+});

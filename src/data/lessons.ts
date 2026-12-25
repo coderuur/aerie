@@ -1,6 +1,7 @@
 import { GERMAN_A1_LESSONS } from './german-a1';
 import { GERMAN_A2_LESSONS } from './german-a2';
 import { GERMAN_B_LESSONS } from './german-b';
+import { GERMAN_EXTRA_LESSONS } from './german-extra';
 
 export interface GrammarMarker {
   label: string;
@@ -46,7 +47,11 @@ export const LESSONS: LessonItem[] = [
   ...GERMAN_A1_LESSONS,
   ...GERMAN_A2_LESSONS,
   ...GERMAN_B_LESSONS,
-];
+  ...GERMAN_EXTRA_LESSONS,
+].sort((a, b) => {
+  const lvlDiff = LEVEL_ORDER.indexOf(a.level as (typeof LEVEL_ORDER)[number]) - LEVEL_ORDER.indexOf(b.level as (typeof LEVEL_ORDER)[number]);
+  return lvlDiff !== 0 ? lvlDiff : a.num - b.num;
+});
 
 export interface StudyPhase {
   id: string;

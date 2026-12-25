@@ -19,7 +19,7 @@ const grouped = ARABIC_LEVELS.map((lvl) => ({
   currentPath="/arapca"
 >
   <div class="wrap page-main">
-    <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1–B1 · {ARABIC_LESSONS.length} Tam Ders · RTL & Fusha</span>
+    <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1.1–B2.1 · {ARABIC_LESSONS.length} Tam Ders · RTL & Fusha</span>
     <h1 class="page-h1">Arapça: Kökler, Fiiller ve Akıcı Okuma</h1>
     <p class="page-lead">
       Sağdan sola harf birleşme kuralını kavra, tek tıkla <strong>Harekeli / Harekesiz</strong> geçişiyle
@@ -78,11 +78,12 @@ const grouped = ARABIC_LEVELS.map((lvl) => ({
         </div>
         <ul class="topic-list">
           {g.items.map((lesson) => (
-            <li data-q={`${lesson.title} ${lesson.shortDesc} ${lesson.searchKeywords} ${lesson.level}`.toLocaleLowerCase('tr')}>
+            <li data-read-key={`ar:${lesson.slug}`} data-q={`${lesson.title} ${lesson.shortDesc} ${lesson.searchKeywords} ${lesson.level}`.toLocaleLowerCase('tr')}>
               <a class="topic-card" href={u(`/arapca/${lesson.slug}`)}>
                 <div class="topic-top">
                   <span class="topic-num">{lesson.num}</span>
                   <span class="topic-title">{lesson.title}</span>
+                  <span class="chip" data-mark hidden></span>
                   <span style="font-size:13px;color:var(--faint);font-weight:700;">{lesson.readMinutes} dk</span>
                 </div>
                 <p class="topic-desc">{lesson.shortDesc}</p>
@@ -153,5 +154,18 @@ const grouped = ARABIC_LEVELS.map((lvl) => ({
     };
     window.addEventListener('scroll', syncActiveNav, { passive: true });
     syncActiveNav();
+
+    try {
+      const read = JSON.parse(localStorage.getItem('aerie:read') ?? '{}');
+      document.querySelectorAll<HTMLElement>('li[data-read-key]').forEach((li) => {
+        const entry = li.dataset.readKey ? read[li.dataset.readKey] : null;
+        if (!entry) return;
+        const mark = li.querySelector<HTMLElement>('[data-mark]');
+        if (!mark) return;
+        mark.textContent = entry.done ? 'Okundu' : 'Yarım kaldı';
+        mark.classList.add(entry.done ? 'chip-done' : 'chip-started');
+        mark.hidden = false;
+      });
+    } catch {}
   </script>
 </BaseLayout>

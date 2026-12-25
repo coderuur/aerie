@@ -1,3 +1,5 @@
+import { ENGLISH_EXTRA_LESSONS } from './english-extra';
+
 export interface EnglishLesson {
   slug: string;
   num: number;
@@ -24,9 +26,9 @@ export interface EnglishLesson {
   }[];
 }
 
-export const ENGLISH_LEVELS = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2.1'] as const;
+export const ENGLISH_LEVELS = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2.1', 'B2.2'] as const;
 
-export const ENGLISH_LESSONS: EnglishLesson[] = [
+const ENGLISH_CORE_LESSONS: EnglishLesson[] = [
   {
     slug: 'to-be-ve-cumle-kurulumu',
     num: 1,
@@ -649,7 +651,7 @@ export const ENGLISH_LESSONS: EnglishLesson[] = [
   },
   {
     slug: 'relative-clauses-en',
-    num: 2,
+    num: 1,
     level: 'B2.1',
     title: 'İlgi Cümleleri (who, which, that, whose) ve Dolaylı Aktarım',
     shortDesc:
@@ -694,3 +696,13 @@ export const ENGLISH_LESSONS: EnglishLesson[] = [
     ],
   },
 ];
+
+export const ENGLISH_LESSONS: EnglishLesson[] = [
+  ...ENGLISH_CORE_LESSONS,
+  ...ENGLISH_EXTRA_LESSONS,
+].sort((a, b) => {
+  const lvlDiff =
+    ENGLISH_LEVELS.indexOf(a.level as (typeof ENGLISH_LEVELS)[number]) -
+    ENGLISH_LEVELS.indexOf(b.level as (typeof ENGLISH_LEVELS)[number]);
+  return lvlDiff !== 0 ? lvlDiff : a.num - b.num;
+});

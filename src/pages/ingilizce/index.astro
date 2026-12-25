@@ -19,11 +19,11 @@ const grouped = ENGLISH_LEVELS.map((lvl) => ({
   currentPath="/ingilizce"
 >
   <div class="wrap page-main">
-    <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1–B2 · {ENGLISH_LESSONS.length} Tam Ders · Sesli & PDF</span>
+    <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1.1–B2.2 · {ENGLISH_LESSONS.length} Tam Ders · Sesli & PDF</span>
     <h1 class="page-h1">İngilizce Gramer Konu Anlatımı</h1>
     <p class="page-lead">
-      A1.1’den B2.1’e kadar Türkçe karşılaştırmalı İngilizce dersleri: temel zamanlar, Present Perfect,
-      <code>in / on / at</code> piramidi, Conditionals, Passive Voice, Gerund/Infinitive ve anlık testler.
+      A1.1’den B2.2’ye kadar Türkçe karşılaştırmalı İngilizce dersleri: temel zamanlar, Present Perfect,
+      <code>in / on / at</code> piramidi, Conditionals, Passive Voice, Modal Perfect, Causative ve Inversion.
     </p>
 
     <div class="search-box">
@@ -57,11 +57,12 @@ const grouped = ENGLISH_LEVELS.map((lvl) => ({
         </div>
         <ul class="topic-list">
           {g.items.map((lesson) => (
-            <li data-q={`${lesson.title} ${lesson.shortDesc} ${lesson.searchKeywords} ${lesson.level}`.toLocaleLowerCase('tr')}>
+            <li data-read-key={`en:${lesson.slug}`} data-q={`${lesson.title} ${lesson.shortDesc} ${lesson.searchKeywords} ${lesson.level}`.toLocaleLowerCase('tr')}>
               <a class="topic-card" href={u(`/ingilizce/${lesson.slug}`)}>
                 <div class="topic-top">
                   <span class="topic-num">{lesson.num}</span>
                   <span class="topic-title">{lesson.title}</span>
+                  <span class="chip" data-mark hidden></span>
                   <span style="font-size:13px;color:var(--faint);font-weight:700;">{lesson.readMinutes} dk</span>
                 </div>
                 <p class="topic-desc">{lesson.shortDesc}</p>
@@ -108,5 +109,18 @@ const grouped = ENGLISH_LEVELS.map((lvl) => ({
     };
     window.addEventListener('scroll', syncActiveNav, { passive: true });
     syncActiveNav();
+
+    try {
+      const read = JSON.parse(localStorage.getItem('aerie:read') ?? '{}');
+      document.querySelectorAll<HTMLElement>('li[data-read-key]').forEach((li) => {
+        const entry = li.dataset.readKey ? read[li.dataset.readKey] : null;
+        if (!entry) return;
+        const mark = li.querySelector<HTMLElement>('[data-mark]');
+        if (!mark) return;
+        mark.textContent = entry.done ? 'Okundu' : 'Yarım kaldı';
+        mark.classList.add(entry.done ? 'chip-done' : 'chip-started');
+        mark.hidden = false;
+      });
+    } catch {}
   </script>
 </BaseLayout>

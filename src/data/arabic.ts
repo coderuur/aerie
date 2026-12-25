@@ -1,3 +1,5 @@
+import { ARABIC_EXTRA_LESSONS } from './arabic-extra';
+
 export interface ArabicExample {
   voweled: string;
   plain: string;
@@ -32,9 +34,9 @@ export interface ArabicLesson {
   }[];
 }
 
-export const ARABIC_LEVELS = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1'] as const;
+export const ARABIC_LEVELS = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2.1'] as const;
 
-export const ARABIC_LESSONS: ArabicLesson[] = [
+const ARABIC_CORE_LESSONS: ArabicLesson[] = [
   {
     slug: 'alfabe-ve-birlesme',
     num: 1,
@@ -574,3 +576,13 @@ export const ARABIC_LESSONS: ArabicLesson[] = [
     ],
   },
 ];
+
+export const ARABIC_LESSONS: ArabicLesson[] = [
+  ...ARABIC_CORE_LESSONS,
+  ...ARABIC_EXTRA_LESSONS,
+].sort((a, b) => {
+  const lvlDiff =
+    ARABIC_LEVELS.indexOf(a.level as (typeof ARABIC_LEVELS)[number]) -
+    ARABIC_LEVELS.indexOf(b.level as (typeof ARABIC_LEVELS)[number]);
+  return lvlDiff !== 0 ? lvlDiff : a.num - b.num;
+});
