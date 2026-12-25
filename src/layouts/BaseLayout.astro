@@ -36,7 +36,7 @@ const u = (p: string) => `${base}${p}`;
     <meta name="theme-color" content="#fbf6f6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#14090c" media="(prefers-color-scheme: dark)" />
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" type="image/png" href={u('/favicon.png')} />
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:title" content={title} />
@@ -50,42 +50,24 @@ const u = (p: string) => `${base}${p}`;
     <header class="site-header">
       <div class="wrap-wide bar">
         <a class="logo" href={u('/')} aria-label="Aerie, Ana sayfa">
-          <img
-            src={u('/images/eagle-hello.webp')}
-            alt="Aerie kartal amblemi"
-            width="36"
-            height="36"
-            loading="eager"
-          />
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M32 10L12 54h9.5l3.8-8.8h13.4L42.5 54H52L32 10zm-2.7 25.5L32 28.8l2.7 6.7h-5.4z" fill="currentColor" />
+            </svg>
+          </span>
           <span class="logo-word">Ae<span>rie</span></span>
         </a>
 
-        <a
-          class="nav-link"
-          href={u('/dersler')}
-          aria-current={currentPath === '/dersler' ? 'page' : undefined}
-        >
-          Diller
-        </a>
-        <a
-          class="nav-link"
-          href={u('/almanca')}
-          aria-current={currentPath.startsWith('/almanca') ? 'page' : undefined}
-        >
+        <a class="nav-link" href={u('/almanca')} aria-current={currentPath.startsWith('/almanca') ? 'page' : undefined}>
           Almanca
         </a>
-        <a
-          class="nav-link"
-          href={u('/arapca')}
-          aria-current={currentPath.startsWith('/arapca') ? 'page' : undefined}
-        >
+        <a class="nav-link" href={u('/ingilizce')} aria-current={currentPath.startsWith('/ingilizce') ? 'page' : undefined}>
+          İngilizce
+        </a>
+        <a class="nav-link" href={u('/arapca')} aria-current={currentPath.startsWith('/arapca') ? 'page' : undefined}>
           Arapça
         </a>
-        <a
-          class="nav-link"
-          href={u('/korece')}
-          aria-current={currentPath.startsWith('/korece') ? 'page' : undefined}
-        >
+        <a class="nav-link" href={u('/korece')} aria-current={currentPath.startsWith('/korece') ? 'page' : undefined}>
           Korece
         </a>
 
@@ -127,12 +109,16 @@ const u = (p: string) => `${base}${p}`;
         <div class="cols">
           <div>
             <a class="logo" href={u('/')}>
-              <img src={u('/images/eagle-hello.webp')} alt="" aria-hidden="true" width="32" height="32" />
+              <span class="brand-mark" aria-hidden="true" style="width:30px;height:30px;">
+                <svg width="17" height="17" viewBox="0 0 64 64" fill="none">
+                  <path d="M32 10L12 54h9.5l3.8-8.8h13.4L42.5 54H52L32 10zm-2.7 25.5L32 28.8l2.7 6.7h-5.4z" fill="currentColor" />
+                </svg>
+              </span>
               <span class="logo-word">Ae<span>rie</span></span>
             </a>
             <p>
-              Aerie; Almanca, Arapça, Korece ve İngilizceyi ezbere boğmadan, Türkçe mantığı ve
-              canlı pratik araçlarıyla öğreten açık dil stüdyosudur.
+              Aerie; Almanca, İngilizce, Arapça ve Koreceyi CEFR standartlarına uygun, Türkçe
+              mantığı ve canlı pratik araçlarıyla sunan açık dil stüdyosudur.
             </p>
           </div>
 
@@ -140,19 +126,20 @@ const u = (p: string) => `${base}${p}`;
             <h2 id="f-lessons">Dil Stüdyoları</h2>
             <ul>
               <li><a href={u('/almanca')}>Almanca Gramer (A1–B2)</a></li>
+              <li><a href={u('/ingilizce')}>İngilizce Gramer (A1–B2)</a></li>
               <li><a href={u('/arapca')}>Arapça (RTL + Hareke)</a></li>
               <li><a href={u('/korece')}>Korece (Hangul Çözücü)</a></li>
-              <li><a href={u('/ingilizce')}>İngilizce (yakında)</a></li>
-              <li><a href={u('/almanca/120-gun')}>120 Günlük Rota</a></li>
+              <li><a href={u('/almanca/120-gun')}>120 Günlük Almanca Planı</a></li>
             </ul>
           </nav>
 
           <nav aria-labelledby="f-legal">
-            <h2 id="f-legal">Platform</h2>
+            <h2 id="f-legal">Platform ve Kaynakça</h2>
             <ul>
+              <li><a href={u('/dersler')}>Tüm Diller</a></li>
               <li><a href={u('/sss')}>Sık Sorulan Sorular</a></li>
               <li><a href={u('/gizlilik')}>Gizlilik Politikası</a></li>
-              <li><a href={u('/kullanim-kosullari')}>Kullanım Koşulları</a></li>
+              <li><a href={u('/kullanim-kosullari')}>Kullanım Koşulları & Kaynakça</a></li>
               <li><a href={u('/iletisim')}>İletişim</a></li>
               <li><button class="link-btn" type="button" data-consent-open>Gizlilik ayarları</button></li>
             </ul>
@@ -160,7 +147,7 @@ const u = (p: string) => `${base}${p}`;
         </div>
 
         <div class="footer-bottom">
-          © {SITE.year} {SITE.name} · Dilleri Yüksekten Kavra
+          © {SITE.year} {SITE.name} · 4 Dilde Açık Dil Stüdyosu
         </div>
       </div>
     </footer>
@@ -190,34 +177,6 @@ const u = (p: string) => `${base}${p}`;
       <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0;">
         Tercihin yalnızca bu cihazda hatırlanır.
       </p>
-    </dialog>
-
-    <!-- App Waitlist Sheet -->
-    <dialog id="sheet-app" class="sheet" data-sheet aria-labelledby="app-sheet-title">
-      <div class="sheet-head">
-        <h2 id="app-sheet-title">Aerie Mobil Erken Erişim</h2>
-        <button class="icon-btn" type="button" data-close aria-label="Kapat">✕</button>
-      </div>
-      <form data-waitlist-form novalidate>
-        <div data-step="form">
-          <p style="margin:0 0 12px;color:var(--muted);">
-            Aerie’nin iOS & Android sürümü 4 dille yayına çıktığında ilk sen haberdar ol.
-          </p>
-          <div class="field">
-            <label for="wl-email">E-posta adresin</label>
-            <input id="wl-email" type="email" placeholder="ornek@eposta.com" autocomplete="email" required />
-            <span class="field-error" data-wl-error hidden>Geçerli bir e-posta adresi yaz.</span>
-          </div>
-          <button class="btn btn-primary btn-block" type="submit">Erken Erişime Kaydol</button>
-        </div>
-        <div data-step="sent" hidden>
-          <p style="font-size:18px;font-weight:700;color:var(--done);margin:4px 0 8px;">
-            Listeye eklendin!
-          </p>
-          <p style="color:var(--muted);margin:0 0 16px;" data-wl-done-text></p>
-          <button class="btn btn-secondary btn-block" type="button" data-close>Tamam</button>
-        </div>
-      </form>
     </dialog>
 
     <!-- Cookie-less Privacy Consent Banner -->
@@ -331,9 +290,6 @@ const u = (p: string) => `${base}${p}`;
         if (opener) {
           const dlg = document.getElementById(opener.dataset.open ?? '') as HTMLDialogElement | null;
           if (dlg) {
-            dlg.querySelectorAll<HTMLElement>('[data-step]').forEach((s) => {
-              s.hidden = s.dataset.step !== 'form';
-            });
             dlg.showModal();
             document.dispatchEvent(new CustomEvent('sheet', { detail: true }));
           }
@@ -355,30 +311,6 @@ const u = (p: string) => `${base}${p}`;
       document.querySelectorAll<HTMLDialogElement>('dialog[data-sheet]').forEach((d) => {
         d.addEventListener('close', () => {
           document.dispatchEvent(new CustomEvent('sheet', { detail: false }));
-        });
-      });
-
-      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      document.querySelectorAll<HTMLFormElement>('[data-waitlist-form]').forEach((form) => {
-        const input = form.querySelector<HTMLInputElement>('input[type="email"]');
-        const err = form.querySelector<HTMLElement>('[data-wl-error]');
-        const doneText = form.querySelector<HTMLElement>('[data-wl-done-text]');
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const mail = input?.value.trim() ?? '';
-          if (!emailRe.test(mail)) {
-            if (err) err.hidden = false;
-            input?.focus();
-            return;
-          }
-          if (err) err.hidden = true;
-          saveLocal('aerie:waitlist', mail);
-          if (doneText) {
-            doneText.textContent = `${mail} adresini kaydettik. Aerie mobil sürümü yayına çıktığında ilk sana haber vereceğiz.`;
-          }
-          form.querySelectorAll<HTMLElement>('[data-step]').forEach((s) => {
-            s.hidden = s.dataset.step !== 'sent';
-          });
         });
       });
 

@@ -32,7 +32,7 @@ const u = (p: string) => `${base}${p}`;
     <nav class="breadcrumb" aria-label="Konum">
       <a href={u('/arapca')}>Arapça</a>
       <span aria-hidden="true">/</span>
-      <span>{lesson.altitude}</span>
+      <span>{lesson.level}</span>
     </nav>
 
     <h1 class="page-h1">{lesson.title}</h1>
@@ -45,9 +45,14 @@ const u = (p: string) => `${base}${p}`;
           Harekeleri gizleyip kelimeleri doğal gazete yazısı gibi okumayı dene.
         </span>
       </div>
-      <button class="btn btn-primary btn-sm" type="button" data-ar-toggle aria-pressed="true">
-        Harekeler: Açık
-      </button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" type="button" data-ar-toggle aria-pressed="true">
+          Harekeler: Açık
+        </button>
+        <button class="btn btn-secondary btn-sm" type="button" data-print-lesson>
+          PDF / Yazdır
+        </button>
+      </div>
     </div>
 
     <div class="callout">
@@ -192,6 +197,10 @@ const u = (p: string) => `${base}${p}`;
         utt.rate = 0.85;
         window.speechSynthesis.speak(utt);
       });
+    });
+
+    document.querySelectorAll('[data-print-lesson]').forEach((btn) => {
+      btn.addEventListener('click', () => window.print());
     });
 
     document.querySelectorAll<HTMLElement>('[data-q-idx]').forEach((box) => {

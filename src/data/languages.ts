@@ -9,7 +9,6 @@ export interface ArabicLesson {
   slug: string;
   num: number;
   level: string;
-  altitude: string;
   title: string;
   shortDesc: string;
   readMinutes: number;
@@ -36,7 +35,6 @@ export const ARABIC_LESSONS: ArabicLesson[] = [
     slug: 'alfabe-ve-birlesme',
     num: 1,
     level: 'A1.1',
-    altitude: '1.200 m · Ana Kamp',
     title: 'Arap Alfabesi: Sağdan Sola ve Harf Birleşme Mantığı',
     shortDesc:
       '28 harfin yalnızca 6 tanesi kendinden sonrakine birleşmez; geri kalanların tamamı tek bir pratik kuralla akar.',
@@ -44,7 +42,7 @@ export const ARABIC_LESSONS: ArabicLesson[] = [
     summaryPoints: [
       'Arapça sağdan sola (RTL) yazılır ve okunur; büyük-küçük harf ayrımı yoktur.',
       'Her harf kelimedeki konumuna göre (yalın, başta, ortada, sonda) şekil uyumu gösterir.',
-      'Sadece 6 harf (ا د ذ ر ز و) kendinden sonraki harfe birleşmez — bu 6 harfi bildiğinde tüm birleşmeler çözülür.',
+      'Sadece 6 harf (ا د ذ ر ز و) kendinden sonraki (solundaki) harfe birleşmez.',
     ],
     sections: [
       {
@@ -64,7 +62,7 @@ export const ARABIC_LESSONS: ArabicLesson[] = [
         ],
         callout: {
           title: '6 Ayrık Harf Kuralı (ا د ذ ر ز و)',
-          body: 'Elif (ا), Dal (د), Zel (ذ), Ra (ر), Ze (ز) ve Vav (و) sağdaki harfe bağlanır ama solundaki (sonraki) harfe asla bağlanmaz.',
+          body: 'Elif (ا), Dal (د), Zel (ذ), Ra (ر), Ze (ز) ve Vav (و) sağdaki (önceki) harfe bağlanır ama solundaki (sonraki) harfe asla bağlanmaz.',
         },
       },
       {
@@ -72,11 +70,11 @@ export const ARABIC_LESSONS: ArabicLesson[] = [
         no: '02',
         title: 'İlk Okuma Örnekleri (Hareke Anahtarını Dene!)',
         paragraphs: [
-          'Yukarıdaki "Harekesiz / Harekeli" düğmesiyle sesli işaretleri açıp kapatabilir, ses simgesine dokunarak telaffuzu dinleyebilirsin:',
+          'Yukarıdaki "Harekeler: Açık / Gizli" düğmesiyle sesli işaretleri açıp kapatabilir, hoparlör düğmesine basarak Fusha telaffuzu dinleyebilirsin:',
         ],
         examples: [
           { voweled: 'مَرْحَبًا', plain: 'مرحبا', translit: 'merhaben', tr: 'Merhaba' },
-          { voweled: 'نَسْرٌ', plain: 'نسر', translit: 'nesrun', tr: 'Kartal' },
+          { voweled: 'شَمْسٌ', plain: 'شمس', translit: 'şemsun', tr: 'Güneş' },
           { voweled: 'بَيْتٌ', plain: 'بيت', translit: 'beytun', tr: 'Ev' },
           { voweled: 'قَلَمٌ', plain: 'قلم', translit: 'kalemun', tr: 'Kalem' },
         ],
@@ -90,10 +88,10 @@ export const ARABIC_LESSONS: ArabicLesson[] = [
         explanation: 'Ra (ر), kendinden sonrakine birleşmeyen 6 ayrık harften (ا د ذ ر ز و) biridir.',
       },
       {
-        prompt: 'Arapçada "نَسْرٌ" (nesrun) kelimesinin anlamı nedir?',
-        options: ['Deniz', 'Kartal', 'Kitap'],
+        prompt: 'Arapçada "قَلَمٌ" (kalemun) kelimesinin anlamı nedir?',
+        options: ['Deniz', 'Kalem', 'Güneş'],
         correct: 1,
-        explanation: 'نَسْرٌ (nesr) Arapçada "kartal" anlamına gelir.',
+        explanation: 'قَلَمٌ (kalem) Türkçeyle aynı kökten gelir ve "kalem" anlamındadır.',
       },
     ],
   },
@@ -101,15 +99,14 @@ export const ARABIC_LESSONS: ArabicLesson[] = [
     slug: 'harekeler-ve-okuma',
     num: 2,
     level: 'A1.1',
-    altitude: '1.200 m · Ana Kamp',
     title: 'Harekeler: Kısa Ünlüleri Okumak ve Harekesizliğe Geçmek',
     shortDesc:
       'Fetha (a/e), Kesra (i), Damme (u), Sükûn ve Şedde işaretlerinin mantığı ve harekesiz metin okuma pratiği.',
     readMinutes: 5,
     summaryPoints: [
       'Arapçada kısa ünlüler harf olarak değil, harfin üstüne/altına konan harekelerle yazılır.',
-      'Fetha (ـَ) → a/e, Kesra (ـِ) → i, Damme (ـُ) → u/ü sesi verir.',
-      'Günlük gazete ve kitaplarda harekeler yazılmaz; bu yüzden Aerie’deki Hareke Anahtarı ile erken pratik yapabilirsin.',
+      'Fetha (ـَ) → a/e, Kesra (ـِ) → i, Damme (ـُ) → u/ü sesi verir; Kesra alan Elif hemzesi aşağı yazılır (إِ).',
+      'Günlük gazete ve kitaplarda harekeler yazılmaz; bu yüzden Hareke Anahtarı ile erken aşamada pratik yapabilirsin.',
     ],
     sections: [
       {
@@ -117,13 +114,13 @@ export const ARABIC_LESSONS: ArabicLesson[] = [
         no: '01',
         title: 'Üç Temel Hareke ve Şedde',
         paragraphs: [
-          'Aynı "ك" (k) harfinin üzerine farklı harekeler geldiğinde sesinin nasıl değiştiğine bak:',
+          'Aynı "ك ت ب" (k-t-b) kökünün harekeleri değiştiğinde anlamın etken ve edilgen olarak nasıl değiştiğine dikkat et:',
         ],
         examples: [
-          { voweled: 'كَتَبَ', plain: 'كتب', translit: 'ke-te-be', tr: 'Yazdı (hepsi Fetha: e/a)' },
-          { voweled: 'كُتِبَ', plain: 'كتب', translit: 'ku-ti-be', tr: 'Yazıldı (Damme + Kesra + Fetha)' },
+          { voweled: 'كَتَبَ', plain: 'كتب', translit: 'ke-te-be', tr: 'Yazdı (üç Fetha: etken geçmiş)' },
+          { voweled: 'كُتِبَ', plain: 'كتب', translit: 'ku-ti-be', tr: 'Yazıldı (Damme + Kesra + Fetha: edilgen)' },
           { voweled: 'شُكْرًا', plain: 'شكرا', translit: 'şukren', tr: 'Teşekkürler' },
-          { voweled: 'مُعَلِّمٌ', plain: 'معلم', translit: 'muallimun', tr: 'Öğretmen (Şedde harfi çift okutur)' },
+          { voweled: 'مُعَلِّمٌ', plain: 'معلم', translit: 'muallimun', tr: 'Öğretmen (Şedde "ل" harfini çift okutur)' },
         ],
       },
     ],
@@ -140,15 +137,14 @@ export const ARABIC_LESSONS: ArabicLesson[] = [
     slug: 'turkce-ortak-kokler',
     num: 3,
     level: 'A1.2',
-    altitude: '1.800 m · Ana Kamp',
     title: 'Türkçeden Zaten Bildiğin Arapça Kök Sistemi (3 Ünsüz)',
     shortDesc:
-      'Arapçada neredeyse her kelime 3 ünsüzlü bir kökten ürer — ve yüzlerce kökü Türkçeden zaten biliyorsun!',
+      'Arapçada neredeyse her kelime 3 ünsüzlü bir kökten ürer — ve yüzlerce kökü Türkçeden zaten biliyorsun.',
     readMinutes: 6,
     summaryPoints: [
-      'Arapça kelimelerin kalbi 3 ünsüzlü köktür (örn. ك-ت-ب = yazmak).',
-      'Kök ünsüzlerinin arasına farklı kalıplar girerek yeni ama bağlantılı kelimeler oluşur.',
-      'Türkçedeki kitap, mektup, kâtip, mektep kelimelerinin tamamı aynı ك-ت-ب kökünden gelir.',
+      'Arapça kelimelerin temeli 3 ünsüzlü köktür (cezr); örn. ك-ت-ب = yazmak.',
+      'Kök ünsüzlerinin arasına kalıplar (vezinler) girerek birbiriyle bağlantılı yeni kelimeler oluşur.',
+      'Türkçedeki kitap, mektup, kâtip ve mektep kelimelerinin tamamı aynı ك-ت-ب kökünden gelir.',
     ],
     sections: [
       {
@@ -159,17 +155,17 @@ export const ARABIC_LESSONS: ArabicLesson[] = [
           'Üç ünsüzü tanıdığında hiç görmediğin bir kelimenin bile anlam alanını tahmin edebilirsin:',
         ],
         examples: [
-          { voweled: 'كِتَابٌ', plain: 'كتاب', translit: 'kitâb', tr: 'Kitap' },
-          { voweled: 'كَاتِبٌ', plain: 'كاتب', translit: 'kâtib', tr: 'Yazar / Kâtip' },
-          { voweled: 'مَكْتَبٌ', plain: 'مكتب', translit: 'mekteb', tr: 'Masa / Ofis' },
-          { voweled: 'مَكْتَبَةٌ', plain: 'مكتبة', translit: 'mektebe', tr: 'Kütüphane / Kitapçı' },
-          { voweled: 'مَكْتُوبٌ', plain: 'مكتوب', translit: 'mektûb', tr: 'Yazılmış / Mektup' },
+          { voweled: 'كِتَابٌ', plain: 'كتاب', translit: 'kitâbun', tr: 'Kitap' },
+          { voweled: 'كَاتِبٌ', plain: 'كاتب', translit: 'kâtibun', tr: 'Yazar / Kâtip' },
+          { voweled: 'مَكْتَبٌ', plain: 'مكتب', translit: 'mektebun', tr: 'Çalışma masası / Ofis' },
+          { voweled: 'مَكْتَبَةٌ', plain: 'مكتبة', translit: 'mektebetun', tr: 'Kütüphane / Kitapçı' },
+          { voweled: 'مَكْتُوبٌ', plain: 'مكتوب', translit: 'mektûbun', tr: 'Yazılmış / Mektup' },
         ],
       },
     ],
     quiz: [
       {
-        prompt: 'مَكْتَبَةٌ (mektebe) kelimesi hangi 3 ünsüzlü kökten türemiştir?',
+        prompt: 'مَكْتَبَةٌ (mektebetun) kelimesi hangi 3 ünsüzlü kökten türemiştir?',
         options: ['س-ل-م (s-l-m)', 'ك-ت-ب (k-t-b)', 'ع-ل-م (a-l-m)'],
         correct: 1,
         explanation: 'Başındaki "م" yer bildiren ön ektir; kök ünsüzler ك-ت-ب (yazmak/kitap) şeklindedir.',
@@ -204,55 +200,55 @@ export const HANGUL_BLOCKS: HangulBlock[] = [
       { jamo: 'ㅡ', role: 'Ünlü', sound: 'ı' },
       { jamo: 'ㄹ', role: 'Alt ünsüz (Batchim)', sound: 'l' },
     ],
-    wordHint: '한글 (Han-gıl = Kore alfabesi)',
+    wordHint: '한글 (Han-geul = Kore alfabesi)',
   },
   {
-    char: '독',
-    roman: 'dok',
+    char: '하',
+    roman: 'ha',
     parts: [
-      { jamo: 'ㄷ', role: 'İlk ünsüz', sound: 'd' },
-      { jamo: 'ㅗ', role: 'Ünlü', sound: 'o' },
-      { jamo: 'ㄱ', role: 'Alt ünsüz (Batchim)', sound: 'k' },
+      { jamo: 'ㅎ', role: 'İlk ünsüz', sound: 'h' },
+      { jamo: 'ㅏ', role: 'Ünlü', sound: 'a' },
     ],
-    wordHint: '독수리 (dok-su-ri = Kartal)',
+    wordHint: '하늘 (ha-neul = Gökyüzü)',
   },
   {
-    char: '수',
-    roman: 'su',
+    char: '늘',
+    roman: 'neul (nıl)',
     parts: [
-      { jamo: 'ㅅ', role: 'İlk ünsüz', sound: 's' },
-      { jamo: 'ㅜ', role: 'Ünlü', sound: 'u' },
+      { jamo: 'ㄴ', role: 'İlk ünsüz', sound: 'n' },
+      { jamo: 'ㅡ', role: 'Ünlü', sound: 'ı' },
+      { jamo: 'ㄹ', role: 'Alt ünsüz (Batchim)', sound: 'l' },
     ],
-    wordHint: '독수리 (dok-su-ri = Kartal)',
+    wordHint: '하늘 (ha-neul = Gökyüzü)',
   },
   {
-    char: '리',
-    roman: 'ri',
-    parts: [
-      { jamo: 'ㄹ', role: 'İlk ünsüz', sound: 'r / l' },
-      { jamo: 'ㅣ', role: 'Ünlü', sound: 'i' },
-    ],
-    wordHint: '독수리 (dok-su-ri = Kartal)',
-  },
-  {
-    char: '산',
-    roman: 'san',
+    char: '사',
+    roman: 'sa',
     parts: [
       { jamo: 'ㅅ', role: 'İlk ünsüz', sound: 's' },
       { jamo: 'ㅏ', role: 'Ünlü', sound: 'a' },
-      { jamo: 'ㄴ', role: 'Alt ünsüz (Batchim)', sound: 'n' },
     ],
-    wordHint: '산 (san = Dağ)',
+    wordHint: '사랑 (sa-rang = Sevgi)',
+  },
+  {
+    char: '랑',
+    roman: 'rang',
+    parts: [
+      { jamo: 'ㄹ', role: 'İlk ünsüz', sound: 'r / l' },
+      { jamo: 'ㅏ', role: 'Ünlü', sound: 'a' },
+      { jamo: 'ㅇ', role: 'Alt ünsüz (Batchim)', sound: 'ng' },
+    ],
+    wordHint: '사랑 (sa-rang = Sevgi)',
   },
   {
     char: '별',
     roman: 'byeol (byol)',
     parts: [
       { jamo: 'ㅂ', role: 'İlk ünsüz', sound: 'b' },
-      { jamo: 'ㅕ', role: 'Ünlü', sound: 'yo (eo)' },
+      { jamo: 'ㅕ', role: 'Ünlü', sound: 'yeo (yo)' },
       { jamo: 'ㄹ', role: 'Alt ünsüz (Batchim)', sound: 'l' },
     ],
-    wordHint: '별 (byol = Yıldız)',
+    wordHint: '별 (byeol = Yıldız)',
   },
   {
     char: '안',
@@ -270,11 +266,9 @@ export interface KoreanLesson {
   slug: string;
   num: number;
   level: string;
-  altitude: string;
   title: string;
   shortDesc: string;
   readMinutes: number;
-  showHangulSolver?: boolean;
   summaryPoints: string[];
   sections: {
     id: string;
@@ -298,12 +292,10 @@ export const KOREAN_LESSONS: KoreanLesson[] = [
     slug: 'hangul-okuma',
     num: 1,
     level: 'A1.1',
-    altitude: '1.200 m · Ana Kamp',
     title: 'Hangul’u 15 Dakikada Çözmek: Hece Bloklarının Mantığı',
     shortDesc:
-      'Korece bir resim yazısı değil, dünyanın en sistematik alfabesidir: ünsüz + ünlü birleşir ve kare bir hece bloğu kurar.',
+      'Korece bir resim yazısı değil, son derece sistematik bir alfabedir: ünsüz + ünlü birleşir ve tek bir hece bloğu kurar.',
     readMinutes: 6,
-    showHangulSolver: true,
     summaryPoints: [
       'Hangul harfleri yan yana dizilmez; her hece 2 veya 3 harften oluşan tek bir kare bloktur.',
       'Ünlü dikey ise (ㅏ, ㅣ) ünsüzün sağına; yatay ise (ㅗ, ㅜ, ㅡ) ünsüzün altına yazılır.',
@@ -315,14 +307,14 @@ export const KOREAN_LESSONS: KoreanLesson[] = [
         no: '01',
         title: 'En Temel Ünlü ve Ünsüzler',
         paragraphs: [
-          'Korecede "ㅡ" harfi Türkçedeki "ı" sesine neredeyse birebir karşılık gelir — bu Türkçeyi bilenler için dev bir avantajdır!',
+          'Korecede "ㅡ" harfi Türkçedeki "ı" sesine neredeyse birebir karşılık gelir — bu, Türkçe bilenler için büyük bir telaffuz avantajıdır.',
         ],
         table: {
-          headers: ['Harf', 'Okunuş (Türkçe)', 'Hatırlama İpucu'],
+          headers: ['Harf', 'Revised Romanization (Türkçe yaklaşım)', 'Hatırlama İpucu'],
           rows: [
-            ['ㅏ / ㅓ', 'a / o (açık)', 'Çizgi sağa → a, sola → açık o'],
+            ['ㅏ / ㅓ', 'a / eo (açık o)', 'Çizgi sağa → a, sola → açık o'],
             ['ㅗ / ㅜ', 'o / u', 'Çizgi yukarı → o, aşağı → u'],
-            ['ㅡ / ㅣ', 'ı / i', 'Yatay çizgi → ı, dikey çizgi → i'],
+            ['ㅡ / ㅣ', 'eu (ı) / i', 'Yatay çizgi → ı, dikey çizgi → i'],
             ['ㄱ / ㄴ / ㅁ / ㅅ', 'g-k / n / m / s', 'ㅁ ağız şeklindedir → m'],
           ],
         },
@@ -331,11 +323,11 @@ export const KOREAN_LESSONS: KoreanLesson[] = [
         id: 'ilk-korece',
         no: '02',
         title: 'Sesli İlk Kelimeler',
-        paragraphs: ['Her örneğin yanındaki hoparlör düğmesine basarak Korece telaffuzu dinleyebilirsin:'],
+        paragraphs: ['Her örneğin yanındaki hoparlör düğmesine basarak Korece (ko-KR) telaffuzu dinleyebilirsin:'],
         examples: [
           { ko: '안녕하세요', roman: 'an-nyeong-ha-se-yo', tr: 'Merhaba (saygılı)' },
-          { ko: '독수리', roman: 'dok-su-ri', tr: 'Kartal' },
-          { ko: '산', roman: 'san', tr: 'Dağ' },
+          { ko: '하늘', roman: 'ha-neul (ha-nıl)', tr: 'Gökyüzü' },
+          { ko: '친구', roman: 'chin-gu (çin-gu)', tr: 'Arkadaş' },
           { ko: '물', roman: 'mul', tr: 'Su' },
         ],
       },
@@ -359,14 +351,13 @@ export const KOREAN_LESSONS: KoreanLesson[] = [
     slug: 'turkce-ile-ayni-cumle',
     num: 2,
     level: 'A1.1',
-    altitude: '1.200 m · Ana Kamp',
     title: 'Türkçeyle Aynı Mantık: Sondan Eklemeli Cümle (SOV)',
     shortDesc:
-      'Korecede de fiil cümlenin en sonundadır ve isimlere ekler sondan eklenir: Türkçe konuşanlar için en doğal yapı!',
+      'Korecede de fiil cümlenin en sonundadır ve isimlere görev ekleri sondan eklenir: Türkçe konuşanlar için en doğal yapı.',
     readMinutes: 6,
     summaryPoints: [
       'Cümle dizilimi Türkçeyle birebir aynıdır: Özne + Nesne + Fiil (SOV).',
-      'İsmin sonuna gelen görev ekleri (은/는 konu, 을/를 belirtme, 에 yönelme) Türkçedeki hal ekleri gibi çalışır.',
+      'İsmin sonuna gelen görev ekleri (은/는 konu, 이/가 özne, 을/를 belirtme, 에 yönelme) Türkçedeki hal ekleri gibi çalışır.',
     ],
     sections: [
       {
@@ -374,23 +365,23 @@ export const KOREAN_LESSONS: KoreanLesson[] = [
         no: '01',
         title: 'Kelime Sırası Karşılaştırması',
         paragraphs: [
-          '"Ben kahve içiyorum" cümlesini kelime kelime Koreceye koyduğunda sıralamanın hiç değişmediğini göreceksin:',
+          '"Ben kahve içiyorum" cümlesini kelime kelime Koreceye yerleştirdiğinde sıralamanın hiç değişmediğini göreceksin:',
         ],
         table: {
           headers: ['Öğe', 'Türkçe', 'Korece', 'Okunuş'],
           rows: [
-            ['Özne + Konu Eki', 'Ben', '저는', 'ceo-nın'],
-            ['Nesne + Belirtme Eki', 'kahve(yi)', '커피를', 'ko-pi-rıl'],
-            ['Fiil (En Sonda)', 'içiyorum', '마셔요', 'ma-şo-yo'],
+            ['Özne + Konu Eki', 'Ben', '저는', 'jeo-neun (co-nın)'],
+            ['Nesne + Belirtme Eki', 'kahve(yi)', '커피를', 'keo-pi-reul (ko-pi-rıl)'],
+            ['Fiil (En Sonda)', 'içiyorum', '마셔요', 'ma-syeo-yo (ma-şo-yo)'],
           ],
         },
         examples: [
           { ko: '저는 커피를 마셔요.', roman: 'jeo-neun keo-pi-reul ma-syeo-yo', tr: 'Ben kahve içiyorum.' },
-          { ko: '독수리가 산에 가요.', roman: 'dok-su-ri-ga san-e ga-yo', tr: 'Kartal dağa gidiyor.' },
+          { ko: '친구가 학교에 가요.', roman: 'chin-gu-ga hak-gyo-e ga-yo', tr: 'Arkadaşım okula gidiyor.' },
         ],
         callout: {
           title: 'Ünlü / Ünsüz Uyumu Kuralı',
-          body: 'Kelime ünsüzle bitiyorsa 은 / 을, ünlüyle bitiyorsa 는 / 를 seçilir: 산은 (dağ), 커피는 (kahve).',
+          body: 'Kelime ünsüzle (Batchim) bitiyorsa 은 / 이 / 을, ünlüyle bitiyorsa 는 / 가 / 를 seçilir: 물은 (su), 커피는 (kahve).',
         },
       },
     ],
@@ -407,22 +398,21 @@ export const KOREAN_LESSONS: KoreanLesson[] = [
     slug: 'saygi-duzeyleri',
     num: 3,
     level: 'A1.2',
-    altitude: '1.800 m · Ana Kamp',
     title: 'Samimi ve Saygılı Ton: 반말 (Banmal) vs. 존댓말 (Jondaetmal)',
     shortDesc:
       'Korecede kiminle konuştuğuna göre fiilin sonu değişir: günlük hayatta en güvenli ve nazik biçim "-아요 / -어요"dur.',
     readMinutes: 5,
     summaryPoints: [
       'Tanımadığın kişilerle ve büyüklerle her zaman saygılı dil (존댓말) kullanılır.',
-      'Günlük konuşmada en yaygın ve nazik bitiş "-아요 / -어요" (yo) biçimidir.',
-      'Çok yakın arkadaşlarla "-요" atılarak samimi dile (반말) geçilir.',
+      'Günlük konuşmada en yaygın ve güvenli nazik bitiş "-아요 / -어요" (해요체) biçimidir.',
+      'Resmî "-ㅂ니다" biçiminde ㅂ harfi ㄴ’den önce geldiğinde geniz benzeşmesiyle "m" okunur (감사합니다 → gam-sa-ham-ni-da).',
     ],
     sections: [
       {
         id: 'uc-ton',
         no: '01',
-        title: 'Aynı Cümlenin 3 Saygı Düzeyi',
-        paragraphs: ['"Gidiyorum" (가다 - gada) fiilinin üç farklı ortamda nasıl söylendiğini karşılaştır:'],
+        title: 'Aynı Fiilin 3 Saygı Düzeyi: 가다 (gitmek)',
+        paragraphs: ['"Gidiyorum" (가다 - ga-da) fiilinin üç farklı ortamda nasıl söylendiğini karşılaştır:'],
         table: {
           headers: ['Düzey', 'Korece', 'Okunuş', 'Kime?'],
           rows: [
@@ -432,7 +422,11 @@ export const KOREAN_LESSONS: KoreanLesson[] = [
           ],
         },
         examples: [
-          { ko: '고마워 → 고마워요 → 감사합니다', roman: 'go-ma-wo → go-ma-wo-yo → gam-sa-ham-ni-da', tr: 'Sağ ol → Teşekkürler → Teşekkür ederim (resmî)' },
+          {
+            ko: '고마워 → 고마워요 → 감사합니다',
+            roman: 'go-ma-wo → go-ma-wo-yo → gam-sa-ham-ni-da',
+            tr: 'Sağ ol → Teşekkürler → Teşekkür ederim (resmî)',
+          },
         ],
       },
     ],

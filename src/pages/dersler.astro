@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ALTITUDE_LEVELS, SITE } from '../data/site';
+import { SITE, SOURCES_LIST } from '../data/site';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
@@ -8,23 +8,17 @@ const u = (p: string) => `${base}${p}`;
 
 <BaseLayout
   title={`Diller ve Dersler — ${SITE.name}`}
-  description="Almanca, Arapça, Korece ve İngilizce için Türkçe anlatımlı ücretsiz gramer ve alfabe dersleri."
+  description="Almanca, İngilizce, Arapça ve Korece için CEFR uyumlu ücretsiz gramer ve alfabe dersleri."
   currentPath="/dersler"
 >
   <div class="wrap page-main">
     <h1 class="page-h1">4 dil, Türkçe mantığıyla</h1>
     <p class="page-lead">
-      E-posta duvarı veya üyelik olmadan konu anlatımlarını oku, sesli telaffuzu dinle, Arapça
-      hareke anahtarını veya Korece Hangul çözücüyü hemen kullan.
+      Üyelik veya e-posta duvarı olmadan konu anlatımlarını oku, sesli telaffuzu dinle, ders sonu
+      testlerini çöz ve dilediğin dersi temiz PDF olarak yazdır.
     </p>
 
-    <div class="alt-strip">
-      {ALTITUDE_LEVELS.map((a) => (
-        <span class="alt-pill"><b>{a.meters}</b> {a.name} ({a.code})</span>
-      ))}
-    </div>
-
-    <h2 class="section-h2">Hangi dili çalışıyorsun?</h2>
+    <h2 class="section-h2">Çalışmak istediğin dili seç</h2>
     <div class="opts">
       <a class="opt" href={u('/almanca')}>
         <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
@@ -34,38 +28,10 @@ const u = (p: string) => `${base}${p}`;
         </svg>
         <span class="body">
           <span class="name">Almanca Gramer</span>
-          <span class="hi">Hallo!</span>
-          <span class="sm">A1.1 → B2.2 · Konu Anlatımları + 120 Günlük Zirve Rotası</span>
+          <span class="hi">CEFR A1 → B2</span>
+          <span class="sm">Konu anlatımları, tablolar, mini testler ve 120 Günlük Plan</span>
         </span>
-        <span aria-hidden="true" style="font-size:20px;color:var(--faint);">→</span>
-      </a>
-
-      <a class="opt" href={u('/arapca')}>
-        <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
-          <rect width="60" height="40" fill="#006c35" />
-          <rect x="14" y="15" width="32" height="3.5" rx="2" fill="#fff" />
-          <rect x="20" y="23" width="20" height="2.5" rx="1.2" fill="#fff" />
-        </svg>
-        <span class="body">
-          <span class="name">Arapça</span>
-          <span class="hi" dir="rtl">مَرْحَبًا!</span>
-          <span class="sm">Sağdan Sola Alfabe · Harekeli/Harekesiz Anahtar · Türkçe Kökler</span>
-        </span>
-        <span class="chip chip-done">Yeni</span>
-      </a>
-
-      <a class="opt" href={u('/korece')}>
-        <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
-          <rect width="60" height="40" fill="#ffffff" />
-          <circle cx="30" cy="20" r="9.5" fill="#cd2e3a" />
-          <path d="M20.5 20a9.5 9.5 0 0 0 19 0 4.75 4.75 0 0 1-9.5 0 4.75 4.75 0 0 0-9.5 0z" fill="#0047a0" />
-        </svg>
-        <span class="body">
-          <span class="name">Korece</span>
-          <span class="hi">안녕하세요!</span>
-          <span class="sm">İnteraktif Hangul Blok Çözücü · SOV Cümle · Saygı Düzeyleri</span>
-        </span>
-        <span class="chip chip-done">Yeni</span>
+        <span class="chip chip-done">Aktif</span>
       </a>
 
       <a class="opt" href={u('/ingilizce')}>
@@ -78,11 +44,48 @@ const u = (p: string) => `${base}${p}`;
         </svg>
         <span class="body">
           <span class="name">İngilizce Gramer</span>
-          <span class="hi">Hello!</span>
-          <span class="sm">Konular hazırlanıyor</span>
+          <span class="hi">CEFR A1 → A2</span>
+          <span class="sm">Temel zamanlar, Present Perfect mantığı, in/on/at ve Phrasal Verbs</span>
         </span>
-        <span class="chip chip-new">Yakında</span>
+        <span class="chip chip-done">Aktif</span>
       </a>
+
+      <a class="opt" href={u('/arapca')}>
+        <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+          <rect width="60" height="40" fill="#006c35" />
+          <rect x="14" y="15" width="32" height="3.5" rx="2" fill="#fff" />
+          <rect x="20" y="23" width="20" height="2.5" rx="1.2" fill="#fff" />
+        </svg>
+        <span class="body">
+          <span class="name">Arapça</span>
+          <span class="hi" dir="rtl">مَرْحَبًا! · RTL</span>
+          <span class="sm">Sağdan sola harf birleşme, Harekeli/Harekesiz anahtar ve ortak kökler</span>
+        </span>
+        <span class="chip chip-done">Aktif</span>
+      </a>
+
+      <a class="opt" href={u('/korece')}>
+        <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+          <rect width="60" height="40" fill="#ffffff" />
+          <circle cx="30" cy="20" r="9.5" fill="#cd2e3a" />
+          <path d="M20.5 20a9.5 9.5 0 0 0 19 0 4.75 4.75 0 0 1-9.5 0 4.75 4.75 0 0 0-9.5 0z" fill="#0047a0" />
+        </svg>
+        <span class="body">
+          <span class="name">Korece</span>
+          <span class="hi">안녕하세요! · Hangul</span>
+          <span class="sm">İnteraktif Hangul Blok Çözücü, SOV cümle yapısı ve saygı tonları</span>
+        </span>
+        <span class="chip chip-done">Aktif</span>
+      </a>
+    </div>
+
+    <h2 class="section-h2">Kaynakça ve Dil Standartları</h2>
+    <div class="sources-grid">
+      {SOURCES_LIST.map((s) => (
+        <div class="source-row">
+          <strong>{s.lang}:</strong> {s.ref}
+        </div>
+      ))}
     </div>
   </div>
 </BaseLayout>

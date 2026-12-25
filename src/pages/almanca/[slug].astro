@@ -311,7 +311,7 @@ const u = (p: string) => `${base}${p}`;
       btn.addEventListener('click', () => window.print());
     });
 
-    // Reading Progress Persistence (respects fe:consent resume === true)
+    // Reading Progress Persistence (respects aerie:consent resume === true)
     const canResume = () => {
       try {
         const c = JSON.parse(localStorage.getItem('aerie:consent') ?? 'null');

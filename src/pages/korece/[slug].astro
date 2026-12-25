@@ -32,11 +32,21 @@ const u = (p: string) => `${base}${p}`;
     <nav class="breadcrumb" aria-label="Konum">
       <a href={u('/korece')}>Korece</a>
       <span aria-hidden="true">/</span>
-      <span>{lesson.altitude}</span>
+      <span>{lesson.level}</span>
     </nav>
 
     <h1 class="page-h1">{lesson.title}</h1>
     <p class="page-lead">{lesson.shortDesc}</p>
+
+    <div class="lesson-meta">
+      <span class="chip chip-new">{lesson.level}</span>
+      <span class="chip" style="background:var(--surface-2);border:1px solid var(--line-2);color:var(--heading);">
+        {lesson.readMinutes} dk okuma
+      </span>
+      <button class="btn btn-secondary btn-sm" type="button" data-print-lesson style="margin-left:auto;">
+        PDF / Yazdır
+      </button>
+    </div>
 
     <div class="callout" style="margin-top:22px;">
       <b>Kısaca bu derste</b>
@@ -153,6 +163,10 @@ const u = (p: string) => `${base}${p}`;
         utt.rate = 0.88;
         window.speechSynthesis.speak(utt);
       });
+    });
+
+    document.querySelectorAll('[data-print-lesson]').forEach((btn) => {
+      btn.addEventListener('click', () => window.print());
     });
 
     document.querySelectorAll<HTMLElement>('[data-q-idx]').forEach((box) => {

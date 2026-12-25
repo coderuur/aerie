@@ -1,14 +1,15 @@
-# Aerie — Yüksekten Gör, Kalıcı Öğren
+# Aerie — 4 Dilde Açık Dil Stüdyosu
 
-**Aerie**, Almanca, İngilizce, **Arapça** ve **Korece** dilleri için Türkçe mantığıyla hazırlanmış etkileşimli dil öğrenme platformudur. Sıfır ağır istemci framework'lü **Astro 7 + Vanilla ESM** mimarisi ve katı SHA-256 Content-Security-Policy ile çalışır.
+**Aerie**, Almanca, İngilizce, Arapça ve Korece dilleri için CEFR uyumlu, Türkçe mantığıyla hazırlanmış açık dil öğrenme platformudur. Astro 7 + Vanilla ESM mimarisi ve yerel SHA-256 Content-Security-Policy ile çalışır.
 
-## Öne Çıkan Farklar
-- **4 Dilli Canlı Kelime Stüdyosu (`/`):** Almanca, Arapça (RTL), Korece (Hangul) ve İngilizce arasında filtreleme, Web Speech API sesli telaffuz (`de-DE`, `ar-SA`, `ko-KR`, `en-US`) ve 4 pozlu tepkisel Altın Kartal maskotu.
-- **İrtifa (Metre) İlerleme Sistemi:** `1.200 m Ana Kamp (A1)` → `2.400 m Sırt Hattı (A2)` → `3.600 m Bulut Üstü (B1)` → `4.800 m Zirve (B2)`.
-- **Arapça RTL + Canlı Hareke Anahtarı (`/arapca`):** Sağdan sola (RTL) harf birleşme tablosu, tek tıkla Harekeli ↔ Harekesiz geçişi ve Türkçedeki ortak Arapça kökler.
-- **Korece İnteraktif Hangul Blok Çözücü (`/korece`):** Hece bloklarını ilk ünsüz + ünlü + alt ünsüz (Batchim) parçalarına ayıran sesli çözücü, Türkçeyle ortak SOV cümle yapısı ve saygı düzeyleri (`반말` / `존댓말`).
-- **Almanca Gramer & 120 Günlük Zirve Rotası (`/almanca`, `/almanca/120-gun`):** E-posta duvarı olmadan interaktif dilbilgisi ipuçları, ders içi mini testler ve yerel depolamalı (`aerie:*`) ilerleme takibi.
-- **Sıfır Takip, Katı Güvenlik:** Astro 7 yerel SHA-256 CSP (`connect-src 'none'`, `script-src 'self' 'sha256-...'`), sıfır `innerHTML`/`set:html`, sıfır dış analitik veya çerez.
+## Özellikler
+- **Canlı 4 Dilli Cümle Karşılaştırıcı (`/`):** Aynı Türkçe cümlenin Almanca, İngilizce, Arapça (RTL) ve Korece karşılıklarını yan yana gramer notu ve sesli telaffuzla gösterir.
+- **Sesli Kelime Stüdyosu (`/`):** 4 dilde filtreleme, klavye kısayolları (`Space`, `1-2-3`, `S`), oturum istatistikleri ve her karta özel dilbilgisi ipucu.
+- **İngilizce Modülü (`/ingilizce`):** Temel zamanlar, Present Perfect mantığı, `in/on/at` edat piramidi ve phrasal verb’ler + sesli örnekler + quiz.
+- **Arapça Modülü (`/arapca`):** Tam RTL destekli harf birleşme tablosu, Harekeli ↔ Harekesiz geçiş anahtarı ve 3’lü kök sistemi.
+- **Korece Modülü (`/korece`):** İnteraktif Hangul Blok Çözücü, Türkçeyle paralel SOV cümle yapısı ve saygı tonları (`반말` / `존댓말`).
+- **Almanca Modülü (`/almanca`, `/almanca/120-gun`):** A1–B2 konu anlatımları, dilbilgisi işaret balonları, anlık testler ve 120 günlük yerel takip planı.
+- **Temiz PDF / Yazdırma (`@media print`):** Tüm derslerde tek tıkla reklamsız/menüsüz baskı ve PDF çıktısı.
 
 ## Yerel Geliştirme
 

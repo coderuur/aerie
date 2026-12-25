@@ -9,25 +9,25 @@ const totalTracked = SUMMIT_PHASES.reduce((acc, p) => acc + p.days.length, 0);
 ---
 
 <BaseLayout
-  title={`Kartal'ın 120 Günlük Zirve Planı — ${SITE.name}`}
-  description="A1-A2 temel tekrarından B2 sınav gününe kadar adım adım Almanca tırmanış planı. İlerlemen bu cihazda saklanır."
+  title={`120 Günlük Almanca Çalışma Planı — ${SITE.name}`}
+  description="A1-A2 temel tekrarından B2 sınav gününe kadar adım adım Almanca çalışma planı. İlerlemen bu cihazda saklanır."
   currentPath="/almanca/120-gun"
 >
   <div class="wrap page-main">
     <nav class="breadcrumb" aria-label="Konum">
       <a href={u('/almanca')}>Almanca Gramer</a>
       <span aria-hidden="true">/</span>
-      <span>120 Günlük Zirve</span>
+      <span>120 Günlük Plan</span>
     </nav>
 
-    <h1 class="page-h1">Kartal’ın 120 Günlük Zirve Rotası</h1>
+    <h1 class="page-h1">120 Günlük Almanca Çalışma Planı</h1>
     <p class="page-lead">
-      Ana Kamptan B2 zirvesine kadar sistemli çalışma planı. Hesap açmaya gerek yok; tamamladığın
-      günler yalnızca bu cihazda (<code>aerie:120</code>) saklanır.
+      A1–A2 tekrarından B2 sınav gününe kadar sistemli çalışma planı. Hesap açmaya gerek yok;
+      tamamladığın günler yalnızca bu cihazda (<code>aerie:120</code>) saklanır.
     </p>
 
     <div class="resume-card" style="cursor:default;" data-plan-root data-total={totalTracked}>
-      <span class="resume-kick">Tırmanış İlerlemen</span>
+      <span class="resume-kick">Plan İlerlemen</span>
       <strong data-plan-count style="font-size:20px;">0 / {totalTracked} kontrol noktası tamamlandı</strong>
       <div class="resume-bar"><span data-plan-bar style="--p:0.02"></span></div>
     </div>

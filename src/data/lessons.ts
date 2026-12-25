@@ -60,7 +60,7 @@ export const LESSONS: LessonItem[] = [
         no: '01',
         title: 'Günün Saatlerine Göre Selamlaşma',
         paragraphs: [
-          'Almancada konuşmaya başlarken karşındaki kişiyle olan mesafen önemlidir. Arkadaşlarınla "Hallo" veya "Hi" diyebilirsin; resmi ortamlarda ise günün saatine uygun kalıp seçilir.',
+          'Almancada konuşmaya başlarken karşındaki kişiyle olan mesafen önemlidir. Arkadaşlarınla "Hallo" diyebilirsin; resmî ortamlarda ise günün saatine uygun kalıp seçilir.',
         ],
         table: {
           headers: ['Almanca', 'Ne zaman?', 'Türkçe'],
@@ -68,7 +68,7 @@ export const LESSONS: LessonItem[] = [
             ['Guten Morgen', 'Sabah (~11:00’e kadar)', 'Günaydın'],
             ['Guten Tag', 'Gün içi', 'İyi günler'],
             ['Guten Abend', 'Akşam (~18:00 sonrası)', 'İyi akşamlar'],
-            ['Gute Nacht', 'Uyumadan önce', 'İyi geceler'],
+            ['Gute Nacht', 'Uyumadan önce (vedalaşma)', 'İyi geceler'],
           ],
         },
       },
@@ -85,8 +85,8 @@ export const LESSONS: LessonItem[] = [
           { de: 'Wie geht es dir? — Mir geht es gut, danke!', tr: 'Nasılsın? — İyiyim, teşekkürler!' },
         ],
         callout: {
-          title: 'Kartal İpucu: du vs. Sie',
-          body: 'Arkadaşlara ve yaşıtlarına "du" (sen), tanımadığın yetişkinlere ve resmî kurumlara büyük harfle yazılan "Sie" (Siz) ile hitap edilir.',
+          title: 'du vs. Sie Farkı',
+          body: 'Arkadaşlara ve yaşıtlarına "du" (sen), tanımadığın yetişkinlere ve resmî kurumlara her zaman büyük harfle yazılan "Sie" (Siz) ile hitap edilir.',
         },
       },
     ],
@@ -111,14 +111,14 @@ export const LESSONS: LessonItem[] = [
     num: 2,
     title: 'İsimler ve Artikeller: der, die, das Mantığı',
     shortDesc:
-      'Almancada her ismin büyük harfle yazılması ve üç dilbilgisel cinsiyetin (eril, dişil, nötr) pratik tahmin ipuçları.',
+      'Almancada her ismin büyük harfle yazılması ve üç dilbilgisel cinsiyetin (eril, dişil, nötr) güvenilir tahmin ipuçları.',
     readMinutes: 7,
     searchKeywords: 'isimler artikeller der die das cinsiyet artikel a1',
     published: true,
     summaryPoints: [
       'Almancada tüm isimler cümle ortasında bile büyük harfle başlar.',
-      'Üç belirli artikel vardır: der (eril), die (dişil), das (nötr); çoğulda hepsi "die" olur.',
-      'Son ekler (-ung, -heit, -chen, -er) ismin artikelini yüksek doğrulukla tahmin etmeni sağlar.',
+      'Üç belirli artikel vardır: der (eril), die (dişil), das (nötr); çoğulda tüm cinsiyetler "die" olur.',
+      'Bazı son ekler (-ung, -heit, -keit, -schaft → die; -chen, -lein → das) artikeli kesin olarak belirler.',
     ],
     sections: [
       {
@@ -126,36 +126,37 @@ export const LESSONS: LessonItem[] = [
         no: '01',
         title: 'Üç Temel Artikel ve Çoğul Kuralı',
         paragraphs: [
-          'Türkçede isimlerin cinsiyeti yoktur; "masa", "güneş" ve "kitap" aynı şekilde kullanılır. Almancada ise her isim sabit bir artikelle birlikte öğrenilir.',
+          'Türkçede isimlerin cinsiyeti yoktur; "masa", "lamba" ve "kitap" aynı şekilde kullanılır. Almancada ise her isim sabit bir artikelle birlikte öğrenilir.',
         ],
         table: {
           headers: ['Artikel', 'Tür', 'Örnek', 'Türkçe'],
           rows: [
-            ['der', 'Eril (Maskulin)', 'der Adler / der Berg', 'kartal / dağ'],
-            ['die', 'Dişil (Feminin)', 'die Wolke / die Feder', 'bulut / tüy'],
-            ['das', 'Nötr (Neutrum)', 'das Nest / das Buch', 'yuva / kitap'],
-            ['die (Pl.)', 'Çoğul (Plural)', 'die Berge / die Bücher', 'dağlar / kitaplar'],
+            ['der', 'Eril (Maskulin)', 'der Tisch / der Kaffee', 'masa / kahve'],
+            ['die', 'Dişil (Feminin)', 'die Lampe / die Stadt', 'lamba / şehir'],
+            ['das', 'Nötr (Neutrum)', 'das Haus / das Buch', 'ev / kitap'],
+            ['die (Pl.)', 'Çoğul (Plural)', 'die Tische / die Bücher', 'masalar / kitaplar'],
           ],
         },
       },
       {
         id: 'tahmin-ekleri',
         no: '02',
-        title: 'Artikeli Ele Veren Altın Son Ekler',
+        title: 'Artikeli Ele Veren Son Ekler',
         paragraphs: [
-          'Her kelimeyi tek tek ezberlemek zorunda değilsin. Özellikle aşağıdaki son ekler artikeli neredeyse %100 kesinlikle belirler:',
+          'Her kelimeyi sıfırdan ezberlemek zorunda değilsin. Aşağıdaki son ekler artikeli çok yüksek doğrulukla tahmin etmeni sağlar:',
         ],
         table: {
-          headers: ['Son Ek', 'Her Zaman Artikel', 'Örnekler'],
+          headers: ['Son Ek', 'Artikel Kuralı', 'Örnekler'],
           rows: [
-            ['-ung, -heit, -keit, -schaft', 'die', 'die Übung, die Freiheit, die Möglichkeit'],
-            ['-chen, -lein, -ment, -um', 'das', 'das Mädchen, das Dokument, das Zentrum'],
-            ['-ling, -ismus, -or', 'der', 'der Frühling, der Tourismus, der Motor'],
+            ['-ung, -heit, -keit, -schaft', 'Her zaman die', 'die Übung, die Freiheit, die Möglichkeit'],
+            ['-chen, -lein', 'Her zaman das', 'das Mädchen, das Brötchen'],
+            ['-ment, -um', 'Çoğunlukla das', 'das Dokument, das Zentrum (istisna: der Konsum)'],
+            ['-ling, -ismus', 'Her zaman der', 'der Frühling, der Tourismus'],
           ],
         },
         callout: {
-          title: 'Zirve Alışkanlığı',
-          body: 'Yeni bir isim gördüğünde yalnızca "Gipfel" değil, mutlaka "der Gipfel" şeklinde artikeliyle birlikte sesli tekrar et.',
+          title: 'Altın Çalışma Alışkanlığı',
+          body: 'Yeni bir isim gördüğünde yalnızca "Tisch" değil, mutlaka "der Tisch" şeklinde artikeliyle birlikte sesli tekrar et.',
         },
       },
     ],
@@ -167,7 +168,7 @@ export const LESSONS: LessonItem[] = [
         explanation: '"-ung" ile biten tüm Almanca isimler daima "die" artikeli alır.',
       },
       {
-        prompt: '"-chen" küçültme ekiyle biten "Vögelchen" (küçük kuş) kelimesinin artikeli nedir?',
+        prompt: '"-chen" küçültme ekiyle biten "Brötchen" (küçük ekmek) kelimesinin artikeli nedir?',
         options: ['der', 'die', 'das'],
         correct: 2,
         explanation: '"-chen" ve "-lein" ile biten isimler istisnasız "das" (nötr) olur.',
@@ -186,7 +187,7 @@ export const LESSONS: LessonItem[] = [
     published: true,
     summaryPoints: [
       'Akkusativ, Türkçedeki "-i / -ı / -u / -ü" belirtme durumuna (neyi? kimi?) karşılık gelir.',
-      'Harika haber: Sadece eril (der) artikel değişir → der olur den, ein olur einen.',
+      'Sadece eril (der) artikel değişir → der olur den, ein olur einen.',
       'die, das ve çoğul die Akkusativ durumunda hiç değişmez.',
     ],
     sections: [
@@ -200,7 +201,7 @@ export const LESSONS: LessonItem[] = [
         table: {
           headers: ['Cinsiyet', 'Nominativ (Yalın)', 'Akkusativ (-i Hâli)', 'Belirsiz (Akk.)'],
           rows: [
-            ['Eril', 'der Berg', 'den Berg', 'einen Berg'],
+            ['Eril', 'der Kaffee', 'den Kaffee', 'einen Kaffee'],
             ['Dişil', 'die Karte', 'die Karte', 'eine Karte'],
             ['Nötr', 'das Buch', 'das Buch', 'ein Buch'],
             ['Çoğul', 'die Wörter', 'die Wörter', '— (keine Wörter)'],
@@ -216,13 +217,13 @@ export const LESSONS: LessonItem[] = [
         ],
         examples: [
           {
-            de: 'Der Adler sieht den Gipfel.',
-            tr: 'Kartal zirveyi görüyor.',
+            de: 'Ich sehe den neuen Film.',
+            tr: 'Yeni filmi izliyorum / görüyorum.',
             marker: {
               label: 'Akk.',
               kind: 'akk',
-              name: 'Akkusativ (den Gipfel)',
-              tip: '"sehen" fiili neyi/kimi sorusuna yanıt veren Akkusativ nesne ister; der Gipfel → den Gipfel.',
+              name: 'Akkusativ (den Film)',
+              tip: '"sehen" fiili neyi/kimi sorusuna yanıt veren Akkusativ nesne ister; der Film → den Film.',
             },
           },
           {
@@ -304,8 +305,8 @@ export const LESSONS: LessonItem[] = [
             marker: {
               label: 'Dat.',
               kind: 'dat',
-              name: 'Dativ Fiili (helfen)',
-              tip: '"helfen" daima Dativ alır: der Nachbar → dem Nachbarn.',
+              name: 'Dativ + N-Deklination',
+              tip: '"helfen" Dativ alır; "der Nachbar" özel N-çekimli eril isim olduğu için Dativ’de "-n" eklenir: dem Nachbarn.',
             },
           },
           {
@@ -343,7 +344,7 @@ export const LESSONS: LessonItem[] = [
     summaryPoints: [
       'Konuşma Almancasında geçmiş olayların büyük çoğunluğu Perfekt ile anlatılır.',
       'Yapı: 2. sırada çekimli haben/sein + cümlenin en sonunda Partizip II.',
-      'Yer değiştirme (gehen, fliegen, fahren) ve durum değişimi (aufwachen, wachsen) fiilleri "sein" alır.',
+      'Yer değiştirme (gehen, fliegen, fahren) ve durum değişimi (aufwachen, einschlafen) fiilleri "sein" alır.',
     ],
     sections: [
       {
@@ -355,18 +356,18 @@ export const LESSONS: LessonItem[] = [
         ],
         examples: [
           { de: 'Ich habe heute zwanzig neue Wörter gelernt.', tr: 'Bugün yirmi yeni kelime öğrendim.' },
-          { de: 'Der Adler ist über das Tal geflogen.', tr: 'Kartal vadinin üzerinden uçtu.' },
+          { de: 'Wir sind gestern nach Berlin gefahren.', tr: 'Dün Berlin’e gittik (araçla).' },
         ],
         callout: {
           title: 'Ne Zaman "sein"?',
-          body: 'Bir noktadan başka bir noktaya hareket (kommen, gehen, reisen, fliegen) veya bir hâlden başka bir hâle geçiş (einschlafen, aufstehen) varsa "sein" kullanılır.',
+          body: 'Bir noktadan başka bir noktaya hareket (kommen, gehen, reisen, fahren) veya bir hâlden başka bir hâle geçiş (einschlafen, aufwachen) varsa "sein" kullanılır.',
         },
       },
     ],
     quiz: [
       {
         prompt: '"Wir ___ nach München gefahren." Doğru yardımcı fiil hangisidir?',
-        options: ['haben', 'sind', 'wird'],
+        options: ['haben', 'sind', 'werden'],
         correct: 1,
         explanation: '"fahren" bir yer değiştirme fiili olduğu için Perfekt’te "sein" (wir sind) ile kurulur.',
       },
@@ -398,9 +399,9 @@ export const LESSONS: LessonItem[] = [
           headers: ['Fiil', 'Konjunktiv II (ich)', 'Örnek'],
           rows: [
             ['haben', 'hätte', 'Wenn ich mehr Zeit hätte, würde ich mehr lesen.'],
-            ['sein', 'wäre', 'Ich wäre jetzt gern in den Bergen.'],
+            ['sein', 'wäre', 'Ich wäre jetzt gern am Meer.'],
             ['können', 'könnte', 'Könnten Sie mir bitte helfen?'],
-            ['diğer fiiller', 'würde + Infinitiv', 'Ich würde gern Deutsch fließend sprechen.'],
+            ['diğer fiiller', 'würde + Infinitiv', 'Ich würde gern fließend Deutsch sprechen.'],
           ],
         },
       },
@@ -414,7 +415,6 @@ export const LESSONS: LessonItem[] = [
       },
     ],
   },
-  // Upcoming roadmap topics visible in catalog search
   {
     slug: 'weil-dass-ob',
     level: 'A2.1',
@@ -432,7 +432,7 @@ export const LESSONS: LessonItem[] = [
     title: 'Sıfat Çekimi: Belirli, Belirsiz ve Artikelsiz Sistem',
     shortDesc: 'Artikel sinyal veriyorsa -e/-en, vermiyorsa sinyali sıfatın taşıdığı tek mantıklı tablo.',
     readMinutes: 8,
-    searchKeywords: 'sifat cekimi addektivdeklination der gute mann a2.1',
+    searchKeywords: 'sifat cekimi adjektivdeklination der gute mann a2.1',
     published: false,
   },
   {
@@ -487,7 +487,7 @@ export const LESSONS: LessonItem[] = [
   },
 ];
 
-export interface SummitPhase {
+export interface StudyPhase {
   id: string;
   title: string;
   range: string;
@@ -495,25 +495,25 @@ export interface SummitPhase {
   days: { day: number; title: string; task: string; lessonSlug?: string }[];
 }
 
-export const SUMMIT_PHASES: SummitPhase[] = [
+export const SUMMIT_PHASES: StudyPhase[] = [
   {
-    id: 'ana-kamp',
-    title: '1. Etap · Ana Kamp (A1–A2 Temel Tekrar)',
+    id: 'temel-tekrar',
+    title: '1. Aşama · A1–A2 Temel Tekrar',
     range: 'Gün 1–15',
     summary: 'Artikeller, dört hâl, temel fiil çekimleri ve Perfekt köprüsü ile sağlam bir taban oluştur.',
     days: [
       { day: 1, title: 'Selamlaşma ve Temel Cümle Düzeni', task: 'İlk kalıpları sesli tekrar et ve 10 yeni kelime ekle.', lessonSlug: 'merhaba' },
-      { day: 2, title: 'Artikeller ve Altın Son Ekler', task: 'der/die/das son ek tablosunu ezberden yaz ve mini testi çöz.', lessonSlug: 'isimler-ve-artikeller' },
+      { day: 2, title: 'Artikeller ve Son Ek Kuralları', task: 'der/die/das son ek tablosunu ezberden yaz ve mini testi çöz.', lessonSlug: 'isimler-ve-artikeller' },
       { day: 3, title: 'Akkusativ (-i Hâli) Pekiştirme', task: 'Eril isimlerle 10 özgün Akkusativ cümlesi kur.', lessonSlug: 'akkusativ' },
       { day: 4, title: 'Dativ (-e Hâli) ve m-r-m-n Kuralı', task: 'helfen, danken ve gehören ile kendi hayatından cümleler yaz.', lessonSlug: 'dativ' },
       { day: 5, title: 'Perfekt: haben & sein Ayrımı', task: 'Dün yaptığın 8 eylemi Perfekt ile anlat.', lessonSlug: 'perfekt' },
     ],
   },
   {
-    id: 'sirt-hatti',
-    title: '2. Etap · Sırt Hattı (A2.2 → B1.1 Geçişi)',
+    id: 'a2-b1',
+    title: '2. Aşama · A2.2 → B1.1 Geçişi',
     range: 'Gün 16–50',
-    summary: 'Yan cümleler, sıfat çekimi, edilgen çatı ve Konjunktiv II ile akıcı anlatıma yüksel.',
+    summary: 'Yan cümleler, sıfat çekimi, edilgen çatı ve Konjunktiv II ile akıcı anlatıma geç.',
     days: [
       { day: 16, title: 'Konjunktiv II: Dilek ve Kibarlık', task: 'hätte, wäre ve würde + mastar ile 6 senaryo yaz.', lessonSlug: 'konjunktiv-ii' },
       { day: 24, title: 'Yan Cümlelerde Fiil Konumu', task: 'weil, dass ve ob bağlaçlarıyla bileşik cümle kurma pratiği.' },
@@ -522,8 +522,8 @@ export const SUMMIT_PHASES: SummitPhase[] = [
     ],
   },
   {
-    id: 'bulut-ustu',
-    title: '3. Etap · Bulut Üstü (B1.2 → B2.2 Ustalık)',
+    id: 'b1-b2',
+    title: '3. Aşama · B1.2 → B2.2 Derinleşme',
     range: 'Gün 51–95',
     summary: 'Modal partiküller, Konjunktiv I, isim üslubu ve uzun sıfat gruplarıyla B2 metinlerini rahatça çöz.',
     days: [
@@ -533,14 +533,14 @@ export const SUMMIT_PHASES: SummitPhase[] = [
     ],
   },
   {
-    id: 'zirve-sinav',
-    title: '4. Etap · Zirve (B2 Sınav Provası)',
+    id: 'sinav-hazirlik',
+    title: '4. Aşama · B2 Sınav Provası',
     range: 'Gün 96–120',
-    summary: 'Zamanlı okuma, tartışma kalıpları, yapılandırılmış sunum ve tam deneme sınavlarıyla zirveye çık.',
+    summary: 'Zamanlı okuma, tartışma kalıpları, yapılandırılmış sunum ve tam deneme sınavlarıyla sınava hazırlan.',
     days: [
       { day: 100, title: '1. Tam B2 Deneme Sınavı', task: 'Okuma + yazma + dinleme bölümlerini gerçek sınav süresinde tamamla.' },
       { day: 112, title: 'Zayıf Konu Kapatma Günü', task: 'Denemede hata yapılan gramer kurallarının özetlerini tekrar et.' },
-      { day: 120, title: 'Zirve Günü · Son Tekrar & Dinlenme', task: 'Kısa bir kelime turu yap, feneri yak ve sınava dinlenmiş gir!' },
+      { day: 120, title: 'Son Tekrar ve Dinlenme Günü', task: 'Kısa bir kelime turu yap ve sınava zihnin dinlenmiş şekilde gir.' },
     ],
   },
 ];

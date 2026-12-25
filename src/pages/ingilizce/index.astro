@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ENGLISH_LESSONS } from '../../data/english';
+import { SITE } from '../../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => `${base}${p}`;
+---
+
+<BaseLayout
+  title={`İngilizce Gramer Konu Anlatımı — ${SITE.name}`}
+  description="CEFR A1–A2 İngilizce gramer konu anlatımları, zamanlar haritası, Present Perfect, in/on/at edat piramidi, sesli örnekler ve mini testler."
+  currentPath="/ingilizce"
+>
+  <div class="wrap page-main">
+    <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1–A2 · Sesli Örnekler & PDF</span>
+    <h1 class="page-h1">İngilizce Gramer Konu Anlatımı</h1>
+    <p class="page-lead">
+      Türkçe konuşanların en çok karıştırdığı zamanlar, Present Perfect mantığı, <code>in / on / at</code>
+      edat piramidi ve günlük phrasal verb’ler — sesli telaffuz ve anlık testlerle.
+    </p>
+
+    <h2 class="section-h2">Konular</h2>
+    <ul class="topic-list">
+      {ENGLISH_LESSONS.map((lesson) => (
+        <li>
+          <a class="topic-card" href={u(`/ingilizce/${lesson.slug}`)}>
+            <div class="topic-top">
+              <span class="topic-num">{lesson.num}</span>
+              <span class="topic-title">{lesson.title}</span>
+              <span class="chip chip-new">{lesson.level}</span>
+              <span style="font-size:13px;color:var(--faint);font-weight:700;">{lesson.readMinutes} dk</span>
+            </div>
+            <p class="topic-desc">{lesson.shortDesc}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
