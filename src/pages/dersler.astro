@@ -1,9 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, SOURCES_LIST } from '../data/site';
+import { LESSONS } from '../data/lessons';
+import { ENGLISH_LESSONS } from '../data/english';
+import { ARABIC_LESSONS, KOREAN_LESSONS } from '../data/languages';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
+const totalLessons = LESSONS.length + ENGLISH_LESSONS.length + ARABIC_LESSONS.length + KOREAN_LESSONS.length;
 ---
 
 <BaseLayout
@@ -12,7 +16,7 @@ const u = (p: string) => `${base}${p}`;
   currentPath="/dersler"
 >
   <div class="wrap page-main">
-    <h1 class="page-h1">4 dil, Türkçe mantığıyla</h1>
+    <h1 class="page-h1">4 dil, {totalLessons} tam ders</h1>
     <p class="page-lead">
       Üyelik veya e-posta duvarı olmadan konu anlatımlarını oku, sesli telaffuzu dinle, ders sonu
       testlerini çöz ve dilediğin dersi temiz PDF olarak yazdır.
@@ -28,10 +32,10 @@ const u = (p: string) => `${base}${p}`;
         </svg>
         <span class="body">
           <span class="name">Almanca Gramer</span>
-          <span class="hi">CEFR A1 → B2</span>
-          <span class="sm">Konu anlatımları, tablolar, mini testler ve 120 Günlük Plan</span>
+          <span class="hi">CEFR A1.1 → B2.2</span>
+          <span class="sm">Artikeller, 4 hâl, Perfekt, Passiv, Konjunktiv I–II, Nominalstil ve 120 Günlük Plan</span>
         </span>
-        <span class="chip chip-done">Aktif</span>
+        <span class="chip chip-done">{LESSONS.length} Ders</span>
       </a>
 
       <a class="opt" href={u('/ingilizce')}>
@@ -44,10 +48,10 @@ const u = (p: string) => `${base}${p}`;
         </svg>
         <span class="body">
           <span class="name">İngilizce Gramer</span>
-          <span class="hi">CEFR A1 → A2</span>
-          <span class="sm">Temel zamanlar, Present Perfect mantığı, in/on/at ve Phrasal Verbs</span>
+          <span class="hi">CEFR A1.1 → B2.1</span>
+          <span class="sm">Zamanlar, artikeller, modal fiiller, Present Perfect, Conditionals, Passive & Gerund</span>
         </span>
-        <span class="chip chip-done">Aktif</span>
+        <span class="chip chip-done">{ENGLISH_LESSONS.length} Ders</span>
       </a>
 
       <a class="opt" href={u('/arapca')}>
@@ -58,10 +62,10 @@ const u = (p: string) => `${base}${p}`;
         </svg>
         <span class="body">
           <span class="name">Arapça</span>
-          <span class="hi" dir="rtl">مَرْحَبًا! · RTL</span>
-          <span class="sm">Sağdan sola harf birleşme, Harekeli/Harekesiz anahtar ve ortak kökler</span>
+          <span class="hi" dir="rtl">CEFR A1.1 → B1.1 · RTL</span>
+          <span class="sm">Harf birleşme, Şemsî/Kamerî, ortak kökler, mâzî/muzâri fiiller, izâfet ve harf-i cerler</span>
         </span>
-        <span class="chip chip-done">Aktif</span>
+        <span class="chip chip-done">{ARABIC_LESSONS.length} Ders</span>
       </a>
 
       <a class="opt" href={u('/korece')}>
@@ -72,10 +76,10 @@ const u = (p: string) => `${base}${p}`;
         </svg>
         <span class="body">
           <span class="name">Korece</span>
-          <span class="hi">안녕하세요! · Hangul</span>
-          <span class="sm">İnteraktif Hangul Blok Çözücü, SOV cümle yapısı ve saygı tonları</span>
+          <span class="hi">CEFR A1.1 → B1.1 · Hangul</span>
+          <span class="sm">Hangul çözücü, Batchim, SOV ekleri, fiil çekimi, sayılar, bağlaçlar ve düzensizler</span>
         </span>
-        <span class="chip chip-done">Aktif</span>
+        <span class="chip chip-done">{KOREAN_LESSONS.length} Ders</span>
       </a>
     </div>
 

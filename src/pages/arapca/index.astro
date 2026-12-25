@@ -1,23 +1,29 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { ARABIC_LESSONS } from '../../data/languages';
+import { ARABIC_LESSONS, ARABIC_LEVELS } from '../../data/languages';
 import { SITE } from '../../data/site';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
+
+const grouped = ARABIC_LEVELS.map((lvl) => ({
+  level: lvl,
+  id: lvl.replace('.', ''),
+  items: ARABIC_LESSONS.filter((l) => l.level === lvl),
+})).filter((g) => g.items.length > 0);
 ---
 
 <BaseLayout
   title={`Arapça Dersleri (RTL & Hareke) — ${SITE.name}`}
-  description="Türkçe anlatımlı Arapça alfabesi, harf birleşme mantığı, Harekeli/Harekesiz geçiş aracı ve ortak Arapça-Türkçe kökler."
+  description="CEFR A1–B1 Arapça dersleri: alfabe, harf birleşme, Şemsî/Kamerî, Harekeli/Harekesiz geçiş aracı, ortak kökler, mâzî/muzâri fiiller, izâfet ve harf-i cerler."
   currentPath="/arapca"
 >
   <div class="wrap page-main">
-    <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1 · RTL Destekli · Fusha</span>
-    <h1 class="page-h1">Arapça: Kökler ve Akıcı Okuma</h1>
+    <span class="chip chip-done" style="margin-bottom:12px;">CEFR A1–B1 · {ARABIC_LESSONS.length} Tam Ders · RTL & Fusha</span>
+    <h1 class="page-h1">Arapça: Kökler, Fiiller ve Akıcı Okuma</h1>
     <p class="page-lead">
       Sağdan sola harf birleşme kuralını kavra, tek tıkla <strong>Harekeli / Harekesiz</strong> geçişiyle
-      kendini test et ve Türkçeden zaten bildiğin yüzlerce kökle hızlı başla.
+      kendini test et; ortak köklerden mâzî/muzâri fiil çekimine ve izâfet tamlamasına adım adım ilerle.
     </p>
 
     <div class="hareke-bar">
@@ -41,22 +47,51 @@ const u = (p: string) => `${base}${p}`;
       </div>
     </div>
 
-    <h2 class="section-h2">Başlangıç Dersleri</h2>
-    <ul class="topic-list">
-      {ARABIC_LESSONS.map((lesson) => (
-        <li>
-          <a class="topic-card" href={u(`/arapca/${lesson.slug}`)}>
-            <div class="topic-top">
-              <span class="topic-num">{lesson.num}</span>
-              <span class="topic-title">{lesson.title}</span>
-              <span class="chip chip-new">{lesson.level}</span>
-              <span style="font-size:13px;color:var(--faint);font-weight:700;">{lesson.readMinutes} dk</span>
-            </div>
-            <p class="topic-desc">{lesson.shortDesc}</p>
-          </a>
-        </li>
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" />
+      </svg>
+      <input
+        id="q-ar"
+        type="search"
+        placeholder="Konu ara: hareke, şemsî, kök, mâzî, muzâri, izâfet, harf-i cer…"
+        aria-label="Arapça konu ara"
+      />
+    </div>
+
+    <nav class="level-nav" aria-label="Arapça seviyeleri">
+      {grouped.map((g, i) => (
+        <a href={`#${g.id}`} aria-current={i === 0 ? 'true' : 'false'}>{g.level}</a>
       ))}
-    </ul>
+    </nav>
+
+    <p data-empty style="display:none;margin-top:24px;color:var(--muted);font-weight:700;">
+      Bu aramayla eşleşen Arapça konusu bulunamadı.
+    </p>
+
+    {grouped.map((g) => (
+      <section class="level-block" id={g.id} data-level>
+        <div class="level-head">
+          <h2>{g.level}</h2>
+          <span class="level-count">{g.items.length} konu</span>
+        </div>
+        <ul class="topic-list">
+          {g.items.map((lesson) => (
+            <li data-q={`${lesson.title} ${lesson.shortDesc} ${lesson.searchKeywords} ${lesson.level}`.toLocaleLowerCase('tr')}>
+              <a class="topic-card" href={u(`/arapca/${lesson.slug}`)}>
+                <div class="topic-top">
+                  <span class="topic-num">{lesson.num}</span>
+                  <span class="topic-title">{lesson.title}</span>
+                  <span style="font-size:13px;color:var(--faint);font-weight:700;">{lesson.readMinutes} dk</span>
+                </div>
+                <p class="topic-desc">{lesson.shortDesc}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 
   <script>
@@ -83,5 +118,40 @@ const u = (p: string) => `${base}${p}`;
         window.speechSynthesis.speak(u);
       });
     });
+
+    const input = document.getElementById('q-ar') as HTMLInputElement | null;
+    const blocks = [...document.querySelectorAll<HTMLElement>('[data-level]')];
+    const emptyEl = document.querySelector<HTMLElement>('[data-empty]');
+    const nav = document.querySelector<HTMLElement>('.level-nav');
+    const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.level-nav a[href^="#"]')];
+
+    input?.addEventListener('input', () => {
+      const terms = input.value.toLocaleLowerCase('tr').split(/\s+/).filter(Boolean);
+      let visibleBlocks = 0;
+      for (const block of blocks) {
+        let anyInBlock = false;
+        for (const li of block.querySelectorAll<HTMLElement>('li[data-q]')) {
+          const ok = terms.every((t) => (li.dataset.q ?? '').includes(t));
+          li.hidden = !ok;
+          if (ok) anyInBlock = true;
+        }
+        block.hidden = !anyInBlock;
+        if (anyInBlock) visibleBlocks++;
+      }
+      if (emptyEl) emptyEl.style.display = visibleBlocks ? 'none' : 'block';
+      if (nav) nav.hidden = terms.length > 0;
+    });
+
+    const syncActiveNav = () => {
+      let activeId = blocks[0]?.id;
+      for (const b of blocks) {
+        if (!b.hidden && b.getBoundingClientRect().top < 150) activeId = b.id;
+      }
+      for (const a of navLinks) {
+        a.setAttribute('aria-current', String(a.hash === `#${activeId}`));
+      }
+    };
+    window.addEventListener('scroll', syncActiveNav, { passive: true });
+    syncActiveNav();
   </script>
 </BaseLayout>

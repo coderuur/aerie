@@ -2,10 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/day-home.css';
 import { DEMO_CARDS, FAQ_GROUPS, FEATURES, HERO_COMPARISONS, SITE, SOURCES_LIST } from '../data/site';
+import { LESSONS } from '../data/lessons';
+import { ENGLISH_LESSONS } from '../data/english';
+import { ARABIC_LESSONS, KOREAN_LESSONS } from '../data/languages';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
 
+const totalLessons = LESSONS.length + ENGLISH_LESSONS.length + ARABIC_LESSONS.length + KOREAN_LESSONS.length;
 const firstCard = DEMO_CARDS[0];
 const firstCmp = HERO_COMPARISONS[0];
 const homeFaqs = FAQ_GROUPS[0].items;
@@ -20,7 +24,7 @@ const homeFaqs = FAQ_GROUPS[0].items;
   <section class="hero-band">
     <div class="wrap-wide hero-grid">
       <div>
-        <p class="hero-tag"><span class="dot" aria-hidden="true"></span>CEFR A1–B2 · 4 Dil · Üyelik Yok</p>
+        <p class="hero-tag"><span class="dot" aria-hidden="true"></span>CEFR A1–B2 · 4 Dil · {totalLessons} Tam Ders</p>
         <h1 class="l-h1">
           Dört dili Türkçe mantığıyla, <span>tek stüdyoda öğren.</span>
         </h1>
@@ -250,9 +254,10 @@ const homeFaqs = FAQ_GROUPS[0].items;
           </svg>
           <span class="body">
             <span class="name">Almanca</span>
-            <span class="hi">A1 → B2 + 120 Günlük Plan</span>
-            <span class="sm">Artikeller, Akkusativ/Dativ, Perfekt, Konjunktiv II ve testler</span>
+            <span class="hi">A1.1 → B2.2 · {LESSONS.length} Ders + 120 Gün</span>
+            <span class="sm">Artikeller, Akkusativ/Dativ/Genitiv, Perfekt, Passiv, Konjunktiv I–II ve Nominalstil</span>
           </span>
+          <span class="chip chip-done">{LESSONS.length} Ders</span>
         </a>
 
         <a class="opt" href={u('/ingilizce')}>
@@ -265,10 +270,10 @@ const homeFaqs = FAQ_GROUPS[0].items;
           </svg>
           <span class="body">
             <span class="name">İngilizce</span>
-            <span class="hi">A1 → A2 · Aktif</span>
-            <span class="sm">Temel Zamanlar, Present Perfect mantığı, in/on/at ve Phrasal Verbs</span>
+            <span class="hi">A1.1 → B2.1 · {ENGLISH_LESSONS.length} Ders</span>
+            <span class="sm">Zamanlar, artikeller, modal fiiller, Present Perfect, Conditionals, Passive & Gerund</span>
           </span>
-          <span class="chip chip-done">Aktif</span>
+          <span class="chip chip-done">{ENGLISH_LESSONS.length} Ders</span>
         </a>
 
         <a class="opt" href={u('/arapca')}>
@@ -279,10 +284,10 @@ const homeFaqs = FAQ_GROUPS[0].items;
           </svg>
           <span class="body">
             <span class="name">Arapça</span>
-            <span class="hi" dir="rtl">RTL · Hareke Anahtarı</span>
-            <span class="sm">Harf birleşme tablosu, harekeli/harekesiz geçişi ve 3’lü kök sistemi</span>
+            <span class="hi" dir="rtl">A1.1 → B1.1 · RTL & Hareke</span>
+            <span class="sm">Alfabe, Şemsî/Kamerî, ortak kökler, mâzî/muzâri fiiller, izâfet ve harf-i cerler</span>
           </span>
-          <span class="chip chip-done">Aktif</span>
+          <span class="chip chip-done">{ARABIC_LESSONS.length} Ders</span>
         </a>
 
         <a class="opt" href={u('/korece')}>
@@ -293,10 +298,10 @@ const homeFaqs = FAQ_GROUPS[0].items;
           </svg>
           <span class="body">
             <span class="name">Korece</span>
-            <span class="hi">한글 · Hangul Çözücü</span>
-            <span class="sm">Hece blok çözücü, Türkçeyle paralel SOV cümle ve saygı tonları</span>
+            <span class="hi">A1.1 → B1.1 · 한글 Hangul</span>
+            <span class="sm">Hangul çözücü, Batchim, SOV ekleri, fiil çekimi, sayılar, bağlaçlar ve düzensizler</span>
           </span>
-          <span class="chip chip-done">Aktif</span>
+          <span class="chip chip-done">{KOREAN_LESSONS.length} Ders</span>
         </a>
       </div>
     </div>

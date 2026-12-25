@@ -102,22 +102,35 @@ const u = (p: string) => `${base}${p}`;
         {sec.examples && (
           <div class="ex-list">
             {sec.examples.map((ex) => (
-              <div class="ex-item">
-                <div class="ex-de">
-                  {ex.de}{' '}
-                  {ex.marker && (
-                    <button
-                      type="button"
-                      class={`mk mk-${ex.marker.kind}`}
-                      data-name={ex.marker.name}
-                      data-tip={ex.marker.tip}
-                      aria-expanded="false"
-                    >
-                      {ex.marker.label}
-                    </button>
-                  )}
+              <div class="ex-item" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <div>
+                  <div class="ex-de">
+                    {ex.de}{' '}
+                    {ex.marker && (
+                      <button
+                        type="button"
+                        class={`mk mk-${ex.marker.kind}`}
+                        data-name={ex.marker.name}
+                        data-tip={ex.marker.tip}
+                        aria-expanded="false"
+                      >
+                        {ex.marker.label}
+                      </button>
+                    )}
+                  </div>
+                  <div class="ex-tr">{ex.tr}</div>
                 </div>
-                <div class="ex-tr">{ex.tr}</div>
+                <button
+                  class="speak-mini"
+                  type="button"
+                  data-speak-de={ex.de}
+                  aria-label="Almanca telaffuzu dinle"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                    <path d="M16.5 8.5a5 5 0 0 1 0 7" />
+                  </svg>
+                </button>
               </div>
             ))}
           </div>
@@ -303,6 +316,18 @@ const u = (p: string) => `${base}${p}`;
             fb.hidden = false;
           }
         });
+      });
+    });
+
+    // German Speech Synthesis (de-DE)
+    document.querySelectorAll<HTMLButtonElement>('[data-speak-de]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(btn.dataset.speakDe ?? '');
+        utt.lang = 'de-DE';
+        utt.rate = 0.92;
+        window.speechSynthesis.speak(utt);
       });
     });
 

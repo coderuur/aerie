@@ -103,6 +103,29 @@ const u = (p: string) => `${base}${p}`;
           </div>
         )}
 
+        {sec.table && (
+          <div style="overflow-x:auto;">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  {sec.table.headers.map((h) => (
+                    <th>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sec.table.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, ci) => (
+                      <td>{ci === 0 ? <strong>{cell}</strong> : cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
         {sec.examples && (
           <div style="display:grid;gap:10px;margin:16px 0;">
             {sec.examples.map((ex) => (
