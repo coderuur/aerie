@@ -22,6 +22,16 @@ const homeFaqs = FAQ_GROUPS[0].items;
 >
   <!-- 1. Original Asymmetric Split Hero + Live 4-Language Phrase Comparator -->
   <section class="hero-band">
+    <div class="hero-skyline" aria-hidden="true">
+      <img
+        src={u('/art/hero-editorial.webp')}
+        width="1200"
+        height="486"
+        decoding="async"
+        fetchpriority="high"
+        alt=""
+      />
+    </div>
     <div class="wrap-wide hero-grid">
       <div>
         <p class="hero-tag"><span class="dot" aria-hidden="true"></span>CEFR A1.1–C1.1 · 4 Dil · {totalLessons} Tam Ders</p>
@@ -104,19 +114,6 @@ const homeFaqs = FAQ_GROUPS[0].items;
           ))}
         </div>
       </aside>
-    </div>
-
-    <div class="wrap-wide">
-      <figure class="editorial-panorama" style="margin:32px 0 0;">
-        <img
-          src={u('/art/hero-editorial.webp')}
-          width="1280"
-          height="540"
-          decoding="async"
-          fetchpriority="high"
-          alt="Berlin kitapçı ve tramvayı, Londra çalışma penceresi, Endülüs avlusu ve Seul hanok çatısını birleştiren Aerie editoryal mimari panoraması"
-        />
-      </figure>
     </div>
   </section>
 
