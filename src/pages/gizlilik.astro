@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`Gizlilik Politikası — ${SITE.name}`}
+  description="FlashEagle gizlilik yaklaşımı ve tarayıcıda saklanan yerel kayıtlar."
+  currentPath="/gizlilik"
+>
+  <div class="wrap page-main">
+    <h1 class="page-h1">Gizlilik Politikası</h1>
+    <p class="page-lead">
+      FlashEagle reklam göstermez, üçüncü taraf takip çerezi kullanmaz ve okuma verilerini harici sunuculara satmaz.
+    </p>
+
+    <h2 class="section-h2">Cihazında saklanan yerel kayıtlar</h2>
+    <div style="overflow-x:auto;">
+      <table class="grammar-table">
+        <thead>
+          <tr>
+            <th>Anahtar</th>
+            <th>Amaç</th>
+            <th>İzin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>fe:theme</code>, <code>fe:size</code></td>
+            <td>Açık/koyu tema ve yazı boyutu tercihin</td>
+            <td>Gerekmez (senin seçimin)</td>
+          </tr>
+          <tr>
+            <td><code>fe:consent</code></td>
+            <td>Gizlilik tercihi seçimin</td>
+            <td>Gerekmez</td>
+          </tr>
+          <tr>
+            <td><code>fe:read</code>, <code>fe:last</code></td>
+            <td>Okuduğun derslerin ilerleme yüzdesi ve kaldığın bölüm</td>
+            <td>İzin gerekir</td>
+          </tr>
+          <tr>
+            <td><code>fe:120</code></td>
+            <td>120 Günlük Zirve Planı’nda işaretlediğin günler</td>
+            <td>Gerekmez (senin işaretin)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:20px;">
+      Tercihini istediğin zaman alt bilgideki <strong>Gizlilik ayarları</strong> düğmesinden değiştirebilir veya tarayıcı verilerini temizleyebilirsin.
+    </p>
+  </div>
+</BaseLayout>

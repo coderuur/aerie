@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SUMMIT_PHASES } from '../../data/lessons';
+import { SITE } from '../../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => `${base}${p}`;
+const totalTracked = SUMMIT_PHASES.reduce((acc, p) => acc + p.days.length, 0);
+---
+
+<BaseLayout
+  title={`Kartal'ın 120 Günlük Zirve Planı — ${SITE.name}`}
+  description="A1-A2 temel tekrarından B2 sınav gününe kadar adım adım Almanca tırmanış planı. İlerlemen bu cihazda saklanır."
+  currentPath="/almanca/120-gun"
+>
+  <div class="wrap page-main">
+    <nav class="breadcrumb" aria-label="Konum">
+      <a href={u('/almanca')}>Almanca Gramer</a>
+      <span aria-hidden="true">/</span>
+      <span>120 Günlük Zirve</span>
+    </nav>
+
+    <h1 class="page-h1">Kartal’ın 120 Günlük Zirve Rotası</h1>
+    <p class="page-lead">
+      Ana Kamptan B2 zirvesine kadar sistemli çalışma planı. Hesap açmaya gerek yok; tamamladığın
+      günler yalnızca bu cihazda (<code>fe:120</code>) saklanır.
+    </p>
+
+    <div class="resume-card" style="cursor:default;">
+      <span class="resume-kick">Tırmanış İlerlemen</span>
+      <strong data-plan-count style="font-size:20px;">0 / {totalTracked} kontrol noktası tamamlandı</strong>
+      <div class="resume-bar"><span data-plan-bar style="--p:0.02"></span></div>
+    </div>
+
+    {SUMMIT_PHASES.map((phase) => (
+      <section style="margin-top:34px;">
+        <div class="level-head">
+          <h2>{phase.title}</h2>
+          <span class="chip chip-new">{phase.range}</span>
+        </div>
+        <p style="margin:0 0 14px;color:var(--muted);">{phase.summary}</p>
+        <div class="topic-list">
+          {phase.days.map((d) => (
+            <div class="plan-card" data-day-card={d.day}>
+              <div>
+                <div style="font-weight:800;color:var(--heading);font-family:var(--font-head);font-size:19px;">
+                  Gün {d.day}: {d.title}
+                </div>
+                <p style="margin:4px 0 8px;font-size:15px;color:var(--muted);">{d.task}</p>
+                {d.lessonSlug && (
+                  <a href={u(`/almanca/${d.lessonSlug}`)} style="font-weight:700;font-size:14px;">
+                    İlgili derse git →
+                  </a>
+                )}
+              </div>
+              <button class="plan-check" type="button" data-toggle-day={d.day}>
+                Bitirdim
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <script define:vars={{ totalTracked }}>
+    const KEY = 'fe:120';
+    const loadDone = () => {
+      try {
+        const arr = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+        return new Set(Array.isArray(arr) ? arr.map(Number) : []);
+      } catch {
+        return new Set();
+      }
+    };
+    const saveDone = (set) => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify([...set].sort((a, b) => a - b)));
+      } catch {}
+    };
+
+    const doneSet = loadDone();
+    const countEl = document.querySelector('[data-plan-count]');
+    const barEl = document.querySelector('[data-plan-bar]');
+
+    const render = () => {
+      document.querySelectorAll('[data-day-card]').forEach((card) => {
+        const day = Number(card.dataset.dayCard);
+        const isDone = doneSet.has(day);
+        card.classList.toggle('is-done', isDone);
+        const btn = card.querySelector('[data-toggle-day]');
+        if (btn) btn.textContent = isDone ? '✓ Bitirdin' : 'Bitirdim';
+      });
+      if (countEl) countEl.textContent = `${doneSet.size} / ${totalTracked} kontrol noktası tamamlandı`;
+      if (barEl) barEl.style.setProperty('--p', String(Math.max(0.03, doneSet.size / Math.max(1, totalTracked))));
+    };
+
+    document.querySelectorAll('[data-toggle-day]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const day = Number(btn.dataset.toggleDay);
+        if (doneSet.has(day)) doneSet.delete(day);
+        else doneSet.add(day);
+        saveDone(doneSet);
+        render();
+      });
+    });
+    render();
+  </script>
+</BaseLayout>

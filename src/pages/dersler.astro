@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => `${base}${p}`;
+---
+
+<BaseLayout
+  title={`Dil Bilgisi Dersleri — ${SITE.name}`}
+  description="Almanca ve İngilizce gramer konu anlatımları, özet tablolar ve interaktif mini alıştırmalar. A1'den B2'ye ücretsiz."
+  currentPath="/dersler"
+>
+  <div class="wrap page-main">
+    <h1 class="page-h1">Gramer, anlaşılır Türkçe anlatımla</h1>
+    <p class="page-lead">
+      Konu anlatımını oku, özet tabloları incele ve sayfa sonundaki mini alıştırmaları hemen çöz.
+      Hesap gerekmeden, A1’den B2’ye tamamen ücretsiz.
+    </p>
+
+    <h2 class="section-h2">Hangi dili çalışıyorsun?</h2>
+    <div class="opts">
+      <a class="opt" href={u('/almanca')}>
+        <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+          <rect width="60" height="13.4" fill="#111" />
+          <rect y="13.3" width="60" height="13.4" fill="#dd0000" />
+          <rect y="26.6" width="60" height="13.4" fill="#ffce00" />
+        </svg>
+        <span class="body">
+          <span class="name">Almanca Gramer</span>
+          <span class="hi">Hallo!</span>
+          <span class="sm">A1.1 → B2.2 · Dersler + 120 Günlük Zirve Planı</span>
+        </span>
+        <span aria-hidden="true" style="font-size:20px;color:var(--faint);">→</span>
+      </a>
+
+      <a class="opt" href={u('/ingilizce')}>
+        <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+          <rect width="60" height="40" fill="#012169" />
+          <path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="7" />
+          <path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3.5" />
+          <path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="11" />
+          <path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="6.5" />
+        </svg>
+        <span class="body">
+          <span class="name">İngilizce Gramer</span>
+          <span class="hi">Hello!</span>
+          <span class="sm">Konular hazırlanıyor</span>
+        </span>
+        <span class="chip chip-new">Yakında</span>
+      </a>
+    </div>
+
+    <h2 class="section-h2">Nasıl çalışır?</h2>
+    <div class="topic-list">
+      <div class="topic-card">
+        <div class="topic-top">
+          <span class="topic-num">1</span>
+          <span class="topic-title">Konuyu Türkçe mantığıyla oku</span>
+        </div>
+        <p class="topic-desc">
+          Her kural, Türkçe konuşanların en çok zorlandığı noktalara odaklanarak sade örneklerle açıklanır.
+        </p>
+      </div>
+      <div class="topic-card">
+        <div class="topic-top">
+          <span class="topic-num">2</span>
+          <span class="topic-title">Özet tabloları ve ipucu etiketlerini incele</span>
+        </div>
+        <p class="topic-desc">
+          Örnek cümlelerin yanındaki <code>Akk.</code> / <code>Dat.</code> etiketlerine dokunarak kuralın nedenini anında gör.
+        </p>
+      </div>
+      <div class="topic-card">
+        <div class="topic-top">
+          <span class="topic-num">3</span>
+          <span class="topic-title">Mini alıştırmaları çöz ve 120 Gün planıyla ilerle</span>
+        </div>
+        <p class="topic-desc">
+          Ders sonundaki soruları anında kontrol et; tamamladığın günleri Kartal’ın 120 Günlük Zirve Planı’nda işaretle.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:32px;">
+      <b>FlashEagle Mobil Uygulaması</b>
+      <p style="margin:6px 0 14px;color:var(--muted);">
+        Gramer burada ücretsiz; kelimeleri aralıklı tekrarla kalıcı hâle getirmek için Kartal çok yakında iOS ve Android’de.
+      </p>
+      <button class="btn btn-primary btn-sm" type="button" data-open="sheet-app">
+        Uygulama çıkınca haber ver
+      </button>
+    </div>
+  </div>
+</BaseLayout>

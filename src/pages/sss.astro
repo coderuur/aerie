@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FAQ_GROUPS, SITE } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => `${base}${p}`;
+---
+
+<BaseLayout
+  title={`Sık Sorulan Sorular — ${SITE.name}`}
+  description="FlashEagle kelime uygulaması, ücretsiz gramer dersleri ve gizlilik hakkında sık sorulan sorular."
+  currentPath="/sss"
+>
+  <div class="wrap page-main">
+    <h1 class="page-h1">Sık sorulan sorular</h1>
+    <p class="page-lead">
+      FlashEagle mobil uygulaması, aralıklı tekrar sistemi ve ücretsiz gramer rehberi hakkında merak edilenler.
+    </p>
+
+    {FAQ_GROUPS.map((group) => (
+      <section aria-labelledby={`faq-${group.id}`}>
+        <h2 class="section-h2" id={`faq-${group.id}`}>{group.title}</h2>
+        <div class="faq-list">
+          {group.items.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <div class="callout" style="margin-top:36px;">
+      <b>Başka bir sorun mu var?</b>
+      <p style="margin:6px 0 14px;color:var(--muted);">
+        Aklına takılan her soru veya öneri için bize doğrudan ulaşabilirsin.
+      </p>
+      <a class="btn btn-secondary btn-sm" href={u('/iletisim')}>İletişim sayfasına git</a>
+    </div>
+  </div>
+</BaseLayout>

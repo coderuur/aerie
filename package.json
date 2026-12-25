@@ -1,0 +1,16 @@
+{
+  "name": "flasheagle",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.2.5",
+    "@fontsource/dm-sans": "^5.2.5",
+    "astro": "^5.7.10"
+  }
+}

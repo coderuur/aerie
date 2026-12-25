@@ -1,0 +1,419 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LESSONS, type LessonItem } from '../../data/lessons';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return LESSONS.filter((l) => l.published).map((lesson) => ({
+    params: { slug: lesson.slug },
+    props: { lesson },
+  }));
+}
+
+interface Props {
+  lesson: LessonItem;
+}
+
+const { lesson } = Astro.props;
+const published = LESSONS.filter((l) => l.published);
+const idx = published.findIndex((l) => l.slug === lesson.slug);
+const prev = idx > 0 ? published[idx - 1] : null;
+const next = idx >= 0 && idx < published.length - 1 ? published[idx + 1] : null;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => `${base}${p}`;
+---
+
+<BaseLayout
+  title={`Almanca ${lesson.title} — ${SITE.name}`}
+  description={lesson.shortDesc}
+  currentPath={`/almanca/${lesson.slug}`}
+>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <article
+    class="wrap page-main"
+    style="padding-bottom: 110px;"
+    data-article
+    data-slug={lesson.slug}
+    data-title={lesson.title}
+  >
+    <nav class="breadcrumb" aria-label="Konum">
+      <a href={u('/almanca')}>Almanca Gramer</a>
+      <span aria-hidden="true">/</span>
+      <span>{lesson.level}</span>
+    </nav>
+
+    <h1 class="page-h1">{lesson.title}</h1>
+    <p class="page-lead">{lesson.shortDesc}</p>
+
+    <div class="lesson-meta">
+      <span class="chip chip-new">{lesson.level}</span>
+      <span class="chip" style="background:var(--surface-2);border:1px solid var(--line-2);color:var(--heading);">
+        {lesson.readMinutes} dk okuma
+      </span>
+    </div>
+
+    {lesson.summaryPoints && (
+      <div class="callout" style="margin-top:24px;">
+        <b>Kısaca bu derste</b>
+        <ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:4px;">
+          {lesson.summaryPoints.map((pt) => (
+            <li>{pt}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {lesson.sections?.map((sec) => (
+      <section>
+        <h2 class="sec" id={sec.id}>
+          <span class="sec-no">{sec.no}</span>
+          <span class="sec-title">{sec.title}</span>
+        </h2>
+
+        {sec.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        {sec.table && (
+          <div style="overflow-x:auto;">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  {sec.table.headers.map((h) => (
+                    <th>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sec.table.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, ci) => (
+                      <td>{ci === 0 ? <strong>{cell}</strong> : cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {sec.examples && (
+          <div class="ex-list">
+            {sec.examples.map((ex) => (
+              <div class="ex-item">
+                <div class="ex-de">
+                  {ex.de}{' '}
+                  {ex.marker && (
+                    <button
+                      type="button"
+                      class={`mk mk-${ex.marker.kind}`}
+                      data-name={ex.marker.name}
+                      data-tip={ex.marker.tip}
+                      aria-expanded="false"
+                    >
+                      {ex.marker.label}
+                    </button>
+                  )}
+                </div>
+                <div class="ex-tr">{ex.tr}</div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {sec.callout && (
+          <div class="callout">
+            <b>{sec.callout.title}</b>
+            <span>{sec.callout.body}</span>
+          </div>
+        )}
+      </section>
+    ))}
+
+    {lesson.quiz && lesson.quiz.length > 0 && (
+      <section class="quiz-box" data-quiz>
+        <h2 style="margin:0;font-family:var(--font-head);color:var(--heading);font-size:24px;">
+          Hızlı Pekiştirme Alıştırması
+        </h2>
+        {lesson.quiz.map((q, qi) => (
+          <div class="quiz-q" data-q-idx={qi} data-correct={q.correct} data-exp={q.explanation}>
+            <div style="font-weight:700;color:var(--heading);">
+              {qi + 1}. {q.prompt}
+            </div>
+            <div class="quiz-opts">
+              {q.options.map((opt, oi) => (
+                <button class="quiz-opt" type="button" data-opt={oi}>
+                  {opt}
+                </button>
+              ))}
+            </div>
+            <div class="quiz-fb" data-fb hidden></div>
+          </div>
+        ))}
+      </section>
+    )}
+
+    <div class="callout" data-pdf-card style="margin-top:32px;">
+      <b>Bu dersi yazdır veya PDF olarak sakla</b>
+      <p style="margin:6px 0 14px;color:var(--muted);">
+        Tarayıcının yazdırma penceresiyle tek tıkta temiz PDF çıktısı alabilirsin.
+      </p>
+      <button class="btn btn-primary btn-sm" type="button" data-print-lesson>
+        PDF / Yazdır
+      </button>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap;">
+      {prev ? (
+        <a class="btn btn-secondary btn-sm" href={u(`/almanca/${prev.slug}`)}>
+          ← {prev.title}
+        </a>
+      ) : (
+        <a class="btn btn-secondary btn-sm" href={u('/almanca')}>← Tüm konular</a>
+      )}
+      {next && (
+        <a class="btn btn-primary btn-sm" href={u(`/almanca/${next.slug}`)}>
+          {next.title} →
+        </a>
+      )}
+    </div>
+  </article>
+
+  <!-- Grammar Marker Popover -->
+  <div id="mk-pop" class="mk-pop" role="tooltip" hidden>
+    <strong></strong>
+    <span></span>
+  </div>
+
+  <!-- Resume Pill -->
+  <div class="resume-pill" data-resume-pill hidden>
+    <span>Kaldığın yer: <strong data-t></strong></span>
+    <button type="button" data-go>Git</button>
+    <button type="button" data-close-pill aria-label="Kapat">✕</button>
+  </div>
+
+  <!-- Sticky Bottom Action Bar -->
+  <div class="pdf-bar">
+    <div class="wrap">
+      <div>
+        <strong style="color:var(--heading);font-size:15px;">{lesson.level} · {lesson.title}</strong>
+      </div>
+      <button class="btn btn-primary btn-sm" type="button" data-print-lesson>
+        PDF / Yazdır
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const article = document.querySelector<HTMLElement>('[data-article]');
+    const progBar = document.querySelector<HTMLElement>('.progress span');
+    const headings = [...document.querySelectorAll<HTMLElement>('[data-article] h2.sec')];
+    const pdfBar = document.querySelector<HTMLElement>('.pdf-bar');
+    const pdfCard = document.querySelector<HTMLElement>('[data-pdf-card]');
+    const slug = article?.dataset.slug ?? '';
+    const title = article?.dataset.title ?? '';
+
+    const readProgress = () => {
+      if (!article) return 0;
+      const r = article.getBoundingClientRect();
+      const total = r.height - window.innerHeight * 0.6;
+      return Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
+    };
+
+    const currentSection = () => {
+      let cur: HTMLElement | undefined;
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top - 96 <= 0) cur = h;
+      }
+      return cur;
+    };
+
+    const syncProgressBar = () => {
+      progBar?.style.setProperty('--p', readProgress().toFixed(4));
+    };
+    window.addEventListener('scroll', syncProgressBar, { passive: true });
+    window.addEventListener('resize', syncProgressBar);
+    syncProgressBar();
+
+    // Marker Tooltip Popover (.mk)
+    const pop = document.getElementById('mk-pop');
+    let activeMk: HTMLElement | null = null;
+
+    const closePop = () => {
+      if (pop && activeMk) {
+        pop.hidden = true;
+        activeMk.setAttribute('aria-expanded', 'false');
+        activeMk = null;
+      }
+    };
+
+    const openPop = (el: HTMLElement) => {
+      if (!pop) return;
+      if (activeMk === el) return closePop();
+      closePop();
+      const s = pop.querySelector('strong');
+      const sp = pop.querySelector('span');
+      if (s) s.textContent = el.dataset.name ?? '';
+      if (sp) sp.textContent = el.dataset.tip ?? '';
+      pop.hidden = false;
+      const rect = el.getBoundingClientRect();
+      const pw = pop.offsetWidth;
+      const ph = pop.offsetHeight;
+      const left = Math.min(Math.max(16, rect.left + rect.width / 2 - pw / 2), window.innerWidth - pw - 16);
+      const below = rect.bottom + 8 + ph < window.innerHeight - 90;
+      pop.style.left = `${left}px`;
+      pop.style.top = `${below ? rect.bottom + 8 : rect.top - ph - 8}px`;
+      el.setAttribute('aria-expanded', 'true');
+      activeMk = el;
+    };
+
+    document.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement | null;
+      const mk = t?.closest<HTMLElement>('.mk');
+      if (mk) {
+        e.stopPropagation();
+        openPop(mk);
+      } else if (!t?.closest('#mk-pop')) {
+        closePop();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePop();
+    });
+    window.addEventListener('scroll', closePop, { passive: true });
+
+    // Interactive Mini Quiz
+    document.querySelectorAll<HTMLElement>('[data-q-idx]').forEach((box) => {
+      const correct = Number(box.dataset.correct);
+      const exp = box.dataset.exp ?? '';
+      const fb = box.querySelector<HTMLElement>('[data-fb]');
+      const btns = [...box.querySelectorAll<HTMLButtonElement>('[data-opt]')];
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.opt);
+          btns.forEach((b, i) => {
+            b.classList.remove('is-right', 'is-wrong');
+            if (i === correct) b.classList.add('is-right');
+            else if (i === picked) b.classList.add('is-wrong');
+          });
+          if (fb) {
+            fb.textContent = (picked === correct ? 'Doğru! ' : 'Tekrar bak: ') + exp;
+            fb.hidden = false;
+          }
+        });
+      });
+    });
+
+    // Print / PDF
+    document.querySelectorAll('[data-print-lesson]').forEach((btn) => {
+      btn.addEventListener('click', () => window.print());
+    });
+
+    // Reading Progress Persistence (respects fe:consent resume === true)
+    const canResume = () => {
+      try {
+        const c = JSON.parse(localStorage.getItem('fe:consent') ?? 'null');
+        return c?.resume === true;
+      } catch {
+        return false;
+      }
+    };
+
+    const readAll = () => {
+      try {
+        return JSON.parse(localStorage.getItem('fe:read') ?? '{}');
+      } catch {
+        return {};
+      }
+    };
+
+    let done = Boolean(readAll()[slug]?.done);
+    let dirty = false;
+
+    const persist = () => {
+      if (!slug || !dirty || !canResume()) return;
+      const p = readProgress();
+      const sec = currentSection();
+      if (p > 0.96) done = true;
+      try {
+        const all = readAll();
+        all[slug] = {
+          title,
+          sec: sec?.id,
+          secTitle: sec?.querySelector('.sec-title')?.textContent?.trim(),
+          p,
+          done,
+          t: Date.now(),
+        };
+        localStorage.setItem('fe:read', JSON.stringify(all));
+        localStorage.setItem('fe:last', slug);
+      } catch {}
+    };
+
+    let saveTimer = 0;
+    window.addEventListener(
+      'scroll',
+      () => {
+        dirty = true;
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(persist, 400);
+      },
+      { passive: true }
+    );
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') persist();
+    });
+
+    // Sticky PDF bar hide on scroll down or when bottom card visible
+    let sheetOpen = false;
+    let cardVis = false;
+    let scrollingDown = false;
+    const syncBar = () => pdfBar?.classList.toggle('is-hidden', sheetOpen || cardVis || scrollingDown);
+    document.addEventListener('sheet', (e) => {
+      sheetOpen = Boolean((e as CustomEvent).detail);
+      syncBar();
+    });
+    if (pdfCard && pdfBar) {
+      new IntersectionObserver(([entry]) => {
+        cardVis = entry.isIntersecting;
+        if (cardVis) {
+          done = true;
+          dirty = true;
+          persist();
+        }
+        syncBar();
+      }).observe(pdfCard);
+    }
+    let lastY = window.scrollY;
+    window.addEventListener(
+      'scroll',
+      () => {
+        const y = window.scrollY;
+        if (Math.abs(y - lastY) >= 8) {
+          scrollingDown = y > lastY && y > 160;
+          lastY = y;
+          syncBar();
+        }
+      },
+      { passive: true }
+    );
+
+    // Resume Pill
+    const saved = readAll()[slug];
+    const pill = document.querySelector<HTMLElement>('[data-resume-pill]');
+    if (pill && saved?.sec && !saved.done && !location.hash && saved.p > 0.05) {
+      const t = pill.querySelector('[data-t]');
+      if (t) t.textContent = saved.secTitle ?? '';
+      pill.hidden = false;
+      pill.querySelector('[data-go]')?.addEventListener('click', () => {
+        pill.hidden = true;
+        document.getElementById(saved.sec)?.scrollIntoView({ behavior: 'smooth' });
+      });
+      pill.querySelector('[data-close-pill]')?.addEventListener('click', () => {
+        pill.hidden = true;
+      });
+    }
+  </script>
+</BaseLayout>

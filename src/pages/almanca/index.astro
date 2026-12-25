@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LESSONS, LEVEL_ORDER } from '../../data/lessons';
+import { SITE } from '../../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => `${base}${p}`;
+
+const grouped = LEVEL_ORDER.map((lvl) => ({
+  level: lvl,
+  id: lvl.replace('.', ''),
+  items: LESSONS.filter((l) => l.level === lvl),
+})).filter((g) => g.items.length > 0);
+---
+
+<BaseLayout
+  title={`Almanca Gramer Konu Anlatımı — ${SITE.name}`}
+  description="A1'den B2'ye Türkçe anlatımlı Almanca gramer dersleri, tablolar, mini testler ve 120 Günlük Zirve Planı."
+  currentPath="/almanca"
+>
+  <div class="wrap page-main">
+    <h1 class="page-h1">Almanca Gramer Konu Anlatımı</h1>
+    <p class="page-lead">
+      A1.1’den B2.2’ye adım adım Türkçe anlatımlar, tablolar ve interaktif mini alıştırmalar.
+    </p>
+
+    <!-- Resume Card (populated from fe:read / fe:last if permitted) -->
+    <a class="resume-card" href={u('/almanca')} data-resume-card hidden>
+      <span class="resume-kick">Kaldığın yerden devam et</span>
+      <strong data-t style="font-size:19px;"></strong>
+      <span data-s style="font-size:14px;color:var(--muted);"></span>
+      <div class="resume-bar"><span data-bar></span></div>
+    </a>
+
+    <!-- Instant Turkish Locale Search -->
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" />
+      </svg>
+      <input
+        id="q"
+        type="search"
+        placeholder="Konu ara: Akkusativ, Dativ, Perfekt, artikel…"
+        aria-label="Konu ara"
+      />
+    </div>
+
+    <!-- Sticky Level Jump Nav -->
+    <nav class="level-nav" aria-label="Seviyeler">
+      {grouped.map((g, i) => (
+        <a href={`#${g.id}`} aria-current={i === 0 ? 'true' : 'false'}>{g.level}</a>
+      ))}
+      <a class="climb-pill" href={u('/almanca/120-gun')}>120 Günlük Zirve</a>
+    </nav>
+
+    <p data-empty style="display:none;margin-top:24px;color:var(--muted);font-weight:700;">
+      Bu aramayla eşleşen konu bulunamadı.
+    </p>
+
+    {grouped.map((g) => (
+      <section class="level-block" id={g.id} data-level>
+        <div class="level-head">
+          <h2>{g.level}</h2>
+          <span class="level-count">{g.items.length} konu</span>
+        </div>
+        <ul class="topic-list">
+          {g.items.map((item) => (
+            <li
+              data-slug={item.slug}
+              data-q={`${item.title} ${item.shortDesc} ${item.searchKeywords} ${item.level}`.toLocaleLowerCase('tr')}
+            >
+              {item.published ? (
+                <a class="topic-card" href={u(`/almanca/${item.slug}`)}>
+                  <div class="topic-top">
+                    <span class="topic-num">{item.num}</span>
+                    <span class="topic-title">{item.title}</span>
+                    <span class="chip" data-mark hidden></span>
+                    <span style="font-size:13px;color:var(--faint);font-weight:700;">
+                      {item.readMinutes} dk
+                    </span>
+                  </div>
+                  <p class="topic-desc">{item.shortDesc}</p>
+                </a>
+              ) : (
+                <div class="topic-card is-soon">
+                  <div class="topic-top">
+                    <span class="topic-num">{item.num}</span>
+                    <span class="topic-title">{item.title}</span>
+                    <span class="chip chip-new">Yakında</span>
+                  </div>
+                  <p class="topic-desc">{item.shortDesc}</p>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <script define:vars={{ base }}>
+    const input = document.getElementById('q');
+    const blocks = [...document.querySelectorAll('[data-level]')];
+    const emptyEl = document.querySelector('[data-empty]');
+    const nav = document.querySelector('.level-nav');
+    const navLinks = [...document.querySelectorAll('.level-nav a[href^="#"]')];
+
+    input?.addEventListener('input', () => {
+      const terms = input.value.toLocaleLowerCase('tr').split(/\s+/).filter(Boolean);
+      let visibleBlocks = 0;
+      for (const block of blocks) {
+        let anyInBlock = false;
+        for (const li of block.querySelectorAll('li[data-q]')) {
+          const ok = terms.every((t) => (li.dataset.q ?? '').includes(t));
+          li.hidden = !ok;
+          if (ok) anyInBlock = true;
+        }
+        block.hidden = !anyInBlock;
+        if (anyInBlock) visibleBlocks++;
+      }
+      if (emptyEl) emptyEl.style.display = visibleBlocks ? 'none' : 'block';
+      if (nav) nav.hidden = terms.length > 0;
+    });
+
+    const syncActiveNav = () => {
+      let activeId = blocks[0]?.id;
+      for (const b of blocks) {
+        if (!b.hidden && b.getBoundingClientRect().top < 150) activeId = b.id;
+      }
+      for (const a of navLinks) {
+        const active = a.hash === `#${activeId}`;
+        if (active && a.getAttribute('aria-current') !== 'true') {
+          nav?.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+        }
+        a.setAttribute('aria-current', String(active));
+      }
+    };
+    window.addEventListener('scroll', syncActiveNav, { passive: true });
+    syncActiveNav();
+
+    // Hydrate local reading progress (fe:read & fe:last)
+    try {
+      const read = JSON.parse(localStorage.getItem('fe:read') ?? '{}');
+      const last = localStorage.getItem('fe:last');
+      const lastEntry = last ? read[last] : null;
+      const card = document.querySelector('[data-resume-card]');
+      if (card && last && lastEntry && !lastEntry.done) {
+        card.href = `${base}/almanca/${last}${lastEntry.sec ? `#${lastEntry.sec}` : ''}`;
+        const t = card.querySelector('[data-t]');
+        const s = card.querySelector('[data-s]');
+        const bar = card.querySelector('[data-bar]');
+        if (t) t.textContent = lastEntry.title ?? '';
+        if (s) s.textContent = lastEntry.secTitle ?? '';
+        if (bar) bar.style.setProperty('--p', String(Math.max(0.06, lastEntry.p ?? 0.1)));
+        card.hidden = false;
+      }
+
+      document.querySelectorAll('li[data-slug]').forEach((li) => {
+        const slug = li.dataset.slug;
+        const entry = slug ? read[slug] : null;
+        if (!entry) return;
+        const mark = li.querySelector('[data-mark]');
+        if (!mark) return;
+        mark.textContent = entry.done ? 'Okundu' : 'Yarım kaldı';
+        mark.classList.add(entry.done ? 'chip-done' : 'chip-started');
+        mark.hidden = false;
+      });
+    } catch {}
+  </script>
+</BaseLayout>

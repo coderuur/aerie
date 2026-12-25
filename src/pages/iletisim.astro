@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`İletişim — ${SITE.name}`}
+  description="FlashEagle ekibine soru, öneri veya geri bildirim gönder."
+  currentPath="/iletisim"
+>
+  <div class="wrap page-main">
+    <h1 class="page-h1">İletişim</h1>
+    <p class="page-lead">
+      Bir konuda önerin, geri bildirimin veya sorun varsa bize yazabilirsin.
+    </p>
+
+    <form id="contact-form" style="margin-top:24px;background:var(--surface);border:1.5px solid var(--card-line-cool);border-radius:22px;padding:22px;" novalidate>
+      <div class="field">
+        <label for="c-name">Adın (isteğe bağlı)</label>
+        <input id="c-name" type="text" placeholder="Örn. Deniz" />
+      </div>
+      <div class="field">
+        <label for="c-email">E-posta adresin</label>
+        <input id="c-email" type="email" placeholder="ornek@eposta.com" required />
+      </div>
+      <div class="field">
+        <label for="c-msg">Mesajın</label>
+        <textarea id="c-msg" rows="5" placeholder="Soru veya önerini buraya yaz…" required></textarea>
+      </div>
+      <p class="field-error" id="c-err" hidden></p>
+      <p id="c-ok" style="color:var(--done);font-weight:700;" hidden>
+        Mesajın alındı! En kısa sürede dönüş yapacağız.
+      </p>
+      <button class="btn btn-primary" type="submit">Gönder</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const emailEl = document.getElementById('c-email') as HTMLInputElement | null;
+    const msgEl = document.getElementById('c-msg') as HTMLTextAreaElement | null;
+    const errEl = document.getElementById('c-err');
+    const okEl = document.getElementById('c-ok');
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const mail = emailEl?.value.trim() ?? '';
+      const msg = msgEl?.value.trim() ?? '';
+      if (!re.test(mail)) {
+        if (errEl) { errEl.textContent = 'Lütfen geçerli bir e-posta adresi yaz.'; errEl.hidden = false; }
+        return;
+      }
+      if (msg.length < 4) {
+        if (errEl) { errEl.textContent = 'Lütfen kısa da olsa mesajını yaz.'; errEl.hidden = false; }
+        return;
+      }
+      if (errEl) errEl.hidden = true;
+      if (okEl) okEl.hidden = false;
+      form.reset();
+    });
+  </script>
+</BaseLayout>
