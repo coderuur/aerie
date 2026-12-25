@@ -26,7 +26,7 @@ const totalTracked = SUMMIT_PHASES.reduce((acc, p) => acc + p.days.length, 0);
       günler yalnızca bu cihazda (<code>fe:120</code>) saklanır.
     </p>
 
-    <div class="resume-card" style="cursor:default;">
+    <div class="resume-card" style="cursor:default;" data-plan-root data-total={totalTracked}>
       <span class="resume-kick">Tırmanış İlerlemen</span>
       <strong data-plan-count style="font-size:20px;">0 / {totalTracked} kontrol noktası tamamlandı</strong>
       <div class="resume-bar"><span data-plan-bar style="--p:0.02"></span></div>
@@ -63,17 +63,20 @@ const totalTracked = SUMMIT_PHASES.reduce((acc, p) => acc + p.days.length, 0);
     ))}
   </div>
 
-  <script define:vars={{ totalTracked }}>
+  <script>
     const KEY = 'fe:120';
-    const loadDone = () => {
+    const rootEl = document.querySelector<HTMLElement>('[data-plan-root]');
+    const totalTracked = Number(rootEl?.dataset.total ?? '0');
+
+    const loadDone = (): Set<number> => {
       try {
         const arr = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-        return new Set(Array.isArray(arr) ? arr.map(Number) : []);
+        return new Set(Array.isArray(arr) ? arr.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 120) : []);
       } catch {
         return new Set();
       }
     };
-    const saveDone = (set) => {
+    const saveDone = (set: Set<number>) => {
       try {
         localStorage.setItem(KEY, JSON.stringify([...set].sort((a, b) => a - b)));
       } catch {}
@@ -81,10 +84,10 @@ const totalTracked = SUMMIT_PHASES.reduce((acc, p) => acc + p.days.length, 0);
 
     const doneSet = loadDone();
     const countEl = document.querySelector('[data-plan-count]');
-    const barEl = document.querySelector('[data-plan-bar]');
+    const barEl = document.querySelector<HTMLElement>('[data-plan-bar]');
 
     const render = () => {
-      document.querySelectorAll('[data-day-card]').forEach((card) => {
+      document.querySelectorAll<HTMLElement>('[data-day-card]').forEach((card) => {
         const day = Number(card.dataset.dayCard);
         const isDone = doneSet.has(day);
         card.classList.toggle('is-done', isDone);
@@ -95,7 +98,7 @@ const totalTracked = SUMMIT_PHASES.reduce((acc, p) => acc + p.days.length, 0);
       if (barEl) barEl.style.setProperty('--p', String(Math.max(0.03, doneSet.size / Math.max(1, totalTracked))));
     };
 
-    document.querySelectorAll('[data-toggle-day]').forEach((btn) => {
+    document.querySelectorAll<HTMLButtonElement>('[data-toggle-day]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const day = Number(btn.dataset.toggleDay);
         if (doneSet.has(day)) doneSet.delete(day);

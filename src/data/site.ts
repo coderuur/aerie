@@ -1,3 +1,8 @@
+export interface ExamplePart {
+  text: string;
+  u?: boolean;
+}
+
 export interface DemoCard {
   word: string;
   lang: 'de-DE' | 'en-US';
@@ -6,7 +11,7 @@ export interface DemoCard {
   isNew: boolean;
   forms: [string, string][];
   q: string;
-  ex: string;
+  exParts: ExamplePart[];
   exTr: string;
   next: [string, string, string];
 }
@@ -33,7 +38,7 @@ export const DEMO_CARDS: DemoCard[] = [
       ['yardımcı fiil', 'sein'],
     ],
     q: 'Der Adler fliegt über die Berge.',
-    ex: 'Der Adler <u>fliegt</u> über die Berge.',
+    exParts: [{ text: 'Der Adler ' }, { text: 'fliegt', u: true }, { text: ' über die Berge.' }],
     exTr: 'Kartal dağların üzerinde uçuyor.',
     next: ['<1 dk', '<10 dk', '4 gün'],
   },
@@ -48,7 +53,7 @@ export const DEMO_CARDS: DemoCard[] = [
       ['past participle', 'soared'],
     ],
     q: 'The eagle soared above the clouds.',
-    ex: 'The eagle <u>soared</u> above the clouds.',
+    exParts: [{ text: 'The eagle ' }, { text: 'soared', u: true }, { text: ' above the clouds.' }],
     exTr: 'Kartal bulutların üzerine süzüldü.',
     next: ['<1 dk', '<10 dk', '3 gün'],
   },
@@ -60,7 +65,7 @@ export const DEMO_CARDS: DemoCard[] = [
     isNew: false,
     forms: [['çoğul', 'die Gipfel']],
     q: 'Wir erreichen bald den Gipfel.',
-    ex: 'Wir erreichen bald den <u>Gipfel</u>.',
+    exParts: [{ text: 'Wir erreichen bald den ' }, { text: 'Gipfel', u: true }, { text: '.' }],
     exTr: 'Yakında zirveye ulaşıyoruz.',
     next: ['<1 dk', '<10 dk', '11 gün'],
   },
@@ -76,7 +81,13 @@ export const DEMO_CARDS: DemoCard[] = [
       ['yardımcı fiil', 'sein'],
     ],
     q: 'Ich wache früh am Morgen auf.',
-    ex: 'Ich <u>wache</u> früh am Morgen <u>auf</u>.',
+    exParts: [
+      { text: 'Ich ' },
+      { text: 'wache', u: true },
+      { text: ' früh am Morgen ' },
+      { text: 'auf', u: true },
+      { text: '.' },
+    ],
     exTr: 'Sabah erkenden uyanırım.',
     next: ['<1 dk', '<10 dk', '8 gün'],
   },
@@ -88,7 +99,7 @@ export const DEMO_CARDS: DemoCard[] = [
     isNew: true,
     forms: [['isim hâli', 'resilience']],
     q: 'Daily habits build a resilient memory.',
-    ex: 'Daily habits build a <u>resilient</u> memory.',
+    exParts: [{ text: 'Daily habits build a ' }, { text: 'resilient', u: true }, { text: ' memory.' }],
     exTr: 'Günlük alışkanlıklar dayanıklı bir hafıza kurar.',
     next: ['<1 dk', '<10 dk', '5 gün'],
   },
@@ -104,7 +115,7 @@ export const DEMO_CARDS: DemoCard[] = [
       ['yardımcı fiil', 'haben'],
     ],
     q: 'Heute entdecken wir neue Wörter.',
-    ex: 'Heute <u>entdecken</u> wir neue Wörter.',
+    exParts: [{ text: 'Heute ' }, { text: 'entdecken', u: true }, { text: ' wir neue Wörter.' }],
     exTr: 'Bugün yeni kelimeler keşfediyoruz.',
     next: ['<1 dk', '<10 dk', '14 gün'],
   },

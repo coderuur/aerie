@@ -34,23 +34,13 @@ const u = (p: string) => `${base}${p}`;
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e1924" media="(prefers-color-scheme: dark)" />
+    <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/png" href={u('/favicon.png')} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <script is:inline>
-      try {
-        var d = document.documentElement;
-        var t = localStorage.getItem('fe:theme');
-        var s = localStorage.getItem('fe:size');
-        if (t === 'light' || t === 'dark') d.dataset.theme = t;
-        if (s === 's' || s === 'l') d.dataset.size = s;
-        d.dataset.scheme =
-          d.dataset.theme ||
-          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      } catch (e) {}
-    </script>
+    <script is:inline src={u('/boot.js')}></script>
     <slot name="head" />
   </head>
   <body class={bodyClass}>

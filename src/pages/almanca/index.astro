@@ -25,7 +25,7 @@ const grouped = LEVEL_ORDER.map((lvl) => ({
     </p>
 
     <!-- Resume Card (populated from fe:read / fe:last if permitted) -->
-    <a class="resume-card" href={u('/almanca')} data-resume-card hidden>
+    <a class="resume-card" href={u('/almanca')} data-resume-card data-base={base} hidden>
       <span class="resume-kick">Kaldığın yerden devam et</span>
       <strong data-t style="font-size:19px;"></strong>
       <span data-s style="font-size:14px;color:var(--muted);"></span>
@@ -99,19 +99,19 @@ const grouped = LEVEL_ORDER.map((lvl) => ({
     ))}
   </div>
 
-  <script define:vars={{ base }}>
-    const input = document.getElementById('q');
-    const blocks = [...document.querySelectorAll('[data-level]')];
-    const emptyEl = document.querySelector('[data-empty]');
-    const nav = document.querySelector('.level-nav');
-    const navLinks = [...document.querySelectorAll('.level-nav a[href^="#"]')];
+  <script>
+    const input = document.getElementById('q') as HTMLInputElement | null;
+    const blocks = [...document.querySelectorAll<HTMLElement>('[data-level]')];
+    const emptyEl = document.querySelector<HTMLElement>('[data-empty]');
+    const nav = document.querySelector<HTMLElement>('.level-nav');
+    const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.level-nav a[href^="#"]')];
 
     input?.addEventListener('input', () => {
       const terms = input.value.toLocaleLowerCase('tr').split(/\s+/).filter(Boolean);
       let visibleBlocks = 0;
       for (const block of blocks) {
         let anyInBlock = false;
-        for (const li of block.querySelectorAll('li[data-q]')) {
+        for (const li of block.querySelectorAll<HTMLElement>('li[data-q]')) {
           const ok = terms.every((t) => (li.dataset.q ?? '').includes(t));
           li.hidden = !ok;
           if (ok) anyInBlock = true;
@@ -144,23 +144,25 @@ const grouped = LEVEL_ORDER.map((lvl) => ({
       const read = JSON.parse(localStorage.getItem('fe:read') ?? '{}');
       const last = localStorage.getItem('fe:last');
       const lastEntry = last ? read[last] : null;
-      const card = document.querySelector('[data-resume-card]');
-      if (card && last && lastEntry && !lastEntry.done) {
-        card.href = `${base}/almanca/${last}${lastEntry.sec ? `#${lastEntry.sec}` : ''}`;
+      const card = document.querySelector<HTMLAnchorElement>('[data-resume-card]');
+      const base = card?.dataset.base ?? '';
+      if (card && last && lastEntry && !lastEntry.done && /^[a-z0-9-]+$/.test(last)) {
+        const safeSec = typeof lastEntry.sec === 'string' && /^[a-z0-9-]+$/.test(lastEntry.sec) ? `#${lastEntry.sec}` : '';
+        card.href = `${base}/almanca/${last}${safeSec}`;
         const t = card.querySelector('[data-t]');
         const s = card.querySelector('[data-s]');
-        const bar = card.querySelector('[data-bar]');
-        if (t) t.textContent = lastEntry.title ?? '';
-        if (s) s.textContent = lastEntry.secTitle ?? '';
-        if (bar) bar.style.setProperty('--p', String(Math.max(0.06, lastEntry.p ?? 0.1)));
+        const bar = card.querySelector<HTMLElement>('[data-bar]');
+        if (t) t.textContent = String(lastEntry.title ?? '');
+        if (s) s.textContent = String(lastEntry.secTitle ?? '');
+        if (bar) bar.style.setProperty('--p', String(Math.max(0.06, Number(lastEntry.p) || 0.1)));
         card.hidden = false;
       }
 
-      document.querySelectorAll('li[data-slug]').forEach((li) => {
+      document.querySelectorAll<HTMLElement>('li[data-slug]').forEach((li) => {
         const slug = li.dataset.slug;
         const entry = slug ? read[slug] : null;
         if (!entry) return;
-        const mark = li.querySelector('[data-mark]');
+        const mark = li.querySelector<HTMLElement>('[data-mark]');
         if (!mark) return;
         mark.textContent = entry.done ? 'Okundu' : 'Yarım kaldı';
         mark.classList.add(entry.done ? 'chip-done' : 'chip-started');

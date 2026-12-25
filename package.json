@@ -11,6 +11,6 @@
   "dependencies": {
     "@fontsource/baloo-2": "^5.2.5",
     "@fontsource/dm-sans": "^5.2.5",
-    "astro": "^5.7.10"
+    "astro": "^7.5.3"
   }
 }

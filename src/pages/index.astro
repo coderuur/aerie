@@ -22,12 +22,6 @@ const homeFaqs = FAQ_GROUPS[0].items;
   bodyClass="landing day"
   currentPath="/"
 >
-  <script is:inline>
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('rv-on');
-    }
-  </script>
-
   <!-- Fixed Multi-Layer Alpine Sky & Floating Summit Stage -->
   <div class="d-scene" style={skyVars} aria-hidden="true">
     <div class="d-sky d-sky-day"></div>
@@ -222,7 +216,9 @@ const homeFaqs = FAQ_GROUPS[0].items;
                           ))}
                         </div>
                         <div class="s-ex">
-                          <div data-ex set:html={firstCard.ex} />
+                          <div data-ex>
+                            {firstCard.exParts.map((part) => (part.u ? <u>{part.text}</u> : part.text))}
+                          </div>
                           <div class="s-ex-tr" data-ex-tr>{firstCard.exTr}</div>
                         </div>
                       </div>
@@ -402,7 +398,18 @@ const homeFaqs = FAQ_GROUPS[0].items;
         const kindEl = q('[data-kind]');
         if (kindEl) kindEl.textContent = c.kind;
         const exEl = q('[data-ex]');
-        if (exEl) exEl.innerHTML = c.ex;
+        if (exEl) {
+          exEl.replaceChildren(
+            ...c.exParts.map((part) => {
+              if (part.u) {
+                const uEl = document.createElement('u');
+                uEl.textContent = part.text;
+                return uEl;
+              }
+              return document.createTextNode(part.text);
+            })
+          );
+        }
         const exTrEl = q('[data-ex-tr]');
         if (exTrEl) exTrEl.textContent = c.exTr;
 
